@@ -48,9 +48,17 @@ def build_pages():
     with TemporaryDirectory(dir=ROOT) as temp:
         stage = Path(temp) / 'dist'
         (stage / 'app').mkdir(parents=True)
-        for file in (ROOT / 'app').iterdir():
-            if file.suffix in {'.html', '.css', '.js'} and file.name != 'offline.js':
-                shutil.copyfile(file, stage / 'app' / file.name)
+        app = ROOT / 'app'
+        for file in app.rglob('*'):
+            rel = file.relative_to(app)
+            if rel.parts[0] == 'vendor' or file.name == 'offline.js':
+                continue
+            if file.is_file() and file.suffix in {'.html', '.css', '.js'}:
+                if not file.resolve().is_relative_to(app):
+                    raise SystemExit('拒绝复制站点目录外的资源')
+                target = stage / 'app' / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(file, target)
         shutil.copytree(ROOT / 'app/vendor/katex', stage / 'app/vendor/katex')
         (stage / 'data').mkdir()
         for name in ('questions.json', 'catalog.json'):

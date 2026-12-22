@@ -1,4 +1,5 @@
-const entry=document.createElement('script');
-if(location.protocol==='file:') entry.src='offline.js';
-else { entry.type='module'; entry.src='main.js' }
-document.head.append(entry);
+if(location.protocol==='file:'){
+  const entry=document.createElement('script');
+  entry.src='offline.js?v=20261223-5';
+  document.head.append(entry);
+}else import('./main.js');

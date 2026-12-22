@@ -78,7 +78,7 @@ def run(p):
         go('exam','#custom');page.select_option('#from','book');page.fill('#count','2');page.click('#custom');page.wait_for_selector('#code')
         page.evaluate('''async ()=>{const {state}=await import('./core.js');state.exam.end=Date.now()-1000}''')
         page.wait_for_selector('main .entry');assert '0 / 4' in page.inner_text('main')
-        go('notes','#article .md-heading');page.fill('#search input','循环');page.press('#search input','Enter');page.wait_for_selector('.searchHit');page.locator('.searchHit').first.click();page.wait_for_selector('#article .md-heading')
+        go('notes','#search input');page.fill('#search input','循环');page.press('#search input','Enter');page.wait_for_selector('.searchHit');page.locator('.searchHit').first.click();page.wait_for_selector('#article .md-heading')
         page.set_viewport_size({'width':390,'height':844});shot('notes_mobile');question('14.22','#code');shot('ide_mobile');go('','.chapter');shot('home_mobile')
         page.goto((ROOT/'app/index.html').as_uri()+'#/q/'+Q['12.0']['id']);page.wait_for_selector('#pass');page.click('#pass');page.wait_for_selector('#toast')
         assert not errors,errors

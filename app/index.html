@@ -1,7 +1,54 @@
-<!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python 练习站</title>
-<link rel="stylesheet" href="vendor/katex/katex.min.css"><link rel="stylesheet" href="styles.css">
-<script defer src="vendor/katex/katex.min.js"></script><script defer src="vendor/katex/contrib/auto-render.min.js"></script><script defer src="boot.js"></script>
-</head><body><header><div class="bar"><a class="brand" href="#/"><svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><path d="m9 12 6 6-6 6m9 0h9" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="11" r="3" fill="#67e8cf"/></svg>Python 练习站</a><nav></nav><button id="theme" aria-label="切换明暗主题"></button></div></header><div id="examBar"></div>
-<main>正在加载本地题库…</main><aside id="drawer" hidden></aside><div id="shade" hidden></div><div role="status" id="toast" hidden></div>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python 练习站</title>
+<script>try{const t=JSON.parse(localStorage.getItem('pystudy:theme'));document.documentElement.dataset.theme=['dark','light'].includes(t)?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}</script>
+<link rel="stylesheet" href="vendor/katex/katex.min.css?v=20261223-5">
+<link rel="stylesheet" href="styles.css?v=20261223-5">
+<script defer src="vendor/katex/katex.min.js?v=20261223-5"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js?v=20261223-5"></script>
+<script type="importmap">
+{"imports":{
+  "./main.js":"./main.js?v=20261223-5",
+  "./core.js":"./core.js?v=20261223-5",
+  "./markdown.js":"./markdown.js?v=20261223-5",
+  "./editor.js":"./editor.js?v=20261223-5",
+  "./question.js":"./question.js?v=20261223-5",
+  "./exam.js":"./exam.js?v=20261223-5",
+  "./tools.js":"./tools.js?v=20261223-5",
+  "./notes.js":"./notes.js?v=20261223-5",
+  "./study.js":"./study.js?v=20261223-5",
+  "./library.js":"./library.js?v=20261223-5",
+  "./commands.js":"./commands.js?v=20261223-5",
+  "./settings.js":"./settings.js?v=20261223-5"
+}}
+</script>
+<script defer src="boot.js?v=20261223-5"></script>
+</head><body>
+<header class="topbar">
+  <div class="identity">
+    <button class="icon mobile" id="navToggle" title="打开导航" aria-controls="sidebar" data-icon="menu"></button>
+    <button class="icon desktop" id="sidebarCollapseBtn" title="折叠或展开导航 [" aria-controls="sidebar" data-icon="side"></button>
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true"><defs><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#459bff"/><stop offset="1" stop-color="#1d40ce"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#blue)"/><path d="m12 12-6 6 6 6m12-12 6 6-6 6" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m20 10-4 16" stroke="#ffdb67" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Python 练习站</span>
+    </a>
+  </div>
+  <button class="searchbar" id="cmdPaletteTrigger" title="搜索与命令面板 Ctrl K"><span data-icon="search"></span><span>搜索题目、考点、PTA 套卷或笔记…</span><kbd>Ctrl K</kbd></button>
+  <div class="toptools">
+    <div id="examBar"></div><a id="service"></a>
+    <button class="icon desktop" id="focusToggle" title="专注模式 Z" data-icon="focus"></button>
+    <button class="icon desktop" id="shortcutsBtn" title="快捷键帮助 ?" data-icon="help"></button>
+    <button class="icon" id="theme" title="切换主题"></button>
+    <button class="icon" id="railToggle" title="目录与工具" data-icon="rail" aria-controls="drawer" hidden></button>
+  </div>
+  <div id="progress"></div>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="学习导航"></nav>
+  <main tabindex="-1">正在加载本地题库…</main>
+  <aside class="question-toc" id="drawer" aria-label="目录与学习工具" hidden></aside>
+</div>
+<div id="shade" hidden></div><div role="status" id="toast" hidden></div>
+<dialog id="palette" aria-label="全局命令面板"></dialog><dialog id="help" aria-label="快捷键帮助"></dialog>
 </body></html>

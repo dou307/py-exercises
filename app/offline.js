@@ -28,7 +28,7 @@ const qURL=id=>`#/q/${id}`;
 const LOCAL_BASE='http://127.0.0.1:8767';
 const offlineMessage='未检测到本机服务：在电脑运行 .\\scripts\\start.ps1（或开机自启）后刷新即可启用真机判题、本地笔记与 AI 助教。';
 const state={records:load('records',{}),history:load('history',[]),days:load('days',{}),exam:load('exam',null),queue:load('queue',[]),back:load('back','#/'),online:false,apiBase:''};
-function markOffline(){state.online=false;state.apiBase=''}
+function markOffline(){state.online=false;state.apiBase='';window.dispatchEvent(new Event('serviceoffline'))}
 async function detectService(){
   state.online=false;state.apiBase='';
   if(!['http:','https:'].includes(location.protocol))return;
@@ -56,7 +56,7 @@ function record(q,ok,manual=false){
   if(coding(q)&&ok&&!manual)r.ac=true;
   if(!manual){r.graded=(r.graded||0)+1;r.passed=(r.passed||0)+Number(ok)}
   state.records[q.id]=r;save('records',state.records);
-  const day=dayKey(new Date());state.days[day]=(state.days[day]||0)+1;save('days',state.days)
+  const day=dayKey(new Date());state.days[day]=(state.days[day]||0)+1;save('days',state.days);progressChanged()
 }
 async function api(url,body){
   let r;
@@ -77,6 +77,101 @@ function decorate(root=document.querySelector('main')){
   $$('pre code:not([data-done])',root).forEach(el=>{el.innerHTML=highlight(el.textContent);el.dataset.done='1'});
   if(window.renderMathInElement)window.renderMathInElement(root,{throwOnError:false,delimiters:[{left:'$$',right:'$$',display:false},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})
 }
+
+function isPlainObject(v){return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.getPrototypeOf(v)===Object.prototype}
+const rawUi=load('ui',{});
+const ui=isPlainObject(rawUi)?rawUi:{};
+function validAnswerFor(q,v){
+  if(!q)return false;
+  if(coding(q))return typeof v==='boolean';
+  if(q.blanksCount)return Array.isArray(v)&&v.length===q.blanksCount&&v.every(s=>typeof s==='string');
+  if(q.type==='TRUE_OR_FALSE')return v==='TRUE'||v==='FALSE';
+  return typeof v==='string'&&v.length===1&&v>='A'&&v<String.fromCharCode(65+(q.choices?.length||0));
+}
+function validateStudyData(data,byId){
+  const validId=id=>typeof id==='string'&&Object.hasOwn(byId,id);
+  const natural=n=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0;
+  const checkMap=(m,fn)=>isPlainObject(m)&&Object.entries(m).every(([k,v])=>validId(k)&&fn(v));
+  const validDetail=d=>isPlainObject(d)&&validId(d.id)&&typeof d.ok==='boolean'&&(d.value===undefined||validAnswerFor(byId[d.id],d.value))&&(d.code===undefined||typeof d.code==='string');
+  const validScore=e=>isPlainObject(e)&&typeof e.name==='string'&&e.name.trim().length>0&&natural(e.date)&&natural(e.score)&&natural(e.total)&&e.total>0&&e.score<=e.total&&Array.isArray(e.details)&&e.details.length>0&&e.details.every(validDetail)&&new Set(e.details.map(d=>d.id)).size===e.details.length;
+  const validExam=e=>{
+    if(e===null)return true;
+    if(!isPlainObject(e)||typeof e.name!=='string'||!e.name.trim()||!natural(e.end)||!natural(e.points)||e.points<=0)return false;
+    if(!Array.isArray(e.ids)||!e.ids.length||!e.ids.every(validId))return false;
+    const idSet=new Set(e.ids);
+    if(idSet.size!==e.ids.length)return false;
+    if(!isPlainObject(e.answers)||!Object.entries(e.answers).every(([k,v])=>idSet.has(k)&&validAnswerFor(byId[k],v)))return false;
+    if(!isPlainObject(e.drafts)||!Object.entries(e.drafts).every(([k,v])=>idSet.has(k)&&typeof v==='string'))return false;
+    if(e.settled!==undefined&&!validScore(e.settled))return false;
+    if(e.recorded!==undefined&&typeof e.recorded!=='boolean')return false;
+    return true;
+  };
+  const validUi=u=>isPlainObject(u)&&Object.entries(u).every(([k,v])=>{
+    if(k==='width')return typeof v==='number'&&Number.isFinite(v)&&v>=280&&v<=560;
+    if(k==='font')return v===0||v===1||v===2;
+    if(['collapsed','focus','folded'].includes(k))return typeof v==='boolean';
+    return false;
+  });
+  const validLearned=m=>isPlainObject(m)&&Object.entries(m).every(([k,v])=>/^[1-8]$/.test(k)&&typeof v==='boolean');
+  const validRecords=m=>checkMap(m,r=>isPlainObject(r)&&Object.entries(r).every(([k,v])=>['star','last','ac'].includes(k)?typeof v==='boolean':['attempts','right','graded','passed'].includes(k)&&natural(v)));
+  const validDays=m=>isPlainObject(m)&&Object.entries(m).every(([k,v])=>/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)&&natural(v));
+  const validators={records:validRecords,days:validDays,history:a=>Array.isArray(a)&&a.every(validScore),exam:validExam,queue:a=>Array.isArray(a)&&a.every(validId),back:v=>typeof v==='string'&&v.startsWith('#/'),last:validId,theme:v=>['light','dark','system'].includes(v),dailyGoal:v=>natural(v)&&v>=1&&v<=999,ui:validUi,learned:validLearned};
+  if(!isPlainObject(data)||!Object.keys(data).length)throw Error('备份为空');
+  for(const [key,value] of Object.entries(data)){
+    if(!key.startsWith('pystudy:'))throw Error('备份包含非法键');
+    const k=key.slice(8);
+    const valid=Object.hasOwn(validators,k)?validators[k](value):k.startsWith('draft:')?validId(k.slice(6))&&typeof value==='string':k.startsWith('filter#/')&&isPlainObject(value)&&Object.values(value).every(v=>typeof v==='string');
+    if(!valid)throw Error('备份格式或字段无效');
+  }
+}
+function sanitizeState(){
+  const byId=state.byId||{};
+  const cleanUi={};
+  if(isPlainObject(ui)){
+    if(typeof ui.width==='number'&&Number.isFinite(ui.width)&&ui.width>=280&&ui.width<=560)cleanUi.width=Math.round(ui.width);
+    if(ui.font===0||ui.font===1||ui.font===2)cleanUi.font=ui.font;
+    for(const k of ['collapsed','focus','folded'])if(typeof ui[k]==='boolean')cleanUi[k]=ui[k];
+  }
+  for(const k of Object.keys(ui))delete ui[k];
+  Object.assign(ui,cleanUi);
+  const cleanRecords={};
+  if(isPlainObject(state.records)){
+    for(const [id,r] of Object.entries(state.records)){
+      if(!Object.hasOwn(byId,id)||!isPlainObject(r))continue;
+      const item={};
+      for(const k of ['star','last','ac'])if(typeof r[k]==='boolean')item[k]=r[k];
+      for(const k of ['attempts','right','graded','passed'])if(typeof r[k]==='number'&&Number.isSafeInteger(r[k])&&r[k]>=0)item[k]=r[k];
+      cleanRecords[id]=item;
+    }
+  }
+  state.records=cleanRecords;
+  const cleanDays={};
+  if(isPlainObject(state.days)){
+    for(const [d,n] of Object.entries(state.days))if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(d)&&typeof n==='number'&&Number.isSafeInteger(n)&&n>=0)cleanDays[d]=n;
+  }
+  state.days=cleanDays;
+  state.history=Array.isArray(state.history)?state.history.filter(item=>{try{validateStudyData({'pystudy:history':[item]},byId);return true}catch{return false}}):[];
+  if(state.exam!==null){
+    try{validateStudyData({'pystudy:exam':state.exam},byId)}catch{state.exam=null}
+  }
+  state.queue=Array.isArray(state.queue)?state.queue.filter(id=>typeof id==='string'&&Object.hasOwn(byId,id)):[];
+  if(typeof state.back!=='string'||!state.back.startsWith('#/'))state.back='#/';
+}
+function preference(name,value){ui[name]=value;save('ui',ui)}
+const chapterQuestions=id=>state.bank.filter(q=>q.chapterId===id);
+const numberLabel=n=>String(n).padStart(2,'0');
+const searchText=q=>[q.title,q.description,q.key,types[q.type],...q.tags,...q.sources].join(' ').toLowerCase();
+const progressChanged=()=>window.dispatchEvent(new Event('studychange'));
+const glyphPaths={
+  side:'M4 3h16q1 0 1 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 1-2M9 3v18',rail:'M4 3h16q1 0 1 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 1-2M15 3v18',menu:'M3 6h18M3 12h18M3 18h18',
+  search:'M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0',focus:'M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5',help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',
+  moon:'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',system:'M3 4h18v13H3zM9 21h6m-3 0v-4',
+  home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',plan:'M5 21V4m0 1q4-4 8-1t7 0v10q-3 3-7 0t-8 1',notes:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  exam:'M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0M10 2h4m-2 4V2m6 6 2-2m-8 8 3-4',stats:'M4 20v-8m7 8V4m7 16V8M2 21h20',history:'M3 5v5h5M3 10a9 9 0 1 1 1 7m8-10v6l3 2',wrong:'M3 4h18v16H3zM9 9l6 6M9 15l6-6',
+  star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',source:'M3 5h7l2 3h9v12H3zM3 11h18',settings:'M4 6h4m4 0h8M4 12h10m4 0h2M4 18h4m4 0h8M8 4v4h4V4zM14 10v4h4v-4zM8 16v4h4v-4z',
+  bolt:'M14 2 4 14h7l-1 8 10-12h-7z',code:'m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-3 18',check:'m4 12 5 5L20 6',ai:'M10 3q1 9 9 10-8 1-9 9-1-8-8-9 8-1 8-10M19 2v6m-3-3h6',list:'M3 5h1M3 12h1M3 19h1M8 5h13M8 12h13M8 19h13'
+};
+const icon=name=>`<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyphPaths[name]}"></path></svg>`;
 
 
 // 与 serve.py 的 heading_slug 保持一致（Python 的 \w 包括 Unicode 字母和数字）。
@@ -402,39 +497,137 @@ function paper(kind,bank){
   for(const [type,count] of Object.entries(left))chosen.push(...shuffle(bank.filter(q=>q.type===type&&!chosen.includes(q))).slice(0,count));
   return chosen.sort((a,b)=>Object.keys(types).indexOf(a.type)-Object.keys(types).indexOf(b.type))
 }
-const inExam=q=>state.exam?.ids.includes(q.id);
-function saveExam(){save('exam',state.exam);examTick()}
+let finishing=false;
+const examJudges=new WeakMap();
+const inExam=q=>!!state.exam?.ids.includes(q.id);
+const examOpen=(e=state.exam)=>Boolean(e&&!finishing&&!e.settled&&Date.now()<e.end);
+const examLocked=()=>Boolean(state.exam);
+function firstExamQuestion(e=state.exam){
+  if(!e)return null;
+  return e.ids.find(id=>!(id in e.answers))||e.ids[0];
+}
+function beginExamJudge(examObj,run){
+  if(!examObj||examObj!==state.exam||!examOpen(examObj))return null;
+  let set=examJudges.get(examObj);
+  if(!set){set=new Set();examJudges.set(examObj,set)}
+  let release;
+  const token=new Promise(resolve=>{release=resolve});
+  set.add(token);
+  const task=Promise.resolve().then(run).finally(()=>{set.delete(token);release()});
+  return task;
+}
+function saveExam(){const saved=save('exam',state.exam);examTick();progressChanged();return saved}
+function downloadScore(item){
+  const file=document.createElement('a');
+  file.download=`pystudy-exam-${item.date}.json`;
+  file.href=URL.createObjectURL(new Blob([JSON.stringify(item,null,2)],{type:'application/json'}));
+  file.click();setTimeout(()=>URL.revokeObjectURL(file.href),1000);
+}
 function examTick(){
   const e=state.exam,bar=$('#examBar');if(!e){bar.replaceChildren();return}
+  if(finishing){
+    if($('#clock'))$('#clock').textContent='结算中…';
+    if($('#finish'))$('#finish').disabled=true;
+    return;
+  }
+  if(e.settled){
+    bar.innerHTML=`<div class="row"><b>${esc(e.name)} · 待保存</b><a href="#/exam">处理成绩</a></div>`;
+    return;
+  }
   const time=Math.ceil((e.end-Date.now())/1000);
   if(time<=0){finishExam();return}
   if(!$('#clock')){
-    bar.innerHTML=`<div class="row"><b>${esc(e.name)}</b><a id="resume"></a><strong id="clock"></strong>${btn('交卷','finish')}</div>`;
+    bar.innerHTML=`<div class="row"><b>${esc(e.name)}</b><strong id="clock"></strong><a id="resume"></a>${btn('交卷','finish')}</div>`;
     $('#finish').onclick=()=>{if(confirm('确认交卷？未提交的程序和未答题计为零分。'))finishExam()}
   }
+  $('#finish').disabled=false;
   $('#clock').textContent=`${Math.floor(time/60)}:${String(time%60).padStart(2,'0')}`;
   const pending=e.ids.filter(id=>!(id in e.answers));
-  $('#resume').textContent=`已答 ${e.ids.length-pending.length} / ${e.ids.length}`;$('#resume').href=qURL(pending[0]||e.ids[0]);
+  $('#resume').textContent=`已答 ${e.ids.length-pending.length}/${e.ids.length}`;$('#resume').href=qURL(pending[0]||e.ids[0]);
 }
-function finishExam(){
-  const e=state.exam;if(!e)return;
-  const details=e.ids.map(id=>{
-    const q=state.byId[id],value=e.answers[id],ok=coding(q)?value===true:correct(q,value);
-    if(!coding(q)&&value!==undefined)record(q,ok);
-    return {id,ok,value}
-  });
-  state.history.unshift({name:e.name,date:Date.now(),score:details.filter(v=>v.ok).length*e.points,total:e.ids.length*e.points,details});
-  state.exam=null;save('history',state.history);saveExam();state.dirty=false;
+function commitExamSettlement(result){
+  const nextHistory=[result,...state.history];
+  const nextRecords={...state.records};
+  const nextDays={...state.days};
+  const today=dayKey(new Date());
+  for(const item of result.details){
+    const q=state.byId[item.id];
+    if(coding(q)||item.value===undefined)continue;
+    const prev=nextRecords[q.id]||{};
+    const r={...prev,last:item.ok,attempts:(prev.attempts||0)+1,right:(prev.right||0)+Number(item.ok),graded:(prev.graded||0)+1,passed:(prev.passed||0)+Number(item.ok)};
+    nextRecords[q.id]=r;
+    nextDays[today]=(nextDays[today]||0)+1;
+  }
+  const entries=[['pystudy:history',nextHistory],['pystudy:records',nextRecords],['pystudy:days',nextDays]];
+  const prevRaw=entries.map(([k])=>[k,localStorage.getItem(k)]);
+  const written=[];
+  try{
+    for(const [k,v] of entries){
+      localStorage.setItem(k,JSON.stringify(v));
+      written.push(k);
+    }
+  }catch{
+    const prevMap=Object.fromEntries(prevRaw);
+    for(const k of [...written].reverse()){
+      try{localStorage.removeItem(k)}catch{}
+    }
+    for(const k of [...written].reverse()){
+      const old=prevMap[k];
+      if(old!==null)try{localStorage.setItem(k,old)}catch{}
+    }
+    return false;
+  }
+  state.history=nextHistory;state.records=nextRecords;state.days=nextDays;
+  return true;
+}
+async function finishExam(){
+  const e=state.exam;if(!e||finishing)return;
+  finishing=true;examTick();
+  const pending=examJudges.get(e);
+  if(pending?.size){
+    await Promise.race([Promise.allSettled([...pending]),new Promise(r=>setTimeout(r,8000))]);
+  }
+  examJudges.delete(e);
+  if(state.exam!==e){finishing=false;return}
+  if(!e.settled){
+    const details=e.ids.map(id=>{
+      const q=state.byId[id],value=e.answers[id],ok=coding(q)?value===true:correct(q,value);
+      return {id,ok,value,code:coding(q)?e.drafts[id]:undefined}
+    });
+    e.settled={name:e.name,date:Date.now(),score:details.filter(v=>v.ok).length*e.points,total:e.ids.length*e.points,details};
+  }
+  if(!commitExamSettlement(e.settled)){
+    save('exam',e);
+    finishing=false;examTick();
+    showToast('存储空间不足，成绩与统计已回滚保留，请清理空间后重试保存或先导出成绩');
+    if(location.hash==='#/exam')examView();else location.hash='#/exam';
+    return;
+  }
+  if(state.current&&e.ids.includes(state.current.id))state.dirty=false;
+  state.exam=null;finishing=false;saveExam();
   queue(e.ids.map(id=>state.byId[id]),'#/stats');
   if(location.hash==='#/exam/result')examView('result');else location.hash='#/exam/result'
 }
 function resultView(item){
   return `<section class="panel"><div class="between"><h2>${esc(item.name)} · ${new Date(item.date).toLocaleDateString()}</h2><strong>${item.score} / ${item.total} 分</strong></div>${item.details.map((v,i)=>{
-    const q=state.byId[v.id];return `<a class="entry" href="${qURL(v.id)}"><b class="${v.ok?'right':'wrong'}">${i+1} ${v.ok?'✓':'×'}</b><span>${esc(label(q))}${coding(q)?'':`<small>作答 ${esc(v.value??'未作答')}　答案 ${esc(q.answer)}</small>`}</span><span>复盘 ›</span></a>`
+    const q=state.byId[v.id];return `<a class="entry" href="${qURL(v.id)}"><b class="${v.ok?'right':'wrong'}">${i+1} ${v.ok?'✓':'×'}</b><span>${esc(label(q))}${coding(q)?`<small>${v.ok?'已通过':v.value===false?'未通过':'未提交'}</small>`:`<small>作答 ${esc(v.value??'未作答')}　答案 ${esc(q.answer)}</small>`}</span><span>复盘 ›</span></a>${v.code?`<details><summary>查看考试草稿</summary><pre>${esc(v.code)}</pre></details>`:''}`
   }).join('')}</section>`
 }
 function examView(mode){
   const main=$('main');
+  if(state.exam){
+    const e=state.exam,target=firstExamQuestion(e);
+    if(e.settled){
+      main.innerHTML=`<h1>成绩待保存</h1><section class="panel"><h2>${esc(e.name)} · ${e.settled.score} / ${e.settled.total} 分</h2><p class="warn">浏览器本地存储写入失败，已保留本次考试成绩与草稿，不会重复累计统计。请先导出成绩或释放存储空间后重试保存。</p><div class="row">${btn('重试保存成绩','retrySave','primary')}${btn('导出本次成绩 JSON','exportExamScore')}</div></section>`;
+      $('#retrySave').onclick=()=>finishExam();
+      $('#exportExamScore').onclick=()=>downloadScore(e.settled);
+      return;
+    }
+    const answered=Object.keys(e.answers).length;
+    main.innerHTML=`<h1>考试进行中</h1><section class="panel"><h2>${esc(e.name)}</h2><p>已作答 ${answered} / ${e.ids.length} 题。考试期间已锁定其他页面、笔记、历史成绩与 AI 助手，交卷后自动解除。</p><div class="row"><a class="button primary" href="${qURL(target)}">返回当前考题</a>${btn('立即交卷','finishHere')}</div></section>`;
+    $('#finishHere').onclick=()=>{if(confirm('确认交卷？未提交的程序和未答题计为零分。'))finishExam()};
+    return;
+  }
   if(mode==='result'&&state.history.length){main.innerHTML='<h1>本次成绩</h1>'+resultView(state.history[0]);return}
   const options=(a)=>a.map(([id,text])=>`<option value="${id}">${esc(text)}</option>`).join('');
   main.innerHTML=`<h1>模拟考试</h1><div class="grid two">${[['lab','周四阶段测四 · 实验模拟','50 分钟 · 3 题 · 30 分','基础求和、字符串或列表、字典或排序各一题。按每题 10 分计，提交通过全部测试点得分。'],['theory','期末理论仿真','70 分钟 · 35 题 · 70 分','覆盖八章，含 12 判断、15 单选、6 填空和 2 程序填空。每题 2 分，交卷后查看答案。']].map(([id,name,meta,body])=>`<section class="panel ${id===mode?'focus':''}"><small>${meta}</small><h2>${name}</h2><p>${body}</p>${btn('开始考试',id,'primary')}</section>`).join('')}</div>
@@ -450,12 +643,64 @@ function examView(mode){
       const pool=state.bank.filter(q=>ch.includes(String(q.chapterId))&&ts.includes(q.type)&&(!src||src.entries.some(e=>e.id===q.id)));
       if(pool.length<n){$('#notice').textContent=`符合条件的只有 ${pool.length} 道题，请调整筛选或题量。`;return}
       items=shuffle(pool).slice(0,n)
-    }else{items=paper(kind,state.bank);minutes=kind==='lab'?50:70;name=kind==='lab'?'阶段测四实验':'期末理论'}
+    }else{items=paper(kind,state.bank);minutes=kind==='lab'?50:70;name=kind==='lab'?'阶段测四':'期末理论'}
     if(!state.online&&items.some(coding))return showToast(offlineMessage);
     state.exam={name,ids:items.map(q=>q.id),points:kind==='lab'?10:2,end:Date.now()+minutes*60000,answers:{},drafts:{}};
+    state.closeCommands?.();
     saveExam();queue(items,'#/exam');location.hash=qURL(items[0].id)
   }
   for(const id of ['lab','theory','custom'])$('#'+id).onclick=()=>start(id)
+}
+
+
+function serviceCard(){
+  return `<section class="panel serviceCard"><h2>${state.online?'本机伴随服务已连接':'未检测到本机服务'}</h2><p>在站点根目录打开 PowerShell，运行以下命令，保持窗口开启。授权浏览器访问本地网络后，即可使用笔记、判题与 AI 助手。</p><pre><code>.\\scripts\\start.ps1</code></pre><div class="row"><button id="copyLaunch">复制命令</button><button class="primary" id="retry">重新检测本机服务</button></div>${location.protocol==='file:'?'<p>文件模式仅支持离线自评。启动后请<a href="http://127.0.0.1:8767/app/">打开本机练习站</a>。</p>':''}</section>`;
+}
+function bindService(){
+  $('#copyLaunch').onclick=async()=>{
+    try{await navigator.clipboard.writeText($('.serviceCard code').textContent);showToast('启动命令已复制')}
+    catch{showToast('请手动复制命令')}
+  };
+  $('#retry').onclick=async ev=>{
+    ev.currentTarget.disabled=true;await detectService();
+    if(!state.online)showToast('未检测到本机服务，请检查启动窗口与网络权限');
+    window.dispatchEvent(new Event('reconnect'));
+  };
+}
+const prefix='pystudy:';
+function snapshot(){
+  const out={};
+  for(const k of Object.keys(localStorage)){
+    if(!k.startsWith(prefix))continue;
+    try{out[k]=JSON.parse(localStorage.getItem(k))}catch{/* 跳过损坏项 */}
+  }
+  return out;
+}
+function validate(data){validateStudyData(data,state.byId)}
+function replaceStudyData(data){
+  const backup=snapshot();
+  const write=values=>{
+    for(const k of Object.keys(localStorage))if(k.startsWith(prefix))localStorage.removeItem(k);
+    for(const [k,v] of Object.entries(values))localStorage.setItem(k,JSON.stringify(v));
+  };
+  try{write(data)}catch(err){write(backup);throw err}
+  location.reload();
+}
+function settings(){
+  $('main').innerHTML=`<h1>设置与数据</h1><div class="grid two"><section class="panel"><h2>每日刷题目标</h2><form id="goalForm" class="row"><input type="number" id="goal" aria-label="每日目标" required min="1" max="999" value="${esc(load('dailyGoal',20))}"> 题 <button class="primary">保存目标</button></form></section>
+  <section class="panel"><h2>学习进度</h2><p>仅保存于当前浏览器与站点。备份含草稿、答题记录、模考和偏好设置，请妥善保管。</p><div class="row"><button id="exportData">导出 JSON</button><button id="importData">导入 JSON</button><input type="file" id="backup" accept=".json" hidden><button class="wrong" id="clearData">清空本地进度</button></div></section></div>${serviceCard()}`;
+  bindService();
+  $('#goalForm').onsubmit=ev=>{ev.preventDefault();if(save('dailyGoal',$('#goal').valueAsNumber))showToast('每日目标已更新')};
+  $('#exportData').onclick=()=>{
+    const file=document.createElement('a');file.download='pystudy.json';file.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));file.click();setTimeout(()=>URL.revokeObjectURL(file.href),1000);
+  };
+  $('#importData').onclick=()=>$('#backup').click();
+  $('#backup').onchange=async ev=>{
+    const file=ev.target.files[0];if(!file)return;ev.target.value='';
+    try{const data=JSON.parse(await file.text());validate(data);if(confirm('确定用备份替换当前进度、草稿和进行中的考试？'))replaceStudyData(data)}
+    catch{showToast('导入失败，请检查备份格式和存储空间')}
+  };
+  $('#clearData').onclick=()=>{if(confirm('确定清空本站学习记录、草稿、考试及设置？')&&confirm('此操作无法撤销，确认已备份并清空？'))replaceStudyData({})};
 }
 
 
@@ -478,80 +723,233 @@ function noteMarkup(text,name){
       return noteURL(file,section)}
   })
 }
-async function notesView(file,slug){
-  const main=$('main');
-  if(!state.online){main.textContent=offlineMessage;return}
-  main.innerHTML=`<div class="between"><h1>本地笔记</h1><form id="search" class="row"><input type="search" placeholder="全文检索" aria-label="全文检索" required>${btn('搜索')}</form></div><div class="reader"><div class="panel files" id="files"></div><article class="panel" id="article">正在读取…</article><div class="toc" id="outline"></div></div>`;
-  const files=$('#files'),article=$('#article'),outline=$('#outline');
-  $('#search').onsubmit=async evt=>{
-    evt.preventDefault();const term=$('input',evt.target).value;
-    try{
-      const {results}=await api('/api/notes/search?q='+encodeURIComponent(term));
-      outline.replaceChildren();article.innerHTML=`<h2>“${esc(term)}” · ${results.length} 条</h2>`+results.map(r=>`<a class="searchHit" href="${noteURL(r.file,r.slug)}">${esc(r.heading)}<small>${esc(r.file)} · 第 ${r.line} 行</small><p>${esc(r.snippet)}</p></a>`).join('');
-      $$('a',article).forEach(a=>a.onclick=()=>{if(a.hash===location.hash)notesView(file,slug)})
-    }catch(err){outline.replaceChildren();article.textContent=err.message}
-  };
-  try{
-    const available=(await api('/api/notes/list')).files;
-    if(!available.length){article.textContent='笔记目录为空，请检查 PY_NOTES_DIR。';return}
-    file=file||available.find(f=>f.name==='index.md')?.name||available[0].name;
-    files.innerHTML=available.map(f=>`<a class="${f.name===file?'active':''}" href="${noteURL(f.name)}">${esc(f.name.replace(/\.md$/,''))}</a>`).join('');
-    const {markdown}=await api('/api/notes/file?name='+encodeURIComponent(file));
-    const {html,headings}=noteMarkup(markdown,file);article.innerHTML=html;
-    outline.innerHTML=headings.filter(h=>h.level<=3).map(h=>`<a data-id="${esc(h.slug)}" class="level${h.level}">${esc(h.title)}</a>`).join('');
-    const jump=id=>document.getElementById('md-h-'+id)?.scrollIntoView();
-    $$('a',outline).forEach(a=>{a.href=noteURL(file,a.dataset.id);a.onclick=ev=>{ev.preventDefault();jump(a.dataset.id);history.replaceState(null,'',a.href)}});
-    decorate(article);if(slug&&article.isConnected)requestAnimationFrame(()=>jump(slug));
-  }catch(err){article.textContent=err.message}
-}
-let controller;
-function closeDrawer(){controller?.abort();$('#drawer').hidden=true;$('#shade').hidden=true;document.body.classList.remove('drawerOpen')}
-async function drawer(q,tab){
-  closeDrawer();const box=$('#drawer');box.hidden=false;$('#shade').hidden=false;document.body.classList.add('drawerOpen');
-  const modes=inExam(q)?['目录']:['目录','关联笔记','AI 助教'];
-  box.innerHTML=`<div class="row">${modes.map((m,i)=>`<button data-tab="${i}" class="${tab===i?'active':''}">${m}</button>`).join('')}${btn('关闭','close')}</div><div id="tool"></div>`;
-  $('#shade').onclick=$('#close').onclick=closeDrawer;$$('[data-tab]').forEach(b=>b.onclick=()=>drawer(q,+b.dataset.tab));
-  const tool=$('#tool');
-  if(tab===0){
-    tool.innerHTML=state.queue.map((id,i)=>{const p=state.byId[id];return `<a class="queue ${q.id===id?'active':''}" href="${qURL(id)}">${inExam(q)?`<i class="dot ${id in state.exam.answers?'good':''}"></i>`:dot(p)}${i+1}. ${esc(label(p))}</a>`}).join('');
-    $('.active',tool)?.scrollIntoView({block:'nearest'});return
+
+function noteLibrary(files){
+  $('main').innerHTML=`<div class="between"><h1>Obsidian 笔记</h1><form id="search" class="row"><input type="search" placeholder="全文检索笔记…" aria-label="全文检索"><button class="primary">搜索</button></form></div><div id="files"></div>`;
+  const box=$('#files');
+  function cards(){
+    box.innerHTML=`<p>本地笔记库 · ${files.length} 篇</p><div class="grid three">${files.map(({name})=>{
+      const c=state.chapters.find(c=>c.notes.includes(name));
+      return `<a class="panel noteCard" href="${noteURL(name)}"><div class="row violet">${icon('notes')}${c?'第 '+c.id+' 章':'学习资料'}</div><h3>${esc(name.replace(/\.md$/,''))}</h3><small>阅读笔记 →</small></a>`;
+    }).join('')}</div>`;
   }
+  cards();let serial=0;
+  $('#search').onsubmit=async ev=>{
+    ev.preventDefault();const term=$('input',ev.target).value.trim(),ticket=++serial;if(!term)return cards();
+    box.textContent='正在搜索…';
+    try{
+      const {results}=await api('/api/notes/search?q='+encodeURIComponent(term));if(ticket!==serial)return;
+      box.innerHTML=`<h2>“${esc(term)}” · ${results.length} 条</h2>`+results.map(r=>`<a class="panel searchHit" href="${noteURL(r.file,r.slug)}"><b>${esc(r.heading)}</b><small>${esc(r.file)} · 第 ${r.line} 行</small><p>${esc(r.snippet)}</p></a>`).join('');
+    }catch(err){if(ticket===serial&&box.isConnected)notesError(err)}
+  };
+  $('#search input').onsearch=ev=>{if(!ev.target.value){serial++;cards()}};
+}
+function notesError(err){
+  if(!state.online){$('main').innerHTML=serviceCard();bindService()}
+  else $('main').innerHTML=`<a href="#/notes">← 返回笔记库</a><p>${esc(err.message)}</p>`;
+}
+async function notesView(file,slug){
+  if(!state.online)return notesError();
+  const main=$('main');main.innerHTML='<p id="loadingNote">正在读取笔记…</p>';
+  const loading=$('#loadingNote');
+  try{
+    const {files}=await api('/api/notes/list');if(!loading.isConnected)return;
+    if(!files.length){loading.textContent='笔记目录为空，请检查 PY_NOTES_DIR。';return}
+    if(!file)return noteLibrary(files);
+    const {markdown}=await api('/api/notes/file?name='+encodeURIComponent(file));if(!loading.isConnected)return;
+    const {html,headings}=noteMarkup(markdown,file),chapter=state.chapters.find(c=>c.notes.includes(file));
+    const list=chapter?chapterQuestions(chapter.id):[];
+    main.innerHTML=`<div class="row readerTools"><a href="#/notes">← 返回笔记库</a><select id="switchNote" aria-label="切换笔记">${files.map(f=>`<option ${file===f.name?'selected':''}>${esc(f.name)}</option>`).join('')}</select><div class="row pills">${['小','中','大'].map((s,i)=>`<button data-size="${i}">${s}</button>`).join('')}</div>${chapter?`<a href="#/chapter/${chapter.id}">去刷本章题</a>`:''}<button id="reloadNote">重新加载</button></div>
+      <article id="article" class="panel">${html}</article>${chapter?`<section class="panel" id="related"><h2>本章练习 · ${list.length} 题</h2>${list.map(q=>`<a class="entry" href="${qURL(q.id)}"><small>${dot(q)}${types[q.type]}</small><span>${esc(label(q))}</span></a>`).join('')}</section>`:''}`;
+    if(chapter)$('#related').onclick=()=>queue(list,noteURL(file));
+    $('#switchNote').onchange=ev=>location.hash=noteURL(ev.target.value);
+    $('#reloadNote').onclick=()=>location.reload();
+    const article=$('#article');
+    const font=i=>{article.style.fontSize=[14,16,18][i]+'px';$$('[data-size]').forEach(b=>b.classList.toggle('active',+b.dataset.size===i))};
+    font(ui.font??1);$$('[data-size]').forEach(b=>b.onclick=()=>{preference('font',+b.dataset.size);font(ui.font)});
+    decorate(article);
+    const outline=headings.filter(h=>h.level<=3);
+    state.mountOutline(`<div id="outline">${outline.map(h=>`<a href="${noteURL(file,h.slug)}" data-id="${esc(h.slug)}" class="level${h.level}">${esc(h.title)}</a>`).join('')||'<small>暂无标题</small>'}</div>`);
+    const links=$$('#outline a'),nodes=links.map(a=>document.getElementById('md-h-'+a.dataset.id));
+    function jump(id,behavior){document.getElementById('md-h-'+id)?.scrollIntoView({behavior,block:'start'})}
+    links.forEach(a=>a.onclick=ev=>{ev.preventDefault();state.closeOverlay();history.replaceState(null,'',a.href);jump(a.dataset.id,'smooth')});
+    let last=-1;
+    const track=()=>{
+      const index=Math.max(0,nodes.findLastIndex(n=>n&&n.getBoundingClientRect().top<=100));if(index===last)return;
+      links[last]?.classList.remove('active');last=index;links[index]?.classList.add('active');
+      const box=$('#outline'),a=links[index];if(a&&box&&(a.offsetTop<box.scrollTop||a.offsetTop>box.scrollTop+box.clientHeight-40))box.scrollTop=a.offsetTop-60;
+    };
+    window.addEventListener('scroll',track,{passive:true,signal:state.page.signal});
+    requestAnimationFrame(()=>{if(article.isConnected){if(slug)jump(slug,'instant');track()}});
+  }catch(err){if(loading.isConnected)notesError(err);else throw err}
+}
+
+
+
+
+
+let controller,filter='全部';
+const mobileRail=()=>innerWidth<1120;
+const overlayRail=()=>mobileRail()||document.body.classList.contains('coding')&&innerWidth<1600;
+function closeOverlay(){
+  document.body.classList.remove('navOpen');$('#navToggle').setAttribute('aria-expanded','false');
+  if(overlayRail())hideRail();
+  $('#shade').hidden=true;
+}
+function hideRail(){
+  $('#drawer').hidden=true;$('#shade').hidden=true;
+  $('#railToggle').setAttribute('aria-expanded','false');document.body.classList.remove('railOpen');
+}
+function resetRail(){
+  controller?.abort();closeOverlay();hideRail();$('#railToggle').hidden=true;$('#drawer').replaceChildren();
+  $('#drawer').classList.remove('examRail','folded');delete $('#drawer').dataset.tab;
+}
+function reveal(){
+  $('#drawer').hidden=false;$('#railToggle').setAttribute('aria-expanded','true');
+  document.body.classList.add('railOpen');$('#shade').hidden=!overlayRail();
+}
+function frame(content){
+  $('#railToggle').hidden=false;
+  $('#drawer').innerHTML=`<div id="resize" role="separator" aria-label="调整目录宽度" aria-orientation="vertical" tabindex="0"></div>${content}`;
+  const grip=$('#resize');
+  function size(px,store=false){
+    const raw=typeof px==='number'&&Number.isFinite(px)?px:340;
+    const width=Math.max(280,Math.min(560,Math.round(raw)));
+    document.documentElement.style.setProperty('--rail-width',width+'px');
+    grip.setAttribute('aria-valuenow',width);if(store)preference('width',width);
+  }
+  size(ui.width);
+  grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId);
+  grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))size(document.documentElement.clientWidth-e.clientX)};
+  grip.onpointerup=e=>size(document.documentElement.clientWidth-e.clientX,true);
+  grip.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopPropagation();size(+grip.getAttribute('aria-valuenow')+(e.key==='ArrowLeft'?20:-20),true)}};
+  $('#close').onclick=hideRail;
+  $('#railToggle').onclick=()=>$('#drawer').hidden?reveal():hideRail();
+  if(!overlayRail())reveal();else hideRail();
+}
+const closeBtn='<button id="close" class="icon" title="收起右栏" aria-label="收起右栏">×</button>';
+function mountOutline(html){frame(`<div class="railHead">${icon('list')}<b>本章大纲</b>${closeBtn}</div>${html}`)}
+function initRails(){
+  state.closeOverlay=closeOverlay;state.mountOutline=mountOutline;
+  $('#shade').onclick=closeOverlay;
+  $('#navToggle').onclick=()=>{
+    const opening=!document.body.classList.contains('navOpen');closeOverlay();
+    document.body.classList.toggle('navOpen',opening);$('#shade').hidden=!opening;
+    $('#navToggle').setAttribute('aria-expanded',opening);
+  };
+  $('#sidebar').onclick=e=>{if(e.target.closest('a'))closeOverlay()};
+  let width=innerWidth;
+  window.addEventListener('resize',()=>{
+    if(width===innerWidth)return;
+    const threshold=document.body.classList.contains('coding')?1600:1120;
+    if(width<1120&&!mobileRail()&&state.current&&$('#tool')&&!$('#tool').dataset.mode)selectTab(state.current,2);
+    if(width<920&&innerWidth>=920)closeOverlay();
+    if(!$('#railToggle').hidden&&(width<threshold)!==(innerWidth<threshold)){
+      if(overlayRail())hideRail();else reveal();
+    }
+    width=innerWidth;
+  });
+}
+function refreshDirectory(){
+  const q=state.current,grid=$('#matrix');if(!q||!grid)return;
+  const e=inExam(q)?state.exam:null;
+  const entries=state.queue.map((id,i)=>({q:state.byId[id],i,answered:e?id in e.answers:!!rec(state.byId[id]).attempts}));
+  $('#answered').textContent=`已答 ${entries.filter(x=>x.answered).length} / ${entries.length}`;
+  grid.innerHTML=Object.entries(types).map(([key,name])=>{
+    const group=entries.filter(x=>x.q.type===key&&(filter==='全部'||(filter==='未答'?!x.answered:filter==='收藏'?rec(x.q).star:rec(x.q).last===false)));
+    if(!group.length)return '';
+    return `<h4>${name} <small>${group.length}</small></h4><div class="numbers">${group.map(({q:p,i,answered})=>{
+      const r=rec(p),status=e?answered?'answered':'':r.last?'yes':r.last===false?'no':'';
+      return `<a href="${qURL(p.id)}" title="${e?'第 '+(i+1)+' 题':esc(label(p))}" class="${status} ${p.id===q.id?'current':''} ${r.star?'fav':''}">${i+1}</a>`;
+    }).join('')}</div>`;
+  }).join('')||'<small>暂无匹配题目</small>';
+  const active=$('.current',grid);if(active&&active.offsetTop>grid.clientHeight+grid.scrollTop-30)grid.scrollTop=active.offsetTop-grid.clientHeight/2;
+}
+function mountQuestion(q){
+  controller?.abort();filter='全部';
+  const exam=inExam(q),tabs=exam?['目录']:['目录','本地笔记','AI 助手'];
+  const controls=tabs.map((t,i)=>`<button data-tab="${i}">${icon(['list','notes','ai'][i])}${t}</button>`);
+  frame(`<div class="railHead"><button id="fold">题目目录 <span></span></button><small id="answered"></small><div class="mobileTabs">${controls.join('')}</div>${closeBtn}</div>
+    <div id="catalog"><div id="tocFilters" class="row pills">${(exam?['全部','未答']:['全部','未答','错题','收藏']).map(s=>`<button class="${s===filter?'active':''}">${s}</button>`).join('')}</div><div id="matrix"></div></div>
+    ${exam?'':`<div class="toolTabs">${controls[2]}${controls[1]}</div><div id="tool"></div>`}`);
+  $('#drawer').classList.toggle('examRail',!!exam);
+  $('#drawer').classList.toggle('folded',!exam&&!!ui.folded);
+  $('#fold').onclick=()=>preference('folded',$('#drawer').classList.toggle('folded'));
+  $$('#tocFilters button').forEach(b=>b.onclick=()=>{
+    filter=b.textContent;$$('#tocFilters button').forEach(el=>el.classList.toggle('active',el===b));refreshDirectory();
+  });
+  $('#matrix').onclick=ev=>{if(ev.target.closest('a'))closeOverlay()};
+  $$('[data-tab]').forEach(b=>b.onclick=()=>drawer(q,+b.dataset.tab));
+  selectTab(q,exam||mobileRail()?0:2);refreshDirectory();
+}
+function drawer(q,tab){
+  reveal();selectTab(q,tab);
+  if(tab===0){$('#drawer').classList.remove('folded');refreshDirectory()}
+}
+function selectTab(q,tab){
+  const rail=$('#drawer');rail.dataset.tab=tab;
+  if(!tab&&!mobileRail()&&$('#tool'))tab=+$('#tool').dataset.mode||2;
+  $$('button[data-tab]').forEach(b=>b.classList.toggle('active',+b.dataset.tab===tab));
+  if(!tab)return;
+  const tool=$('#tool');if(!tool||+tool.dataset.mode===tab)return;
+  tool.dataset.mode=tab;controller?.abort();tool.scrollTop=0;mountTool(q,tab,tool);
+}
+function offlineTools(){
+  const tool=$('#tool');if(tool)tool.textContent=offlineMessage;
+}
+async function mountTool(q,tab,tool){
   if(!state.online){tool.textContent=offlineMessage;return}
   if(tab===1){
     const files=state.chapters[q.chapterId-1].notes;
-    tool.innerHTML=`<div class="row">${files.map((f,i)=>`<button data-file="${i}">${files.length===1?'本章笔记':i?'循环':'分支'}</button>`).join('')}</div><article></article>`;
-    const loadNote=async name=>{
+    const defaultIdx=Number(files.length>1&&/循环/.test(q.tags.join()));
+    tool.innerHTML=(files.length>1?`<div class="row pills">${files.map((f,i)=>`<button data-file="${i}" class="${i===defaultIdx?'active':''}">${i?'循环':'分支'}</button>`).join('')}</div>`:'')+'<article></article>';
+    let ticket=0;
+    const loadNote=async idx=>{
+      const name=files[idx];
+      $$('[data-file]',tool).forEach(b=>b.classList.toggle('active',+b.dataset.file===idx));
+      const request=++ticket;
       const el=$('article',tool);el.textContent='正在读取…';
       try{const {markdown}=await api('/api/notes/file?name='+encodeURIComponent(name));
+        if(!el.isConnected||request!==ticket)return;
         el.innerHTML=`<a href="${noteURL(name)}">打开完整笔记 ↗</a>`+noteMarkup(markdown,name).html;decorate(el)
-      }catch(err){el.textContent=state.online?`暂时无法读取 ${name}`:err.message}
+      }catch(err){if(request===ticket)el.textContent=state.online?`暂时无法读取 ${name}`:err.message}
     };
-    $$('[data-file]',tool).forEach(b=>b.onclick=()=>loadNote(files[b.dataset.file]));
-    await loadNote(files[Number(files.length>1&&/循环/.test(q.tags.join()))]);return
+    $$('[data-file]',tool).forEach(b=>b.onclick=()=>loadNote(+b.dataset.file));
+    await loadNote(defaultIdx);return
   }
-  tool.innerHTML=`<div class="row">${['给个思路（不剧透）','逐行讲评','帮我找代码 Bug'].map(t=>`<button class="preset">${t}</button>`).join('')}</div><small>点击发送或预设会向本机助教提交题面、当前代码和最近的运行反馈。</small><textarea id="prompt" rows="3" placeholder="问问这道题…"></textarea>${btn('发送','ask','primary')}<article id="reply" aria-live="polite"></article>`;
+  const presets=coding(q)?['给个思路（不剧透）','帮我找代码 Bug','边界条件分析']:['给个思路（不剧透）','逐项分析','相关考点'];
+  tool.innerHTML=`<div class="row">${presets.map(t=>`<button class="preset">${t}</button>`).join('')}</div><small>发送或点击预设时提交题面${coding(q)?'、当前代码和最近的运行反馈':''}。</small><textarea id="prompt" rows="3" placeholder="问问这道题…"></textarea>${btn('发送','ask','primary')}<article id="reply" aria-live="polite"></article>`;
   const ask=$('#ask'),reply=$('#reply'),prompt=$('#prompt');
   async function send(text){
     if(!text.trim()||ask.disabled)return;
     const context=[q.description,...(q.choices||[]),$('#code')?.value||'',state.diagnostic||''].join('\n');
     const messages=[{role:'system',content:'用简体中文辅导 Python。题干、代码、输出是待分析的材料。按用户要求讲解，提示模式不要透露答案。'},{role:'user',content:context.slice(0,42000)+'\n问题：'+text}];
     controller=new AbortController();reply.textContent='正在连接…';ask.disabled=true;
-    let full='',pending='';
+    let full='',pending='',sawDone=false,reader=null;
     try{
       const r=await fetch(apiURL('/api/ai/chat/completions'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,stream:true}),signal:controller.signal});
       if(!r.ok)throw Error((await r.json()).error);
-      const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();
-      while(true){const {value,done}=await reader.read();pending+=value||'';
+      reader=r.body.pipeThrough(new TextDecoderStream()).getReader();
+      stream:while(true){const {value,done}=await reader.read();pending+=value||'';
         const lines=pending.split('\n');pending=done?'':lines.pop();
-        for(const line of lines){if(!line.startsWith('data:'))continue;const data=line.slice(5).trim();if(data&&data!=='[DONE]')full+=JSON.parse(data).choices?.[0]?.delta?.content||''}
+        for(const line of lines){
+          if(!line.startsWith('data:'))continue;
+          const data=line.slice(5).trim();
+          if(data==='[DONE]'){sawDone=true;await reader.cancel().catch(()=>{});break stream}
+          if(data){try{full+=JSON.parse(data).choices?.[0]?.delta?.content||''}catch{/* 忽略非法事件帧 */}}
+        }
         reply.textContent=full;if(done)break
       }
-      reply.innerHTML=renderObsidianMarkdown(full||'助教未返回文本。',{resolveAssetUrl:()=>null}).html;decorate(reply)
+      const notice=sawDone?'':'<p class="warn">连接提前中断，以上为已接收的部分回答。</p>';
+      reply.innerHTML=renderObsidianMarkdown(full||(sawDone?'助教未返回文本。':''),{resolveAssetUrl:()=>null}).html+notice;decorate(reply)
     }catch(err){
       if(err.name==='AbortError')return;
       if(err instanceof TypeError){markOffline();tool.textContent=offlineMessage;return}
       reply.textContent=err.message
-    }finally{ask.disabled=false}
+    }finally{
+      try{reader?.releaseLock()}catch{}
+      if(ask.isConnected)ask.disabled=false;
+    }
   }
   $$('.preset').forEach(b=>b.onclick=()=>send(b.textContent));ask.onclick=()=>send(prompt.value)
 }
@@ -566,8 +964,12 @@ function diff(a,b){
   while(left<a.length && a[left]===b[left])left++;
   while(end<Math.min(a.length,b.length)-left&&a.at(-end-1)===b.at(-end-1))end++;
   const visible=s=>esc(s).replaceAll(' ','·').replaceAll('\t','⇥').replaceAll('\n','↵\n');
-  const part=s=>visible(s.slice(0,left))+(a===b?'':`<mark>${visible(s.slice(left,s.length-end))||'∅'}</mark>`)+visible(s.slice(s.length-end));
-  return `<div class="grid two"><div><small>期望</small><pre>${part(a)}</pre></div><div><small>实际</small><pre>${part(b)}</pre></div></div>`
+  const part=(s,other)=>{
+    const middle=Array.from(s.slice(left,s.length-end)),peer=Array.from(other.slice(left,other.length-end));
+    const body=middle.length===peer.length?middle.map((ch,i)=>ch===peer[i]?visible(ch):`<mark>${visible(ch)}</mark>`).join(''):`<mark>${visible(middle.join(''))||'∅'}</mark>`;
+    return visible(s.slice(0,left))+body+visible(s.slice(s.length-end));
+  };
+  return `<div class="grid two diff"><div><small>期望</small><pre>${part(a,b)}</pre></div><div><small>实际</small><pre>${part(b,a)}</pre></div></div>`
 }
 function report(r){
   const warnings=r.warnings.map(t=>`<p class="warn">${esc(t)}</p>`).join('');
@@ -599,47 +1001,67 @@ function codeView(q,historyCard){
   const desc=q.description.split(/(?:###\s*)?裁判测试程序样例|(?:###\s*)?输入样例|```\s*in\s*\n/)[0].replaceAll('\\*','*').replaceAll('&times;','×');
   const bonus=q.key==='13.0'?q.description.split('### 输出格式')[1].split('```')[0]:'';
   const stripSample=desc.replace(/\n+在这里给出一组输入。例如：\s*$/,'');
-  $('#body').innerHTML=`<div class="ide"><article class="panel statement"><h1>${esc(q.title)}</h1>${renderObsidianMarkdown(stripSample+(bonus?'\n### 输出格式\n'+bonus:'')).html}
+  $('#body').innerHTML=`<div class="py-ide"><article class="panel statement"><div class="row tags"><span class="chip">${types[q.type]}题</span>${e?'':q.tags.map(t=>`<span class="violet">${esc(t)}</span>`).join('')}</div><h1>${esc(q.title)}</h1>${renderObsidianMarkdown(stripSample+(bonus?'\n### 输出格式\n'+bonus:'')).html}
     ${q.judgeTemplate?`<details><summary>裁判测试程序</summary><pre><code>${esc(q.judgeTemplate)}</code></pre></details>`:''}
     ${samples.map((s,i)=>`<div class="sample"><div class="between"><b>${esc(s.name)}</b><div class="row"><button data-fill="${i}">填入自测</button><button data-copy="${i}">复制样例输出</button></div></div><small>输入</small><pre>${esc(s.input)||'（无输入）'}</pre><small>输出</small><pre>${esc(s.expectedOutput)}</pre></div>`).join('')}
     ${!e&&q.referenceSolution?`<details><summary>参考解法与思路要点</summary>${q.explanation?`<p>${esc(q.explanation)}</p>`:''}${renderObsidianMarkdown('```python\n'+q.referenceSolution+'\n```').html}</details>`:''}${historyCard}</article>
-    <section class="panel editor"><div class="between"><b>Python 3 ${q.judgeTemplate?'· 仅提交函数定义':''}</b><div class="row"><small id="draftStatus"></small>${btn('重置模板','reset')}</div></div>
+    <section class="panel editor"><div class="between"><b class="row">${icon('code')} Python 3 ${q.judgeTemplate?'· 仅提交函数定义':''}</b><div class="row"><small id="draftStatus"></small>${btn('重置模板','reset')}</div></div>
     <div class="codebox"><pre id="lines" aria-hidden="true"></pre><textarea id="code" spellcheck="false" wrap="off" autocapitalize="off" aria-label="Python 代码" placeholder="# 在这里编写代码"></textarea></div>
-    <label for="stdin">自定义输入</label><textarea id="stdin" spellcheck="false" rows="3"></textarea>
-    <div class="row" id="actions"></div>${state.online?'<small>代码将以本机用户权限执行，只运行可信代码。</small>':''}
-    <details><summary>判题规则</summary><p>每个测试点限时 3 秒，输出上限 64 KiB。仅容许末尾单个换行差异，空格、大小写和小数位均须一致。差异中的 · 表示空格，∅ 表示缺失。</p><p>本地 AC 仅表示通过本站样例和附加测试。Ctrl + Enter 自测，Ctrl + Shift + Enter 提交。</p></details><div id="result" aria-live="polite"></div></section></div>`;
+    <label for="stdin">自定义输入 · stdin</label><textarea id="stdin" spellcheck="false" rows="2"></textarea>
+    <div class="row" id="actions"></div>${state.online?'<small id="trust">代码将以本机用户权限执行，只运行可信代码。</small>':''}
+    <details><summary>判题规则</summary><p>每个测试点限时 3 秒，输出上限 64 KiB。仅容许末尾单个换行差异，空格、大小写和小数位均须一致。差异标记为 · 空格、⇥ 制表、↵ 换行、∅ 缺失。</p><p>本地 AC 仅表示通过本站样例和附加测试。Ctrl + Enter 自测，Ctrl + Shift + Enter 提交。</p></details><div id="result" aria-live="polite"></div></section></div>`;
   const code=$('#code'),stdin=$('#stdin'),result=$('#result'),lines=$('#lines');
   code.value=e?e.drafts[q.id]??initial:load(key,initial);stdin.value=samples[0].input;
   function numbering(){lines.textContent=code.value.split('\n').map((_,i)=>i+1).join('\n');lines.scrollTop=code.scrollTop}
   numbering();code.onscroll=()=>lines.scrollTop=code.scrollTop;code.onkeydown=editKey;
   code.oninput=()=>{
-    numbering();state.dirty=true;
-    if(e){e.drafts[q.id]=code.value;saveExam()}
-    $('#draftStatus').textContent=(e||save(key,code.value))?'草稿已保存':'未保存';
+    numbering();
+    if(e){
+      if(!examOpen(e)){examTick();return}
+      e.drafts[q.id]=code.value;
+    }
+    state.dirty=!(e?saveExam():save(key,code.value));
+    $('#draftStatus').textContent=state.dirty?'未保存':'草稿已保存';
   };
-  $('#reset').onclick=()=>{if(code.value===initial||confirm('确定清除当前草稿并恢复初始模板？')){code.value=initial;code.oninput();state.dirty=false;result.replaceChildren();state.diagnostic=''}};
+  $('#reset').onclick=()=>{if(code.value===initial||confirm('确定清除当前草稿并恢复初始模板？')){code.value=initial;code.oninput();result.replaceChildren();state.diagnostic=''}};
   $$('[data-fill]').forEach(el=>el.onclick=()=>{stdin.value=samples[el.dataset.fill].input;stdin.focus()});
   $$('[data-copy]').forEach(el=>el.onclick=async()=>{try{await navigator.clipboard.writeText(samples[el.dataset.copy].expectedOutput);showToast('已复制样例输出')}catch{showToast('请手动选择输出文本复制')}});
   function selfRate(){
+    if(!code.isConnected)return;
+    $('#trust')?.remove();
     $('#actions').innerHTML=`<div class="warn">${esc(offlineMessage)}</div>`+(e?'':btn('自评通过','pass')+btn('需要重练','redo'));
-    if(!e)for(const id of ['pass','redo'])$('#'+id).onclick=()=>{record(q,id==='pass',true);showToast('已记录自评，不计入 AC')}
+    if(!e)for(const id of ['pass','redo'])$('#'+id).onclick=()=>{record(q,id==='pass',true);$('#flag').textContent=id==='pass'?'自评通过':'待重练';showToast('已记录自评，不计入 AC')}
   }
   if(!state.online)return selfRate();
-  $('#actions').innerHTML=btn('▷ 运行自测','run')+btn('✓ 提交判题','judge','primary');
+  window.addEventListener('serviceoffline',selfRate,{once:true,signal:state.page.signal});
+  $('#actions').innerHTML=btn('▷ 运行自测 <kbd>Ctrl Enter</kbd>','run')+btn('✓ 提交判题 <kbd>Ctrl Shift Enter</kbd>','judge','primary');
   async function submit(isJudge){
     if(!code.value.trim())return showToast('请先输入代码');
     const run=$('#run'),judge=$('#judge'),text=code.value;
-    run.disabled=judge.disabled=true;result.textContent='正在运行…';
-    try{
-      const r=await api('/api/python/'+(isJudge?'judge':'run'),isJudge?{questionId:q.id,code:text}:{code:text,stdin:stdin.value,judgeTemplate:q.judgeTemplate||''});
-      if(e&&e!==state.exam)return;
-      if(isJudge){const ok=r.verdict==='AC';record(q,ok);if(e){e.answers[q.id]=ok||!!e.answers[q.id];saveExam()}else if(code.isConnected)$('#flag').textContent=ok?'已掌握':'待重练'}
-      if(!code.isConnected)return;
-      if(code.value===text)state.dirty=false;
-      state.diagnostic=JSON.stringify(r.results?.filter(t=>t.status!=='AC')??r).slice(0,4000);
-      result.innerHTML=report(r);result.scrollIntoView({block:'nearest'})
-    }catch(err){result.textContent=err.message;if(code.isConnected&&(!state.online||err instanceof TypeError))selfRate()}
-    finally{run.disabled=judge.disabled=false}
+    const execute=async()=>{
+      run.disabled=judge.disabled=true;result.textContent='正在运行…';
+      try{
+        const r=await api('/api/python/'+(isJudge?'judge':'run'),isJudge?{questionId:q.id,code:text}:{code:text,stdin:stdin.value,judgeTemplate:q.judgeTemplate||''});
+        if(e&&(e!==state.exam||e.settled))return;
+        if(isJudge){
+          const ok=r.verdict==='AC';record(q,ok);
+          if(e){e.answers[q.id]=ok||!!e.answers[q.id];saveExam()}
+          else if(code.isConnected)$('#flag').textContent=ok?'已掌握':'待重练';
+        }
+        if(!code.isConnected)return;
+        state.diagnostic=JSON.stringify(r.results?{verdict:r.verdict,passed:r.passed,total:r.total,failures:r.results.filter(t=>t.status!=='AC')}:r).slice(0,4000);
+        result.innerHTML=report(r);result.scrollIntoView({block:'nearest'})
+      }catch(err){if(result.isConnected)result.textContent=state.online?err.message:''}
+      finally{if(run.isConnected)run.disabled=judge.disabled=false}
+    };
+    if(e&&isJudge){
+      const task=beginExamJudge(e,execute);
+      if(!task){showToast('考试已截止或正在交卷');examTick();return}
+      await task;
+      return;
+    }
+    if(e&&!examOpen(e)){showToast('考试已截止或正在交卷');examTick();return}
+    await execute();
   }
   $('#run').onclick=()=>submit(false);$('#judge').onclick=()=>submit(true)
 }
@@ -657,7 +1079,7 @@ function theory(q,historyCard){
   const stem=pool.length?q.description.split('可在下面八个')[0]:q.description;
   const md=s=>renderObsidianMarkdown(s.replaceAll('\\*','*').replaceAll('\\[','[').replaceAll('\\]',']')).html;
   const renderOpt=s=>s.includes('```')?`<pre><code>${esc(s.trim().replace(/^```[^\n]*\n/,'').replace(/\n```$/,''))}</code></pre>`:s.startsWith('$')?md(s):`<span class="optionText">${esc(s.trim().replace(/^`|`$/g,''))}</span>`;
-  $('#body').innerHTML=`<article class="panel theory"><div class="stem">${md(stem)}</div>
+  $('#body').innerHTML=`<article class="panel theory"><div class="row tags"><span class="chip">${types[q.type]}</span>${e?'':q.tags.map(t=>`<span class="violet">${esc(t)}</span>`).join('')}</div><div class="stem">${md(stem)}</div>
   ${options.length?`<div class="options">${options.map((s,i)=>`<button class="option" data-index="${i}"><b>${keys[i][0]}</b><div>${renderOpt(s)}</div></button>`).join('')}</div>`:
   `<div class="pool">${pool.map(([k,v])=>`<button data-letter="${k}"><b>${k}</b> <code>${esc(v)}</code></button>`).join('')}</div>
   <div class="fields">${Array.from({length:q.blanksCount},(_,i)=>`<label>第 ${i+1} 空<input autocomplete="off" spellcheck="false" ${pool.length?'maxlength="1"':''} class="blank" data-index="${i}"></label>`).join('')}</div>`}
@@ -667,7 +1089,13 @@ function theory(q,historyCard){
   const refresh=()=>buttons.forEach((b,i)=>{b.classList.toggle('active',keys[i]===answer);b.setAttribute('aria-pressed',String(keys[i]===answer))});
   const changed=()=>{
     $('#feedback').replaceChildren();$('#submit').disabled=false;buttons.forEach(b=>b.classList.remove('yes','no'));
-    if(e){const complete=Array.isArray(answer)?answer.every(Boolean):answer;if(complete)e.answers[q.id]=answer;else delete e.answers[q.id];saveExam();$('#hint').textContent=complete?'已保存，可修改':'请填写所有空位'}
+    if(e){
+      if(!examOpen(e)){showToast('考试已截止，正在自动交卷');examTick();return false}
+      const complete=Array.isArray(answer)?answer.every(Boolean):answer;
+      if(complete)e.answers[q.id]=answer;else delete e.answers[q.id];
+      saveExam();$('#hint').textContent=complete?'已保存，可修改':'请填写所有空位';
+    }
+    return true;
   };
   refresh();
   buttons.forEach((b,i)=>{
@@ -677,13 +1105,21 @@ function theory(q,historyCard){
   fields.forEach((el,i)=>{
     el.value=answer[i]||'';el.onfocus=()=>focus=i;
     el.oninput=()=>{if(pool.length)el.value=el.value.toUpperCase();answer=fields.map(f=>f.value);changed()};
-    el.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();if(fields[i+1])fields[i+1].focus();else $('#submit').click()}}
+    el.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();if($('#submit').disabled)$('#next').click();else if(fields[i+1])fields[i+1].focus();else $('#submit').click()}}
   });
   $$('[data-letter]').forEach(b=>b.onclick=()=>{const el=fields[focus];el.value=b.dataset.letter;el.oninput();fields[Math.min(focus+1,fields.length-1)].focus()});
-  state.shortcut=key=>{if(key==='ENTER')$('#submit').click();else buttons[keys.findIndex(k=>k[0]===key)]?.click()};
+  state.shortcut=key=>{
+    if(key==='ENTER')return $($('#submit').disabled?'#next':'#submit').click();
+    const option=buttons[/^[1-4]$/.test(key)?+key-1:keys.findIndex(k=>k[0]===key)];
+    if(option){option.focus();option.click()}
+  };
   $('#submit').onclick=()=>{
     if(!answer||Array.isArray(answer)&&!answer.every(Boolean))return showToast('请先完成作答');
-    if(e){changed();return $('#next')?.click()}
+    if(e){
+      if(!changed())return;
+      if(state.queue.at(-1)===q.id)return showToast('作答已保存，可从顶栏交卷');
+      return $('#next').click();
+    }
     const ok=correct(q,answer);record(q,ok);$('#submit').disabled=true;$('#flag').textContent=ok?'已掌握':'待重练';
     buttons.forEach((b,i)=>b.classList.add(keys[i]===q.answer?'yes':keys[i]===answer?'no':'plain'));
     const differences=Array.isArray(answer)?q.answer.map((a,i)=>a===answer[i]?'':`<h4>第 ${i+1} 空</h4>${diff(a,answer[i])}<small>${a.trim()===answer[i].trim()?'检查首尾空格':Number(a)===Number(answer[i])?'数值相同，请检查类型与小数位':'请逐字符核对，包括空格与引号'}</small>`).join(''):'';
@@ -698,40 +1134,129 @@ function question(original){
   const source=state.sources.find(s=>state.back===`#/source/${s.id}`);
   const alt=source?.entries.find(en=>en.id===original.id)?.description;
   const q=alt?{...original,description:alt}:original;
+  state.current=q;state.shortcut=null;save('last',q.id);
+  document.body.classList.toggle('coding',coding(q));
   const i=state.queue.indexOf(q.id),r=rec(q);
   const hist=e||!q.history?'':`<details class="review"><summary>${esc(q.history.source)} · ${q.userHistoryWrong?`扣 ${q.history.lostPoints} 分`:'曾错后满分'} · ${q.history.failedAttempts} 次未通过</summary>${q.userHistoryWrong?`<p>当时的作答</p><pre>${esc([q.history.wrongAnswer].flat().join(' ｜ '))}</pre><p>${esc(q.history.reason)}</p>`:'已在 PTA 拿到满分，可再独立完成一次。'}</details>`;
   $('main').innerHTML=`<div class="between questionHead"><div class="row"><a href="${esc(state.back)}">← 返回</a><small>${i+1} / ${state.queue.length}　${types[q.type]} · ${esc(q.sources.join('、'))}</small><span id="flag">${e?'':r.last===true?'已掌握':r.last===false?'待重练':''}</span></div><div class="row">${btn(r.star?'★ 已收藏':'☆ 收藏','star')}${btn('目录','directory')}${e?'':btn('笔记','note')+btn('AI 助教','ai')}</div></div>
-  <div id="body"></div><div class="between pager">${i>0?`<a class="button" href="${qURL(state.queue[i-1])}">← 上一题</a>`:'<span></span>'}${i+1<state.queue.length?`<a id="next" class="button primary" href="${qURL(state.queue[i+1])}">下一题 →</a>`:`<a class="button" href="${esc(state.back)}">${e?'返回考试':'返回列表'}</a>`}</div>`;
-  $('#star').onclick=()=>{const value=rec(q);value.star=!value.star;state.records[q.id]=value;save('records',state.records);$('#star').textContent=value.star?'★ 已收藏':'☆ 收藏'};
+  <div id="body"></div><div class="between pager">${i>0?`<a id="prev" class="button" href="${qURL(state.queue[i-1])}">← 上一题</a>`:'<button disabled>← 上一题</button>'}
+    <label>第 <select id="jump" aria-label="题号跳转">${state.queue.map((id,j)=>`<option value="${id}" ${j===i?'selected':''}>${j+1}</option>`).join('')}</select> / ${state.queue.length} 题</label>
+    ${i+1<state.queue.length?`<a id="next" class="button primary" href="${qURL(state.queue[i+1])}">下一题 →</a>`:`<a id="next" class="button" href="${esc(state.back)}">${e?'返回考试':'返回列表'}</a>`}</div>`;
+  $('#jump').onchange=ev=>location.hash=qURL(ev.target.value);
+  $('#star').onclick=()=>{const value=rec(q);value.star=!value.star;state.records[q.id]=value;save('records',state.records);$('#star').textContent=value.star?'★ 已收藏':'☆ 收藏';progressChanged()};
   ['directory','note','ai'].forEach((id,tab)=>{if($('#'+id))$('#'+id).onclick=()=>drawer(q,tab)});
   if(coding(q))codeView(q,hist);else theory(q,hist);
-  decorate()
+  decorate();mountQuestion(q)
 }
 
 
 
-
-
-
-const main=$('main');
-const links={'':'总览',chapter:'章节',source:'题集',exam:'模拟考试',wrong:'错题与收藏',notes:'笔记',stats:'统计'};
-function rate(items){const sum=k=>items.reduce((n,q)=>n+(rec(q)[k]||0),0);return pct(sum('passed'),sum('graded'))}
-function chapters(){
-  return `<div class="grid four">${state.chapters.map(c=>{
-    const list=state.bank.filter(q=>q.chapterId===c.id),n=list.filter(coding).length,k=list.filter(q=>rec(q).last).length;
-    return `<a class="panel chapter" href="#/chapter/${c.id}"><div class="between"><b class="index">${String(c.id).padStart(2,'0')}</b><small>${k} / ${list.length}</small></div><h3>${esc(c.name)}</h3><small>理论 ${list.length-n}　编程 ${n}</small>${meter(k,list.length)}</a>`
-  }).join('')}</div>`
+const topics=[
+  ['入门','Getting started','输入输出、变量与赋值','基础起点'],
+  ['数据类型与表达式','Expressions','数值运算、类型转换与优先级','★★★ 理论必考'],
+  ['分支与循环','Control flow','条件分支、循环与累加','★★★ 实验核心'],
+  ['字符串与序列','Sequences','索引、切片与嵌套列表','★★★ 实验核心'],
+  ['字典与集合','Mappings & sets','计数、去重与排序','★★★ 实验核心'],
+  ['函数与模块','Functions','参数传递、作用域与递归','★★★ 理论必考'],
+  ['文件与异常','Files & exceptions','读写模式、资源释放与异常','阶段测四'],
+  ['面向对象编程','Classes','类、实例与继承','阶段测四']
+];
+const learned=(()=>{
+  const raw=load('learned',{}),clean={};
+  if(isPlainObject(raw))for(const [k,v] of Object.entries(raw))if(/^[1-8]$/.test(k)&&typeof v==='boolean')clean[k]=v;
+  return clean;
+})();
+const count=(list,fn)=>list.filter(q=>fn(rec(q))).length;
+const rate=list=>{
+  const sum=k=>list.reduce((n,q)=>n+(rec(q)[k]||0),0);
+  return pct(sum('passed'),sum('graded'));
+};
+const deadlines=[['阶段测四','2026-12-24'],['期末','2027-01-12']];
+function remaining(date){
+  const now=new Date();now.setHours(0,0,0,0);
+  return Math.round((new Date(date+'T00:00:00')-now)/86400000);
 }
+const daysText=d=>d>0?`${d} 天`:d===0?'今天':'已结束';
+const countdown=()=>deadlines.map(([title,date])=>`<span class="chip">${remaining(date)>0?'距':''}${title} ${date.slice(5).replace('-','/')} <b>${daysText(remaining(date))}</b></span>`).join('');
+const destinations=[['','学习工作台','home'],['plan','冲刺路线图','plan'],['notes','Obsidian 笔记','notes'],['exam','模拟考试','exam'],['stats','学习统计','stats'],['wrong/history','PTA 历史错题','history'],['wrong/local','本站错题本','wrong'],['wrong/star','收藏夹','star'],['source/s1','PTA 原卷与题集','source'],['settings','设置与数据','settings']];
+function sidebar(){
+  const path=state.current?state.back.slice(2):location.hash.slice(2);
+  const next=deadlines.find(([,date])=>remaining(date)>=0);
+  const badges={plan:next?daysText(remaining(next[1])):null,notes:state.online?state.noteCount:null,history:state.bank.filter(q=>q.history).length,wrong:count(state.bank,r=>r.last===false),star:count(state.bank,r=>r.star)};
+  const link=(href,html,badge,cls='')=>{
+    const locked=!!state.exam&&href!=='exam';
+    const on=!locked&&(path===href||(href==='source/s1'&&path.startsWith('source'))||(['notes','exam'].includes(href)&&path.startsWith(href+'/')));
+    return `<a class="${cls} ${on?'active':''} ${locked?'exam-locked':''}" ${on?'aria-current="page"':''} ${locked?'aria-disabled="true" title="考试进行中，交卷后开放"':''} href="#/${locked?'exam':href}">${html}${badge!=null?`<small>${badge}</small>`:''}</a>`;
+  };
+  const group=(title,start,end)=>`<h3>${title}</h3>`+destinations.slice(start,end).map(([href,text,key])=>link(href,`${icon(key)}<span>${text}</span>`,badges[key],key==='notes'?'violet':'')).join('');
+  $('#sidebar').innerHTML=group('工作台',0,5)+group('复习与题集',5,10)+'<h3>Python 课程 · 8 章</h3>'+state.chapters.map(c=>{
+    const list=chapterQuestions(c.id);
+    return link('chapter/'+c.id,`<b>${numberLabel(c.id)}</b><span>${topics[c.id-1][0]}${meter(count(list,r=>r.last),list.length)}</span>`,list.length,'course');
+  }).join('');
+}
+function learnButton(id){return `<button class="learn ${learned[id]?'done':''}" data-learn="${id}" aria-pressed="${!!learned[id]}">${learned[id]?'✓ 已学':'标为已学'}</button>`}
+function bindLearn(redraw){
+  $$('[data-learn]').forEach(b=>b.onclick=()=>{const id=b.dataset.learn;learned[id]=!learned[id];save('learned',learned);redraw()});
+}
+function chapterCard(c){
+  const list=chapterQuestions(c.id),n=list.filter(coding).length,k=count(list,r=>r.last),seen=count(list,r=>r.attempts);
+  const [,english,desc,priority]=topics[c.id-1];
+  return `<section class="panel chapter"><div class="between"><div class="row"><b class="index">${numberLabel(c.id)}</b><small class="priority">${priority}</small></div>${learnButton(c.id)}</div>
+  <a href="#/chapter/${c.id}"><h3>${esc(c.name)}</h3><small>${english} · ${desc}</small><div class="between"><small>理论 ${list.length-n}　编程 ${n}</small><small>掌握 ${k}/${list.length} · 覆盖 ${pct(seen,list.length)}</small></div>${meter(k,list.length)}</a></section>`;
+}
+function chapters(){return [['基础与流程控制',0,3],['复合容器与函数',3,6],['文件、异常与面向对象',6,8]].map(([title,a,b],i)=>`<h2 class="part"><span>Part ${i+1}</span> ${title}</h2><div class="grid three">${state.chapters.slice(a,b).map(chapterCard).join('')}</div>`).join('')}
 function dashboard(){
-  const n=state.bank.filter(q=>rec(q).attempts).length,codes=state.bank.filter(coding);
-  const today=new Date();today.setHours(0,0,0,0);
-  function countdown(title,date){const d=Math.round((new Date(date+'T00:00:00')-today)/86400000);return `<div><small>${title} · ${date.slice(5).replace('-','/')}</small><strong>${d>0?d+'<em> 天</em>':d===0?'今天':'已结束'}</strong></div>`}
-  const shortcuts=[['wrong','历史错题复盘','7 道扣分 · 11 道曾错','↺'],['exam/lab','阶段测四 · 实验','周四 · 50 分钟 · 30 分','›_'],['exam/theory','期末理论仿真','35 题 · 70 分钟 · 70 分','≡'],['source/book','浙大版编程题库','6 道函数 · 89 道编程','{ }']];
-  main.innerHTML=`<h1>冲刺总览</h1><section class="panel metrics"><div><small>刷题进度</small><strong>${n}<em> / ${state.bank.length}</em></strong>${meter(n,state.bank.length)}</div><div><small>理论正确率</small><strong>${rate(state.bank.filter(q=>!coding(q)))}</strong></div><div><small>编程 AC</small><strong>${codes.filter(q=>rec(q).ac).length}<em> / ${codes.length}</em></strong></div>${countdown('阶段测四','2026-12-24')}${countdown('期末考','2027-01-12')}</section>
-  <div class="grid four shortcuts">${shortcuts.map(([href,title,info,icon])=>`<a class="panel quick" href="#/${href}"><span>${icon}</span><div><b>${title}</b><small>${info}</small></div></a>`).join('')}</div><h2>章节进度</h2>${chapters()}`
+  const all=state.bank,codes=all.filter(coding),today=state.days[dayKey(new Date())]||0,goal=load('dailyGoal',20);
+  const chapter=([6,7,8,1,2,3,4,5].find(id=>!learned[id])||6),c=state.chapters[chapter-1];
+  const theory=chapterQuestions(chapter).filter(q=>!coding(q)),last=state.byId[load('last','')];
+  const metrics=[['总覆盖',count(all,r=>r.attempts),` / ${all.length}`],['理论正确率',rate(all.filter(q=>!coding(q))),''],['编程 AC',count(codes,r=>r.ac),` / ${codes.length}`],['当前错题 / 收藏',count(all,r=>r.last===false),` / ${count(all,r=>r.star)}`]];
+  $('main').innerHTML=`<section class="panel hero"><div><div class="row">${countdown()}</div><h1>Python 程序设计练习站</h1><p>8 章 · 383 题（265 理论 + 118 编程/函数）· 真机判题与 Obsidian 笔记联动</p>
+    <div class="row"><button class="primary" id="today">${icon('bolt')}今日开工</button><a class="button" href="${last?qURL(last.id):'#/exam/lab'}">${last?'继续上次题目':'50 分钟实验模拟'}</a></div></div>
+    <div class="heroStats"><a class="ring" href="#/settings" title="修改每日目标"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="48"/>${today?`<circle cx="55" cy="55" r="48" pathLength="100" stroke-dasharray="${Math.min(100,today/goal*100)} 100"/>`:''}</svg><div><small>今日目标</small><strong>${today}<em> / ${goal}</em></strong></div></a>
+    <div class="metrics">${metrics.map(([title,n,suffix])=>`<div><small>${title}</small><strong>${n}<em>${suffix}</em></strong></div>`).join('')}</div></div></section>
+    <div class="between sectionTitle"><h2>今日冲刺</h2><a href="#/plan">完整路线图 →</a></div>
+    <div class="grid three sprint">${[
+      ['notes','学笔记',`第 ${chapter} 章 · ${esc(c.name)}`,`<a href="${noteURL(c.notes[0])}">看本章笔记 →</a>`],
+      ['list','刷理论与错题',`本章 ${theory.length} 道理论题 · PTA 历史 18 题`,'<button class="text" id="practice">刷本章理论 →</button><button class="text" id="mistakes">复盘错题</button>'],
+      ['code','练编程实战','阶段测四 · 50 分钟 · 3 题','<button class="text" id="simulate">开始实验模拟 →</button>']
+    ].map(([key,title,desc,action],i)=>`<section class="panel"><div class="row"><span class="tile">${icon(key)}</span><h3>${title}</h3><b class="step">0${i+1}</b></div><p>${desc}</p><div class="row">${action}</div></section>`).join('')}</div>${chapters()}`;
+  const start=(list,back)=>{queue(list,back);location.hash=qURL((list.find(q=>!rec(q).last)||list[0]).id)};
+  $('#today').onclick=$('#practice').onclick=()=>start(theory,'#/chapter/'+chapter);
+  $('#mistakes').onclick=()=>start(all.filter(q=>q.history),'#/wrong/history');
+  $('#simulate').onclick=()=>{location.hash='#/exam/lab/start'};
+  bindLearn(dashboard);
 }
+function plan(){
+  const section=(title,ids)=>`<section class="panel"><h2>${title}</h2>${ids.map(id=>{
+    const c=state.chapters[id-1],list=chapterQuestions(id);
+    return `<div class="between planRow"><div><b>${numberLabel(id)}　${esc(c.name)}</b><small>已掌握 ${count(list,r=>r.last)} / ${list.length} · ${topics[id-1][2]}</small></div><div class="row">${learnButton(id)}<a href="${noteURL(c.notes[0])}">看笔记</a><a class="button" href="#/chapter/${id}">刷题 →</a></div></div>`;
+  }).join('')}</section>`;
+  const tasks=[['练习 9','source/s15'],['练习 10','source/s16'],['PTA 历史错题','wrong/history']];
+  $('main').innerHTML=`<div class="between"><h1>冲刺路线图</h1><div class="row">${countdown()}</div></div>
+    ${section('01　周四阶段测四 · 补齐第 6–8 章',[6,7,8])}
+    <section class="panel"><h2>02　完成练习 9、10，清零前五章历史错题</h2><div class="grid three">${tasks.map(([title,path])=>{
+      const list=path.startsWith('wrong')?state.bank.filter(q=>q.history):state.sources.find(s=>path.endsWith('/'+s.id)).entries.map(en=>state.byId[en.id]);
+      return `<a class="task" href="#/${path}">${title} →<small>剩余 ${list.length-count(list,r=>r.last)} / ${list.length} 题</small></a>`;
+    }).join('')}</div><details><summary>阶段测通关标准与高频避坑</summary><p>练习 9、10 独立做完，18 道历史错题逐题复盘，再限时 50 分钟完成 3 道实验题。先用最小输入跑通，再检查重复值、空格和小数位。</p><p>函数题只交定义。分清返回值和打印结果，确认可变参数是否被原地修改。文件读写用 with，检查异常路径能否关闭文件。</p><a href="#/exam/lab">进入实验模拟 →</a></details></section>
+    ${section('03　1 月 12 日期末 · 回到基础，串联八章',[1,2,3,4,5])}
+    <details class="panel"><summary>期末通关标准与高频避坑</summary><p>用 70 分钟完成 35 题，按章节回看错题。重点手算负数整除和取余、切片边界、短路求值、浅复制与递归返回顺序。填空保留引号与空格，复核输出类型。</p><a href="#/exam/theory">进入期末仿真 →</a></details>`;
+  bindLearn(plan);
+}
+function stats(){
+  const cells=Array.from({length:168},(_,i)=>{
+    const d=new Date();d.setDate(d.getDate()-167+i);const day=dayKey(d),n=state.days[day]||0;
+    return `<span title="${day} · ${n} 次" data-level="${n>=30?4:n>=15?3:n>=5?2:n?1:0}"></span>`;
+  });
+  const codes=state.bank.filter(coding);
+  $('main').innerHTML=`<h1>学习统计</h1><div class="grid two"><section class="panel"><h2>作答正确率</h2>${Object.entries(types).map(([type,name])=>`<div class="between stat"><span>${name}</span><b>${rate(state.bank.filter(q=>q.type===type))}</b></div>`).join('')}<div class="between stat"><span>编程与函数 AC 率</span><b>${pct(count(codes,r=>r.ac),codes.length)}</b></div></section><section class="panel"><h2>近 24 周作答</h2><div class="heat">${cells.join('')}</div><small>颜色越深，作答次数越多。右下角为今天。</small></section></div><h2>章节掌握度</h2><div class="grid three">${state.chapters.map(chapterCard).join('')}</div><h2>模考记录</h2>${state.history.map(e=>`<details class="panel"><summary>${new Date(e.date).toLocaleString()}　${esc(e.name)}　${e.score} / ${e.total}</summary>${resultView(e)}</details>`).join('')||'<small>还没有已交卷的考试。</small>'}`;
+  bindLearn(stats);
+}
+
+
+
 function listView(route,id){
-  if(route==='chapter'&&!id){main.innerHTML='<h1>按章练习</h1>'+chapters();return}
+  const main=$('main');
+  if(route==='chapter'&&!id){main.innerHTML='<h1>按章练习</h1>'+chapters();bindLearn(()=>listView(route));return}
   let base=state.bank,head='',title='',source,extra='',tag='',bk='',filter='',status='';
   const tabs=(items,value,group)=>`<div class="row pills">${items.map(([k,n])=>`<button class="${value===k?'active':''}" data-${group}="${k}">${esc(n)}</button>`).join('')}</div>`;
   if(route==='chapter'){
@@ -749,62 +1274,216 @@ function listView(route,id){
       extra=`<select id="paper">${['周次练习','阶段测','Bonus'].map((name,i)=>`<optgroup label="${name}">${state.sources.slice(0,16).filter(s=>(s.name.startsWith('阶段')?1:s.name==='Bonus'?2:0)===i).map(s=>`<option value="${s.id}" ${source===s?'selected':''}>${esc(s.name)} · ${s.entries.length} 题</option>`).join('')}</optgroup>`).join('')}</select>`
     }
   }else{
-    title='错题与收藏';id=id||'history';head=`<div class="row pills">${[['history','PTA 历史 · 18'],['local','本站错题本'],['star','收藏夹']].map(([v,n])=>`<a class="${v===id?'active':''}" href="#/wrong/${v}">${n}</a>`).join('')}</div>`;
+    title='错题与收藏';id=id||'history';head=`<div class="row pills">${[['history','PTA 历史错题 (18)'],['local','本站错题本'],['star','收藏夹']].map(([v,n])=>`<a class="${v===id?'active':''}" href="#/wrong/${v}">${n}</a>`).join('')}</div>`;
     base=base.filter(q=>id==='star'?rec(q).star:id==='local'?rec(q).last===false:q.history);
     if(id==='history')base.sort((a,b)=>Number(b.userHistoryWrong)-Number(a.userHistoryWrong))
   }
-  main.innerHTML=`<div class="between"><h1>${esc(title)}</h1>${head}</div><section class="panel"><div class="between">${extra}<div id="filters"></div></div><div class="between"><div id="statuses"></div>${btn('开始连续刷题','begin','primary')}</div><div id="list"></div></section>`;
+  const done=base.filter(q=>rec(q).last).length,codeCount=base.filter(coding).length;
+  main.innerHTML=`<div class="between"><h1>${esc(title)}</h1>${head}</div>
+    <section class="panel"><div class="between"><div>${extra}<h3>共 ${base.length} 题　·　掌握 ${done}　·　编程 ${codeCount}</h3></div>
+    <div class="row">${route==='chapter'?`<a class="button" href="${noteURL(state.chapters[+id-1].notes[0])}">看本章笔记</a>`:''}
+    ${codeCount?btn('仅刷编程题','codes'):''}${btn('开始连续刷题','begin','primary')}</div></div>${meter(done,base.length)}</section>
+    <section class="panel"><div class="between"><div id="filters"></div><input type="search" id="filterText" placeholder="筛选题目、考点…" aria-label="列表关键词"></div><div class="between" id="statuses"></div><div id="list"></div></section>`;
   const current=location.hash||'#/';
   const stored=load('filter'+current,{});filter=stored.filter||'';status=stored.status||'';tag=stored.tag||'';bk=stored.bk||'';
+  $('#filterText').value=stored.term||'';$('#filterText').oninput=draw;
   function draw(){
     $('#filters').innerHTML=tabs([['','全部'],...Object.entries(types).slice(0,4),['code','函数与编程']],filter,'filter');
     $('#statuses').innerHTML=tabs([['','所有状态'],['new','未做'],['miss','做错'],['star','收藏']],status,'status');
     $$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;draw()});$$('[data-status]').forEach(b=>b.onclick=()=>{status=b.dataset.status;draw()});
-    const filtered=base.filter(q=>(!filter||(filter==='code'?coding(q):q.type===filter))&&(!status||(status==='new'?!rec(q).attempts:status==='miss'?rec(q).last===false:rec(q).star))&&(!tag||q.tags.includes(tag))&&(!bk||q.textbookChapterId===+bk));
-    save('filter'+current,{filter,status,tag,bk});
-    $('#list').innerHTML=filtered.map(q=>`<a class="entry" href="${qURL(q.id)}"><small>${dot(q)} ${esc(source?.entries.find(x=>x.id===q.id).label||types[q.type])}</small><div>${esc(label(q))}<small>${esc(q.tags.join(' · '))}</small></div><small>${rec(q).star?'★ ':''}${q.userHistoryWrong?'扣分':q.userHistoryStruggled?'曾错':types[q.type]}</small></a>`).join('')||'<p>暂时没有符合条件的题目。</p>';
+    const term=$('#filterText').value.trim().toLowerCase();
+    const match=base.filter(q=>(!status||(status==='new'?!rec(q).attempts:status==='miss'?rec(q).last===false:rec(q).star))&&(!tag||q.tags.includes(tag))&&(!bk||q.textbookChapterId===+bk)&&(!term||searchText(q).includes(term)));
+    const filtered=match.filter(q=>!filter||(filter==='code'?coding(q):q.type===filter));
+    save('filter'+current,{filter,status,tag,bk,term});
+    $('#list').innerHTML=filtered.map(q=>`<a class="entry" href="${qURL(q.id)}"><small>${dot(q)} ${esc(source?.entries.find(x=>x.id===q.id).label||types[q.type])}</small><div>${esc(label(q))}<small class="violet">${esc(q.tags.join(' · '))}</small></div><small>${rec(q).star?'★ ':''}${q.userHistoryWrong?`扣 ${q.history.lostPoints} 分`:q.userHistoryStruggled?'曾错后满分':types[q.type]}</small></a>`).join('')||'<p>暂时没有符合条件的题目。</p>';
     $('#begin').disabled=!filtered.length;$('#begin').textContent=`开始连续刷题 · ${filtered.length}`;
     function remember(){queue(filtered,source?`#/source/${source.id}`:current)}
     $('#list').onclick=remember;$('#begin').onclick=()=>{remember();location.hash=qURL(filtered[0].id)}
+    if($('#codes')){
+      $('#codes').disabled=!match.some(coding);
+      $('#codes').onclick=()=>{filter='code';draw();$('#begin').click()};
+    }
   }
   if($('#paper'))$('#paper').onchange=ev=>location.hash='#/source/'+ev.target.value;
   if($('#tags')){$('#tags').value=tag;$('#bookChapter').value=bk;$('#tags').onchange=ev=>{tag=ev.target.value;draw()};$('#bookChapter').onchange=ev=>{bk=ev.target.value;draw()}}
   draw()
 }
-function stats(){
-  const cells=Array.from({length:112},(_,i)=>{const d=new Date();d.setDate(d.getDate()-111+i);const day=dayKey(d),n=state.days[day]||0;return `<span title="${day} · ${n} 次" class="level-${Math.min(4,Math.ceil(n/3))}"></span>`});
-  main.innerHTML=`<h1>学习统计</h1><div class="grid two"><section class="panel"><h2>作答正确率</h2>${Object.entries(types).map(([type,name])=>`<div class="between stat"><span>${name}</span><b>${rate(state.bank.filter(q=>q.type===type))}</b></div>`).join('')}<div class="between stat"><span>编程与函数 AC 率</span><b>${rate(state.bank.filter(coding))}</b></div></section><section class="panel"><h2>近 16 周作答</h2><div class="heat">${cells.join('')}</div><small>颜色越深，作答次数越多。最近一天在右下角。</small></section></div><h2>章节掌握度</h2>${chapters()}<h2>模考记录</h2>${state.history.map((e,i)=>`<details><summary>${new Date(e.date).toLocaleString()}　${esc(e.name)}　${e.score} / ${e.total}</summary>${resultView(e)}</details>`).join('')||'<small>还没有已交卷的考试。</small>'}`
+
+
+
+
+function initCommands(){
+  const palette=$('#palette'),help=$('#help');
+  const shortcuts=[['Ctrl K 或 /','搜索与命令面板'],['[','折叠或展开导航'],['Z','专注模式'],['?','快捷键帮助'],['A–D / 1–4 / T / F','选择选项，右键可排除'],['Enter','提交答案或进入下一题'],['← / →','上一题或下一题'],['S / N','收藏或查阅笔记'],['Ctrl Enter','运行自测'],['Ctrl Shift Enter','提交判题'],['Esc','关闭弹窗或抽屉']];
+  help.innerHTML='<div class="between"><h2>键盘快捷键</h2><button class="icon" title="关闭">×</button></div>'+shortcuts.map(([key,desc])=>`<div class="between"><span>${desc}</span><kbd>${key}</kbd></div>`).join('');
+  $('button',help).onclick=()=>help.close();$('#shortcutsBtn').onclick=()=>help.showModal();
+  palette.innerHTML=`<div class="row commandHead">${icon('search')}<input id="commandInput" type="search" autocomplete="off" placeholder="搜索题目、考点、PTA 套卷或笔记…"><button>Esc</button></div><div id="results"></div><small class="commandFoot">↑ ↓ 选择　　 Enter 打开　　 Esc 退出</small>`;
+  $('button',palette).onclick=()=>palette.close();
+  for(const dialog of [palette,help])dialog.onclick=ev=>{if(ev.target===dialog)dialog.close()};
+  const input=$('#commandInput'),results=$('#results');
+  const safeActions=[['切换主题',()=>$('#theme').click(),'moon'],['专注模式',()=>$('#focusToggle').click(),'focus'],['快捷键帮助',()=>help.showModal(),'help']];
+  const groups=[
+    ['常用命令',[...destinations.map(([href,name,key])=>[name,'#/'+href,key]),...safeActions]],
+    ['课程章节',state.chapters.map(c=>[`第 ${c.id} 章 · ${c.name}`,'#/chapter/'+c.id,'notes'])],
+    ['PTA 与教材',state.sources.map(s=>[s.name+' · '+s.entries.length+' 题','#/source/'+s.id,'source',(s.id==='book'?'浙大版 教材':'PTA')+' '+s.name])],
+    ['练习题',state.bank.map(q=>[label(q),qURL(q.id),'list',searchText(q),`第 ${q.chapterId} 章 · ${types[q.type]}`])]
+  ];
+  let rows=[],rowKeys=[],index=0,moved=false,timer,serial=0;
+  function select(n,scroll=true){
+    const buttons=$$('button',results);if(!buttons.length)return;
+    buttons[index]?.classList.remove('active');index=(n+buttons.length)%buttons.length;
+    buttons[index].classList.add('active');if(scroll)buttons[index].scrollIntoView({block:'nearest'});
+  }
+  function openRow(n){const target=rows[n];if(!target)return;palette.close();if(typeof target==='function')target();else location.hash=target}
+  function draw(term,notes=[],status='',preserve=false){
+    const prevKey=preserve&&moved?rowKeys[index]:null;
+    const prevTop=results.scrollTop;
+    rows=[];rowKeys=[];index=0;
+    const sections=state.exam?[
+      ['本场考试',state.exam.settled?[['处理待保存成绩','#/exam','exam']]:[['考试状态页','#/exam','exam'],...state.exam.ids.map((id,i)=>[`第 ${i+1} 题 · ${types[state.byId[id].type]}`,qURL(id),'list',`第${i+1}题 ${i+1} ${types[state.byId[id].type]}`])]],
+      ['安全命令',safeActions]
+    ]:[...groups];
+    if(!state.exam&&notes.length)sections.splice(3,0,['本地笔记',notes]);
+    results.innerHTML=sections.map(([title,items])=>{
+      const hits=title==='本地笔记'?items:items.filter(([name,,,text])=>(text||name).toLowerCase().replaceAll(' ','').includes(term));
+      if(!hits.length)return '';
+      return `<h4>${title} · ${hits.length}</h4>`+hits.map(([name,target,key,,desc])=>{
+        const idx=rows.push(target)-1;
+        rowKeys.push(typeof target==='string'?target:`fn:${name}`);
+        return `<button data-row="${idx}">${icon(key)}<span>${esc(name)}</span><small>${esc(desc||'')}</small></button>`;
+      }).join('');
+    }).join('')+`<small>${esc(status||(state.exam?'考试进行中，仅显示本场考题与安全命令':!rows.length?'没有匹配结果':''))}</small>`;
+    const keep=prevKey?rowKeys.indexOf(prevKey):-1;
+    select(keep>=0?keep:0,false);
+    if(preserve&&keep>=0)results.scrollTop=prevTop;
+  }
+  function update(){
+    const query=input.value.trim(),term=query.toLowerCase().replaceAll(' ',''),ticket=++serial;
+    clearTimeout(timer);moved=false;draw(term);results.scrollTop=0;
+    if(!query||!state.online||state.exam)return;
+    timer=setTimeout(async()=>{
+      try{
+        const {results:notes}=await api('/api/notes/search?q='+encodeURIComponent(query));
+        if(ticket===serial&&!state.exam)draw(term,notes.map(n=>[n.heading||n.file,noteURL(n.file,n.slug),'notes',null,n.file]),'',true);
+      }catch{if(ticket===serial&&!state.exam)draw(term,[],'本地笔记检索暂不可用',true)}
+    },250);
+  }
+  function closeCommands(){
+    serial++;clearTimeout(timer);results.replaceChildren();
+    if(palette.open)palette.close();
+  }
+  state.closeCommands=closeCommands;
+  palette.onclose=()=>{serial++;clearTimeout(timer);results.replaceChildren()};
+  window.addEventListener('studychange',()=>{if(state.exam&&palette.open)closeCommands()});
+  input.oninput=update;results.onclick=ev=>{const b=ev.target.closest('[data-row]');if(b)openRow(+b.dataset.row)};
+  palette.onkeydown=ev=>{
+    if(ev.isComposing)return;
+    if(ev.key==='Escape'){ev.preventDefault();palette.close();return}
+    if(['ArrowDown','ArrowUp','Enter'].includes(ev.key)){
+      ev.preventDefault();if(ev.key==='Enter')openRow(index);else{moved=true;select(index+(ev.key==='ArrowDown'?1:-1))}
+    }
+  };
+  $('#cmdPaletteTrigger').onclick=()=>{closeOverlay();input.value='';palette.showModal();update();input.focus()};
+  document.addEventListener('keydown',ev=>{
+    if(ev.defaultPrevented||ev.isComposing||$('dialog[open]'))return;
+    const key=ev.key.toUpperCase();
+    if(key==='ESCAPE'){closeOverlay();return}
+    if((ev.ctrlKey||ev.metaKey)&&key==='K'){ev.preventDefault();$('#cmdPaletteTrigger').click();return}
+    if(ev.ctrlKey||ev.altKey||ev.metaKey||ev.target.matches('textarea,input,select,[contenteditable=true]'))return;
+    const action={'/':'cmdPaletteTrigger','?':'shortcutsBtn','[':innerWidth<920?'navToggle':'sidebarCollapseBtn',Z:'focusToggle',S:'star',N:'note',ARROWLEFT:'prev',ARROWRIGHT:'next'}[key];
+    if(action){ev.preventDefault();$('#'+action)?.click();return}
+    if(key==='ENTER'&&ev.target.matches('summary,a,button:not(.option)'))return;
+    if(state.shortcut&&/^(ENTER|[A-DFT1-4])$/.test(key)){ev.preventDefault();state.shortcut(key)}
+  });
+}
+
+
+
+
+
+
+
+
+
+
+
+const main=$('main');
+function initChrome(){
+  $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+  const system=matchMedia('(prefers-color-scheme: dark)');
+  function theme(t){
+    const actual=t==='system'?(system.matches?'dark':'light'):t;
+    document.documentElement.dataset.theme=actual;
+    $('#theme').innerHTML=icon(t==='system'?'system':actual==='dark'?'sun':'moon');
+    $('#theme').title='切换主题 · 当前'+({light:'浅色',dark:'深色',system:'跟随系统'})[t];
+  }
+  let mode=load('theme',system.matches?'dark':'light');theme(mode);
+  system.onchange=()=>theme(mode);
+  $('#theme').onclick=()=>{mode=({light:'dark',dark:'system',system:'light'})[mode]||'light';theme(mode);save('theme',mode)};
+  function layout(){
+    document.body.classList.toggle('compact',!!ui.collapsed||!!ui.focus);
+    $('#sidebarCollapseBtn').setAttribute('aria-expanded',!ui.collapsed&&!ui.focus);
+    $('#focusToggle').setAttribute('aria-pressed',!!ui.focus);
+  }
+  $('#sidebarCollapseBtn').onclick=()=>{preference('collapsed',!(ui.collapsed||ui.focus));preference('focus',false);layout()};
+  $('#focusToggle').onclick=()=>{preference('focus',!ui.focus);layout()};layout();
+  initRails();initCommands();bindMarkdownInteractions(document.body);
+}
+function serviceStatus(){
+  const link=$('#service');link.href=state.exam?'#/exam':state.online?'#/notes':'#/settings';link.classList.toggle('online',state.online);
+  link.innerHTML=`<i></i><span>${state.online?'本机已连':'离线模式'}</span>`;link.title=state.exam?'考试进行中，交卷后可查看笔记':link.textContent;
+}
+async function countNotes(){
+  state.noteCount=null;if(!state.online)return;
+  try{state.noteCount=(await api('/api/notes/status')).count;sidebar()}catch{/* Status does not block practice. */}
+}
+function progress(){
+  const q=state.current,e=state.exam;
+  const n=e?Object.keys(e.answers).length:q?state.queue.filter(id=>rec(state.byId[id]).attempts).length:0;
+  $('#progress').style.width=100*n/(e?.ids.length||state.queue.length||1)+'%';
 }
 let active='';
 function navigate(){
-  const hash=location.hash||'#/';
-  if(state.dirty&&active!==hash&&!confirm('当前代码已有修改。确定离开这道题吗？')){history.replaceState(null,'',active);return}
-  state.dirty=false;state.shortcut=null;state.diagnostic='';active=hash;closeDrawer();
-  const [route,id,slug]=hash.slice(2).split('/');
-  $('nav').innerHTML=Object.entries(links).map(([k,v])=>`<a href="#/${k}" class="${k===route?'active':''}">${v}</a>`).join('');
-  document.body.classList.toggle('workbench',route==='q');
-  document.title=(links[route]||'做题')+' · Python 练习站';
-  if(route==='q'&&state.byId[id])question(state.byId[id]);
+  let hash=location.hash||'#/';
+  if(state.dirty&&active!==hash&&!confirm('当前草稿未保存，确定离开吗？')){history.replaceState(null,'',active);return}
+  let [route,id,slug]=hash.slice(2).split('/');
+  if(state.exam){
+    const allowed=state.exam.settled?(route==='exam'&&!id):(route==='q'&&state.exam.ids.includes(id))||(route==='exam'&&!id);
+    if(!allowed){
+      const fallback=state.exam.settled?'#/exam':qURL(firstExamQuestion());
+      showToast(state.exam.settled?'请先保存或导出本次考试成绩':'考试进行中，交卷后可查看其他页面与笔记');
+      hash=fallback;history.replaceState(null,'',hash);
+      [route,id,slug]=hash.slice(2).split('/');
+    }
+  }
+  state.page?.abort();state.page=new AbortController();state.closeCommands?.();
+  state.dirty=false;state.current=null;state.shortcut=null;state.diagnostic='';active=hash;resetRail();
+  document.body.classList.toggle('workbench',route==='q');document.body.classList.remove('coding');
+  document.title=(destinations.find(([path])=>path.split('/')[0]===route)?.[1]||'做题')+' · Python 练习站';
+  if(route==='q'&&Object.hasOwn(state.byId,id))question(state.byId[id]);
   else if(['chapter','wrong','source'].includes(route))listView(route,id);
-  else if(route==='exam')examView(id);
-  else if(route==='notes')notesView(decodeURIComponent(id||''),decodeURIComponent(slug||''));
-  else if(route==='stats')stats();else dashboard();
-  window.scrollTo(0,0)
+  else if(route==='exam'){
+    examView(id);
+    if(!state.exam&&id==='lab'&&slug==='start'){history.replaceState(null,'','#/exam/lab');$('#lab').click()}
+  }else if(route==='notes'){
+    try{notesView(decodeURIComponent(id||''),decodeURIComponent(slug||''))}catch{location.hash='#/notes'}
+  }else if(route==='stats')stats();else if(route==='settings')settings();else if(route==='plan')plan();else dashboard();
+  serviceStatus();sidebar();progress();window.scrollTo(0,0);
 }
 async function loadData(name){
-  const r=await fetch('../data/'+name+'.json');
-  if(!r.ok)throw Error(`题库读取失败 ${r.status}`);
-  return r.json()
+  const r=await fetch('../data/'+name+'.json');if(!r.ok)throw Error(`题库读取失败 ${r.status}`);return r.json();
 }
 async function init(){
-  function theme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'☀':'☾';save('theme',t)}
-  theme(load('theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));$('#theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
   const [bank,catalog]=window.PY_OFFLINE||await Promise.all([loadData('questions'),loadData('catalog'),detectService()]);
   Object.assign(state,catalog,{bank,byId:Object.fromEntries(bank.map(q=>[q.id,q]))});
-  bindMarkdownInteractions(document.body);window.onhashchange=navigate;
+  sanitizeState();
+  initChrome();serviceStatus();countNotes();
+  window.onhashchange=navigate;
   window.onbeforeunload=ev=>{if(state.dirty){ev.preventDefault();ev.returnValue=true}};
-  document.onkeydown=ev=>{if(ev.key==='Escape')closeDrawer();if(ev.ctrlKey||ev.altKey||ev.metaKey||ev.target.matches('textarea,input,select')||!$('#drawer').hidden)return;if(ev.key==='Enter'&&ev.target.matches('button,a'))return;state.shortcut?.(ev.key.toUpperCase())};
-  examTick();setInterval(examTick,1000);navigate()
+  window.addEventListener('studychange',()=>{serviceStatus();sidebar();progress();refreshDirectory()});
+  window.addEventListener('serviceoffline',()=>{serviceStatus();sidebar();offlineTools()});
+  window.addEventListener('reconnect',()=>{serviceStatus();countNotes();navigate()});
+  examTick();setInterval(examTick,1000);navigate();
 }
 init().catch(err=>main.textContent='启动失败 · '+err.message);
 

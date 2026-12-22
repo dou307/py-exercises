@@ -111,6 +111,23 @@ class BankTests(unittest.TestCase):
 
 
 class PagesTests(unittest.TestCase):
+    def test_recursive_frontend_and_versions(self):
+        html=(ROOT/'app/index.html').read_text('utf8')
+        imports=json.loads(html.split('<script type="importmap">')[1].split('</script>')[0])['imports']
+        modules={f'./{p.name}' for p in (ROOT/'app').glob('*.js') if p.name not in ('boot.js','offline.js')}
+        self.assertEqual(imports,{path:path+'?v=20261223-5' for path in modules})
+        (ROOT/'work').mkdir(exist_ok=True)
+        with TemporaryDirectory(dir=ROOT/'work') as tmp,patch('build_pages.ROOT',Path(tmp).resolve()):
+            root=Path(tmp)
+            for name in ('app/js/nested/example.js','app/js/offline.js','app/js/private.txt',
+                         'app/vendor/katex/example.css','data/questions.json','data/catalog.json'):
+                target=root/name
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_text('[]','utf8')
+            app=build_pages()/'app'
+            self.assertEqual({p.relative_to(app).as_posix() for p in app.rglob('*') if p.is_file()},
+                             {'js/nested/example.js','vendor/katex/example.css'})
+
     def test_build_pages(self):
         dist=build_pages()
         self.assertEqual(dist,ROOT/'dist')
