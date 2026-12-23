@@ -2451,7 +2451,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "from decimal import Decimal\nprice = Decimal(input())\nn = int(input())\nprint(f\"您本次购买{n}支铅笔，消费总金额为：{int(price*n)} 元\")",
+    "referenceSolution": "price = float(input())\nn = int(input())\ntotal = round(price * n, 6)\nprint(f\"您本次购买{n}支铅笔，消费总金额为：{int(total)} 元\")",
     "answerSource": "verified_by_python",
     "explanation": "题面要求抹零。历史满分代码的 .0f 会把 79.9 四舍五入为 80，与第一组样例冲突。这里按样例截去小数部分。"
   },
@@ -4300,7 +4300,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "from decimal import Decimal\nbalance, rate, amount = map(Decimal, input().split())\nrate /= 100\nif balance * rate >= amount:\n    print('Lifelong!')\nelse:\n    years = 0\n    while balance > 0:\n        balance = balance * (1 + rate) - amount\n        years += 1\n    print(years)",
+    "referenceSolution": "balance, rate, amount = map(float, input().split())\nrate /= 100\nif balance * rate >= amount:\n    print('Lifelong!')\nelse:\n    years = 0\n    while balance > 0:\n        balance = balance * (1 + rate) - amount\n        years += 1\n    print(years)",
     "answerSource": "verified_by_python",
     "explanation": "先判断年利息是否覆盖取款额，再逐年计息、取款，最后一次不足整额也计一年。",
     "history": {
@@ -5106,8 +5106,8 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "lst = list(map(int, input()))\n\nlen = len(lst)\nsum = sum(lst)\nprint(f\"{len} {sum}\")",
-    "answerSource": "pta_accepted",
+    "referenceSolution": "lst = list(map(int, input()))\ncount = len(lst)\ntotal = sum(lst)\nprint(count, total)",
+    "answerSource": "verified_by_python",
     "explanation": "把每位数字转成整数，列表长度是位数，各项相加得到数字和。",
     "history": {
       "source": "第七周练习 7-2",
@@ -5243,7 +5243,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "from ast import literal_eval\nnumbers = literal_eval(input())\nprint(*dict.fromkeys(numbers))",
+    "referenceSolution": "numbers = eval(input())\nres = []\nfor x in numbers:\n    if x not in res:\n        res.append(x)\nprint(' '.join(map(str, res)))",
     "answerSource": "verified_by_python",
     "explanation": "按输入顺序记录首次出现的数，直接遍历集合会丢失顺序保证。",
     "examGroup": "sequence",
@@ -5287,9 +5287,9 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "from ast import literal_eval\nprint(sum(literal_eval(input())))",
+    "referenceSolution": "lst = eval(input())\nprint(sum(lst))",
     "answerSource": "verified_by_python",
-    "explanation": "将输入解析为列表再遍历累加，任意来源的输入宜用 literal_eval 解析。",
+    "explanation": "用 eval 将输入的列表字符串转为列表，再用 sum 求和。",
     "history": {
       "source": "第七周练习 7-6",
       "failedAttempts": 1,
@@ -7631,7 +7631,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "import re, sys\nfrom collections import Counter\ntext = sys.stdin.read().split('#', 1)[0].lower()\nfreq = Counter(w[:15] for w in re.findall(r'[a-z0-9_]+', text))\nprint(len(freq))\nfor w in sorted(freq, key=lambda w: (-freq[w], w))[:len(freq)//10]:\n    print(f'{freq[w]}:{w}')",
+    "referenceSolution": "lines = []\nwhile True:\n    line = input()\n    if '#' in line:\n        lines.append(line.split('#', 1)[0])\n        break\n    lines.append(line)\n\ntext = '\\n'.join(lines).lower()\nfreq = {}\nword = ''\nfor ch in text + ' ':\n    if ('a' <= ch <= 'z') or ('0' <= ch <= '9') or ch == '_':\n        word += ch\n    elif word:\n        w = word[:15]\n        freq[w] = freq.get(w, 0) + 1\n        word = ''\n\nprint(len(freq))\nitems = sorted(freq.items(), key=lambda x: (-x[1], x[0]))\nfor w, cnt in items[:len(freq) // 10]:\n    print(f'{cnt}:{w}')",
     "answerSource": "verified_by_python",
     "explanation": "先按 # 截断，再转小写并提取单词，截取前 15 位后计数。排序键用负频次和单词，取前十分之一。",
     "examGroup": "mapping",
@@ -7674,7 +7674,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "import operator\nops = {'+': operator.add, '-': operator.sub, '*': operator.mul, '/': operator.truediv}\na, op, b = float(input()), input().strip(), float(input())\nif op == '/' and b == 0:\n    print('divided by zero')\nelse:\n    print(f'{ops[op](a,b):.2f}')",
+    "referenceSolution": "ops = {\n    '+': lambda x, y: x + y,\n    '-': lambda x, y: x - y,\n    '*': lambda x, y: x * y,\n    '/': lambda x, y: x / y,\n}\na = float(input())\nop = input().strip()\nb = float(input())\nif op == '/' and b == 0:\n    print('divided by zero')\nelse:\n    print(f'{ops[op](a, b):.2f}')",
     "answerSource": "verified_by_python",
     "explanation": "字典保存运算函数，按运算符取出后再调用，除法先检查分母。",
     "textbookChapterId": 5
@@ -7898,7 +7898,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "from ast import literal_eval\na,b,c = map(literal_eval,input().split())\nprint(b*b-4*a*c)",
+    "referenceSolution": "a, b, c = map(eval, input().split())\nprint(b * b - 4 * a * c)",
     "answerSource": "verified_by_python",
     "explanation": "保持数字的原始类型，先计算平方和乘积，再相减。",
     "textbookChapterId": 1
@@ -8218,7 +8218,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "print(*sorted(map(int,input().split())),sep='->')",
+    "referenceSolution": "nums = sorted(map(int, input().split()))\nprint('->'.join(map(str, nums)))",
     "answerSource": "verified_by_python",
     "explanation": "数字先转为整数再排序，用 sep 指定箭头连接符。",
     "textbookChapterId": 2
@@ -8534,7 +8534,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "from collections import Counter\nn,*a = map(int,input().split())\nprint(*Counter(a).most_common(1)[0])",
+    "referenceSolution": "nums = list(map(int, input().split()))\ncounts = {}\nfor x in nums[1:]:\n    counts[x] = counts.get(x, 0) + 1\nbest_num, best_cnt = max(counts.items(), key=lambda item: item[1])\nprint(best_num, best_cnt)",
     "answerSource": "verified_by_python",
     "explanation": "首项是长度，计数时跳过它，取出现次数最大的键值对。",
     "examGroup": "sequence",
@@ -9317,7 +9317,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "import math\na,b = map(int,input().split())\nprint(math.gcd(a,b),math.lcm(a,b))",
+    "referenceSolution": "import math\na, b = map(int, input().split())\ng = math.gcd(a, b)\nprint(g, a * b // g)",
     "answerSource": "verified_by_python",
     "explanation": "两个正整数的乘积等于最大公约数和最小公倍数的乘积，可用它核对结果。",
     "textbookChapterId": 4
@@ -9856,7 +9856,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "from ast import literal_eval\nn = int(input())\nedges = total = 0\nfor _ in range(n):\n    for adj in literal_eval(input()).values():\n        edges += len(adj)\n        total += sum(adj.values())\nprint(n,edges,total)",
+    "referenceSolution": "n = int(input())\nedges = 0\ntotal = 0\nfor _ in range(n):\n    graph = eval(input())\n    for adj in graph.values():\n        edges += len(adj)\n        total += sum(adj.values())\nprint(n, edges, total)",
     "answerSource": "verified_by_python",
     "explanation": "遍历每个顶点的邻接字典，长度为出边数，值的和为出边总长度。",
     "examGroup": "mapping",
@@ -9893,7 +9893,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "from collections import Counter\nimport sys\nn, *years = map(int,sys.stdin.read().split())\nfor year,count in sorted(Counter(years).items()):\n    print(f'{year}:{count}')",
+    "referenceSolution": "n = int(input())\nyears = []\nwhile len(years) < n:\n    years.extend(map(int, input().split()))\ncounts = {}\nfor y in years[:n]:\n    counts[y] = counts.get(y, 0) + 1\nfor year in sorted(counts):\n    print(f'{year}:{counts[year]}')",
     "answerSource": "verified_by_python",
     "explanation": "按工龄计数，只排序实际出现过的键，逐行输出键值对。",
     "textbookChapterId": 5
@@ -10017,7 +10017,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "from ast import literal_eval\nfrom json import dumps\na,b = literal_eval(input()),literal_eval(input())\nfor k,v in b.items():\n    a[k] = a.get(k,0)+v\nkeys = sorted(a,key=lambda k: ord(k) if isinstance(k,str) else k)\nprint('{' + ','.join(f'{dumps(k)}:{a[k]}' for k in keys) + '}')",
+    "referenceSolution": "a = eval(input())\nb = eval(input())\nfor k, v in b.items():\n    a[k] = a.get(k, 0) + v\nkeys = sorted(a, key=lambda k: ord(k) if isinstance(k, str) else k)\nparts = []\nfor k in keys:\n    key_str = f'\"{k}\"' if isinstance(k, str) else str(k)\n    parts.append(f'{key_str}:{a[k]}')\nprint('{' + ','.join(parts) + '}')",
     "answerSource": "verified_by_python",
     "explanation": "同键数值相加，字符键用码点参与排序，输出时保留数字和字符串键的区别。",
     "examGroup": "mapping",
@@ -10192,7 +10192,7 @@
       }
     ],
     "starterCode": "",
-    "referenceSolution": "students = []\nfor _ in range(int(input())):\n    sid,name,*scores = input().split()\n    students.append((name,sid,sum(map(int,scores))))\nprint(*max(students,key=lambda s:s[2]))",
+    "referenceSolution": "students = []\nfor _ in range(int(input())):\n    parts = input().split()\n    sid, name = parts[0], parts[1]\n    total = sum(map(int, parts[2:]))\n    students.append((name, sid, total))\nbest = max(students, key=lambda s: s[2])\nprint(best[0], best[1], best[2])",
     "answerSource": "verified_by_python",
     "explanation": "学号按字符串读取以保留前导零，用三科成绩之和作为 max 的比较键。",
     "textbookChapterId": 6

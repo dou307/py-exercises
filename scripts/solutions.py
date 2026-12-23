@@ -2,8 +2,7 @@
 FIX = {'0.40':['***** hello *****'],'2.5':'TRUE','5.16':['2'],'7.17':['B','F','G'],
        '11.2':'FALSE','11.15':'A', **{f'15.{i}':v for i,v in enumerate('BDCBACCB')},'15.8':['A','B','E']}
 SOLUTIONS = {
-'8.2': '''from decimal import Decimal
-balance, rate, amount = map(Decimal, input().split())
+'8.2': '''balance, rate, amount = map(float, input().split())
 rate /= 100
 if balance * rate >= amount:
     print('Lifelong!')
@@ -13,15 +12,22 @@ else:
         balance = balance * (1 + rate) - amount
         years += 1
     print(years)''',
-'9.37': '''from ast import literal_eval
-numbers = literal_eval(input())
-print(*dict.fromkeys(numbers))''',
-'9.38': '''from ast import literal_eval
-print(sum(literal_eval(input())))''',
-'3.0': '''from decimal import Decimal
-price = Decimal(input())
+'9.34': '''lst = list(map(int, input()))
+count = len(lst)
+total = sum(lst)
+print(count, total)''',
+'9.37': '''numbers = eval(input())
+res = []
+for x in numbers:
+    if x not in res:
+        res.append(x)
+print(' '.join(map(str, res)))''',
+'9.38': '''lst = eval(input())
+print(sum(lst))''',
+'3.0': '''price = float(input())
 n = int(input())
-print(f"您本次购买{n}支铅笔，消费总金额为：{int(price*n)} 元")''',
+total = round(price * n, 6)
+print(f"您本次购买{n}支铅笔，消费总金额为：{int(total)} 元")''',
 '3.2': '''text, word = input(), input()
 i = text.lower().index(word.lower())
 print(text[:i] + '*' * len(word) + text[i + len(word):])''',
@@ -31,20 +37,42 @@ for ch in input().lower():
         counts[ch] = counts.get(ch, 0) + 1
 for ch, n in counts.items():
     print(f'{ch}:{n}')''',
-'15.9': '''import re, sys
-from collections import Counter
-text = sys.stdin.read().split('#', 1)[0].lower()
-freq = Counter(w[:15] for w in re.findall(r'[a-z0-9_]+', text))
+'15.9': '''lines = []
+while True:
+    line = input()
+    if '#' in line:
+        lines.append(line.split('#', 1)[0])
+        break
+    lines.append(line)
+
+text = '\\n'.join(lines).lower()
+freq = {}
+word = ''
+for ch in text + ' ':
+    if ('a' <= ch <= 'z') or ('0' <= ch <= '9') or ch == '_':
+        word += ch
+    elif word:
+        w = word[:15]
+        freq[w] = freq.get(w, 0) + 1
+        word = ''
+
 print(len(freq))
-for w in sorted(freq, key=lambda w: (-freq[w], w))[:len(freq)//10]:
-    print(f'{freq[w]}:{w}')''',
-'15.10': '''import operator
-ops = {'+': operator.add, '-': operator.sub, '*': operator.mul, '/': operator.truediv}
-a, op, b = float(input()), input().strip(), float(input())
+items = sorted(freq.items(), key=lambda x: (-x[1], x[0]))
+for w, cnt in items[:len(freq) // 10]:
+    print(f'{cnt}:{w}')''',
+'15.10': '''ops = {
+    '+': lambda x, y: x + y,
+    '-': lambda x, y: x - y,
+    '*': lambda x, y: x * y,
+    '/': lambda x, y: x / y,
+}
+a = float(input())
+op = input().strip()
+b = float(input())
 if op == '/' and b == 0:
     print('divided by zero')
 else:
-    print(f'{ops[op](a,b):.2f}')''',
+    print(f'{ops[op](a, b):.2f}')''',
 '16.0': 'def fn(a, n):\n    return sum(int(str(a)*i) for i in range(1,n+1))',
 '16.1': '''def prime(p):
     return p >= 2 and all(p % i for i in range(2, int(p**0.5)+1))
@@ -54,16 +82,23 @@ def PrimeSum(m, n):
 '16.2': 'def CountDigit(number, digit):\n    return str(number).count(str(digit))',
 '16.5': "def acronym(phrase):\n    return ''.join(w[0].upper() for w in phrase.split())",
 '16.6': 'print(int(input()) + int(input()))',
-'16.7': 'from ast import literal_eval\na,b,c = map(literal_eval,input().split())\nprint(b*b-4*a*c)',
+'16.7': '''a, b, c = map(eval, input().split())
+print(b * b - 4 * a * c)''',
 '16.8': "print('人生苦短，我学Python')",
 '16.9': "m = int(input())\nprint('sum =', sum(range(11, m+1)))",
 '16.12': "a,n = input().split()\nprint('s =', sum(int(a*i) for i in range(1,int(n)+1)))",
 '16.13': "s = sum(1/(2*i+1) for i in range(int(input())))\nprint(f'sum = {s:.6f}')",
 '16.14': "s = sum((-1)**i*(i+1)/(2*i+1) for i in range(int(input())))\nprint(f'{s:.3f}')",
 '16.16': "x,b = input().split(',')\nprint(int(x,int(b)))",
-'16.17': "print(*sorted(map(int,input().split())),sep='->')",
+'16.17': '''nums = sorted(map(int, input().split()))
+print('->'.join(map(str, nums)))''',
 '16.19': "m,n = map(int,input().split())\ns = sum(i*i+1/i for i in range(m,n+1))\nprint(f'sum = {s:.6f}')",
-'16.28': 'from collections import Counter\nn,*a = map(int,input().split())\nprint(*Counter(a).most_common(1)[0])',
+'16.28': '''nums = list(map(int, input().split()))
+counts = {}
+for x in nums[1:]:
+    counts[x] = counts.get(x, 0) + 1
+best_num, best_cnt = max(counts.items(), key=lambda item: item[1])
+print(best_num, best_cnt)''',
 '16.29': 'n = int(input())\na = list(map(int,input().split()))\nprint(max(a),a.index(max(a)))',
 '16.30': 'print(input()[::-1])',
 '16.37': 'print(len(input().split()))',
@@ -73,7 +108,10 @@ def PrimeSum(m, n):
 '16.46': '''m,n = map(int,input().split())
 a = [x for x in range(max(m,2),n+1) if all(x%i for i in range(2,int(x**0.5)+1))]
 print(len(a),sum(a))''',
-'16.54': 'import math\na,b = map(int,input().split())\nprint(math.gcd(a,b),math.lcm(a,b))',
+'16.54': '''import math
+a, b = map(int, input().split())
+g = math.gcd(a, b)
+print(g, a * b // g)''',
 '16.64': 'm,n = map(int,input().split())\nfor _ in range(m):\n    print(sum(map(int,input().split())))',
 '16.70': '''n = int(input())
 s = 0
@@ -83,19 +121,24 @@ for i in range(1, n+1, 2):
         f *= j
     s += f
 print(f'n={n},s={s}')''',
-'16.76': '''from ast import literal_eval
-n = int(input())
-edges = total = 0
+'16.76': '''n = int(input())
+edges = 0
+total = 0
 for _ in range(n):
-    for adj in literal_eval(input()).values():
+    graph = eval(input())
+    for adj in graph.values():
         edges += len(adj)
         total += sum(adj.values())
-print(n,edges,total)''',
-'16.80': '''from collections import Counter
-import sys
-n, *years = map(int,sys.stdin.read().split())
-for year,count in sorted(Counter(years).items()):
-    print(f'{year}:{count}')''',
+print(n, edges, total)''',
+'16.80': '''n = int(input())
+years = []
+while len(years) < n:
+    years.extend(map(int, input().split()))
+counts = {}
+for y in years[:n]:
+    counts[y] = counts.get(y, 0) + 1
+for year in sorted(counts):
+    print(f'{year}:{counts[year]}')''',
 '16.84': '''a = list(map(int,input().split(',')))
 target = int(input())
 seen = {}
@@ -106,18 +149,24 @@ for j,x in enumerate(a):
     seen[x] = j
 else:
     print('no answer')''',
-'16.85': '''from ast import literal_eval
-from json import dumps
-a,b = literal_eval(input()),literal_eval(input())
-for k,v in b.items():
-    a[k] = a.get(k,0)+v
-keys = sorted(a,key=lambda k: ord(k) if isinstance(k,str) else k)
-print('{' + ','.join(f'{dumps(k)}:{a[k]}' for k in keys) + '}')''',
+'16.85': '''a = eval(input())
+b = eval(input())
+for k, v in b.items():
+    a[k] = a.get(k, 0) + v
+keys = sorted(a, key=lambda k: ord(k) if isinstance(k, str) else k)
+parts = []
+for k in keys:
+    key_str = f'"{k}"' if isinstance(k, str) else str(k)
+    parts.append(f'{key_str}:{a[k]}')
+print('{' + ','.join(parts) + '}')''',
 '16.92': '''students = []
 for _ in range(int(input())):
-    sid,name,*scores = input().split()
-    students.append((name,sid,sum(map(int,scores))))
-print(*max(students,key=lambda s:s[2]))''',
+    parts = input().split()
+    sid, name = parts[0], parts[1]
+    total = sum(map(int, parts[2:]))
+    students.append((name, sid, total))
+best = max(students, key=lambda s: s[2])
+print(best[0], best[1], best[2])''',
 }
 # Inputs and expectations are written independently of the submitted implementations.
 EXTRA = {
