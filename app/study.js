@@ -81,13 +81,13 @@ export function plan(){
     const c=state.chapters[id-1],list=chapterQuestions(id);
     return `<div class="between planRow"><div><b>${numberLabel(id)}　${esc(c.name)}</b><small>已掌握 ${count(list,r=>r.last)} / ${list.length} · ${topics[id-1][2]}</small></div><div class="row">${learnButton(id)}<a href="${noteURL(c.notes[0])}">看笔记</a><a class="button" href="#/chapter/${id}">刷题 →</a></div></div>`;
   }).join('')}</section>`;
-  const tasks=[['练习 9','source/s15'],['练习 10','source/s16'],['PTA 历史错题','wrong/history']];
+  const tasks=[['练习 9','source/s15'],['练习 10','source/s16'],['PTA 历史错题','wrong/history'],['23–24 理论期末卷','source/cc98_2324_final'],['25–26 平行班理论题库','source/cc98_2526_parallel'],['CC98 历年实验真题','source/cc98_exp_past']];
   $('main').innerHTML=`<div class="between"><h1>冲刺路线图</h1><div class="row">${countdown()}</div></div>
     ${section('01　周四阶段测四 · 补齐第 6–8 章',[6,7,8])}
-    <section class="panel"><h2>02　完成练习 9、10，清零前五章历史错题</h2><div class="grid three">${tasks.map(([title,path])=>{
+    <section class="panel"><h2>02　必刷核心卷：练习 9/10、历史错题与 CC98 历年真题</h2><div class="grid three">${tasks.map(([title,path])=>{
       const list=path.startsWith('wrong')?state.bank.filter(q=>q.history):state.sources.find(s=>path.endsWith('/'+s.id)).entries.map(en=>state.byId[en.id]);
       return `<a class="task" href="#/${path}">${title} →<small>剩余 ${list.length-count(list,r=>r.last)} / ${list.length} 题</small></a>`;
-    }).join('')}</div><details><summary>阶段测通关标准与高频避坑</summary><p>练习 9、10 独立做完，18 道历史错题逐题复盘，再限时 50 分钟完成 3 道实验题。先用最小输入跑通，再检查重复值、空格和小数位。</p><p>函数题只交定义。分清返回值和打印结果，确认可变参数是否被原地修改。文件读写用 with，检查异常路径能否关闭文件。</p><a href="#/exam/lab">进入实验模拟 →</a></details></section>
+    }).join('')}</div><details><summary>阶段测通关标准与高频避坑</summary><p>练习 9、10 独立做完，18 道历史错题逐题复盘，补刷 CC98 23–24 理论期末卷与历年实验真题，再限时 50 分钟完成 3 道实验题。先用最小输入跑通，再检查重复值、空格和小数位。</p><p>函数题只交定义。分清返回值和打印结果，确认可变参数是否被原地修改。文件读写用 with，检查异常路径能否关闭文件。</p><a href="#/exam/lab">进入实验模拟 →</a></details></section>
     ${section('03　1 月 12 日期末 · 回到基础，串联八章',[1,2,3,4,5])}
     <details class="panel"><summary>期末通关标准与高频避坑</summary><p>用 70 分钟完成 35 题，按章节回看错题。重点手算负数整除和取余、切片边界、短路求值、浅复制与递归返回顺序。填空保留引号与空格，复核输出类型。</p><a href="#/exam/theory">进入期末仿真 →</a></details>`;
   bindLearn(plan);

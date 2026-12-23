@@ -128,7 +128,7 @@ class PagesTests(unittest.TestCase):
         html=(ROOT/'app/index.html').read_text('utf8')
         imports=json.loads(html.split('<script type="importmap">')[1].split('</script>')[0])['imports']
         modules={f'./{p.name}' for p in (ROOT/'app').glob('*.js') if p.name not in ('boot.js','offline.js')}
-        self.assertEqual(imports,{path:path+'?v=20261223-6' for path in modules})
+        self.assertEqual(imports,{path:path+'?v=20261223-7' for path in modules})
         (ROOT/'work').mkdir(exist_ok=True)
         with TemporaryDirectory(dir=ROOT/'work') as tmp,patch('build_pages.ROOT',Path(tmp).resolve()):
             root=Path(tmp)
