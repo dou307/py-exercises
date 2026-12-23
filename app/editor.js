@@ -75,7 +75,7 @@ export function codeView(q,historyCard){
     if(!code.isConnected)return;
     $('#trust')?.remove();
     $('#actions').innerHTML=`<div class="warn">${esc(offlineMessage)}</div>`+(e?'':btn('自评通过','pass')+btn('需要重练','redo'));
-    if(!e)for(const id of ['pass','redo'])$('#'+id).onclick=()=>{record(q,id==='pass',true);$('#flag').textContent=id==='pass'?'自评通过':'待重练';showToast('已记录自评，不计入 AC')}
+    if(!e)for(const id of ['pass','redo'])$('#'+id).onclick=()=>{const autoStarred=record(q,id==='pass',true);$('#flag').textContent=id==='pass'?'自评通过':'待重练';showToast(autoStarred?'已记录自评并自动加入收藏夹，不计入 AC':'已记录自评，不计入 AC')}
   }
   if(!state.online)return selfRate();
   window.addEventListener('serviceoffline',selfRate,{once:true,signal:state.page.signal});
@@ -89,9 +89,10 @@ export function codeView(q,historyCard){
         const r=await api('/api/python/'+(isJudge?'judge':'run'),isJudge?{questionId:q.id,code:text}:{code:text,stdin:stdin.value,judgeTemplate:q.judgeTemplate||''});
         if(e&&(e!==state.exam||e.settled))return;
         if(isJudge){
-          const ok=r.verdict==='AC';record(q,ok);
+          const ok=r.verdict==='AC',autoStarred=record(q,ok);
           if(e){e.answers[q.id]=ok||!!e.answers[q.id];saveExam()}
           else if(code.isConnected)$('#flag').textContent=ok?'已掌握':'待重练';
+          if(autoStarred&&code.isConnected)showToast('未通过，已自动加入收藏夹');
         }
         if(!code.isConnected)return;
         state.diagnostic=JSON.stringify(r.results?{verdict:r.verdict,passed:r.passed,total:r.total,failures:r.results.filter(t=>t.status!=='AC')}:r).slice(0,4000);

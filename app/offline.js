@@ -51,12 +51,16 @@ const label=q=>coding(q)?q.title:q.description.replace(/```[\s\S]*?```|[`\n]/g,'
 const correct=(q,a)=>JSON.stringify(q.answer)===JSON.stringify(a);
 const dot=q=>`<i class="dot ${rec(q).last===false?'bad':rec(q).last?'good':''}"></i>`;
 function queue(list,back){state.queue=list.map(q=>q.id);state.back=back;save('queue',state.queue);save('back',back)}
+const autoStarWrong=()=>ui.autoStarWrong!==false;
 function record(q,ok,manual=false){
   const r=rec(q);r.last=ok; r.attempts=(r.attempts||0)+1;r.right=(r.right||0)+Number(ok);
+  const autoStarred=!ok&&autoStarWrong()&&!r.star;
+  if(autoStarred)r.star=true;
   if(coding(q)&&ok&&!manual)r.ac=true;
   if(!manual){r.graded=(r.graded||0)+1;r.passed=(r.passed||0)+Number(ok)}
   state.records[q.id]=r;save('records',state.records);
-  const day=dayKey(new Date());state.days[day]=(state.days[day]||0)+1;save('days',state.days);progressChanged()
+  const day=dayKey(new Date());state.days[day]=(state.days[day]||0)+1;save('days',state.days);progressChanged();
+  return autoStarred
 }
 async function api(url,body){
   let r;
@@ -109,7 +113,7 @@ function validateStudyData(data,byId){
   const validUi=u=>isPlainObject(u)&&Object.entries(u).every(([k,v])=>{
     if(k==='width')return typeof v==='number'&&Number.isFinite(v)&&v>=280&&v<=560;
     if(k==='font')return v===0||v===1||v===2;
-    if(['collapsed','focus','folded'].includes(k))return typeof v==='boolean';
+    if(['collapsed','focus','folded','autoStarWrong'].includes(k))return typeof v==='boolean';
     return false;
   });
   const validLearned=m=>isPlainObject(m)&&Object.entries(m).every(([k,v])=>/^[1-8]$/.test(k)&&typeof v==='boolean');
@@ -130,7 +134,7 @@ function sanitizeState(){
   if(isPlainObject(ui)){
     if(typeof ui.width==='number'&&Number.isFinite(ui.width)&&ui.width>=280&&ui.width<=560)cleanUi.width=Math.round(ui.width);
     if(ui.font===0||ui.font===1||ui.font===2)cleanUi.font=ui.font;
-    for(const k of ['collapsed','focus','folded'])if(typeof ui[k]==='boolean')cleanUi[k]=ui[k];
+    for(const k of ['collapsed','focus','folded','autoStarWrong'])if(typeof ui[k]==='boolean')cleanUi[k]=ui[k];
   }
   for(const k of Object.keys(ui))delete ui[k];
   Object.assign(ui,cleanUi);
@@ -157,7 +161,7 @@ function sanitizeState(){
   state.queue=Array.isArray(state.queue)?state.queue.filter(id=>typeof id==='string'&&Object.hasOwn(byId,id)):[];
   if(typeof state.back!=='string'||!state.back.startsWith('#/'))state.back='#/';
 }
-function preference(name,value){ui[name]=value;save('ui',ui)}
+function preference(name,value){const prev=ui[name];ui[name]=value;if(save('ui',ui))return true;if(prev===undefined)delete ui[name];else ui[name]=prev;return false}
 const chapterQuestions=id=>state.bank.filter(q=>q.chapterId===id);
 const numberLabel=n=>String(n).padStart(2,'0');
 const searchText=q=>[q.title,q.description,q.key,types[q.type],...q.tags,...q.sources].join(' ').toLowerCase();
@@ -555,6 +559,7 @@ function commitExamSettlement(result){
     if(coding(q)||item.value===undefined)continue;
     const prev=nextRecords[q.id]||{};
     const r={...prev,last:item.ok,attempts:(prev.attempts||0)+1,right:(prev.right||0)+Number(item.ok),graded:(prev.graded||0)+1,passed:(prev.passed||0)+Number(item.ok)};
+    if(!item.ok&&autoStarWrong())r.star=true;
     nextRecords[q.id]=r;
     nextDays[today]=(nextDays[today]||0)+1;
   }
@@ -687,10 +692,14 @@ function replaceStudyData(data){
   location.reload();
 }
 function settings(){
-  $('main').innerHTML=`<h1>设置与数据</h1><div class="grid two"><section class="panel"><h2>每日刷题目标</h2><form id="goalForm" class="row"><input type="number" id="goal" aria-label="每日目标" required min="1" max="999" value="${esc(load('dailyGoal',20))}"> 题 <button class="primary">保存目标</button></form></section>
+  $('main').innerHTML=`<h1>设置与数据</h1><div class="grid two"><section class="panel"><h2>刷题偏好</h2><form id="goalForm" class="row"><label for="goal">每日目标</label><input type="number" id="goal" aria-label="每日目标" required min="1" max="999" value="${esc(load('dailyGoal',20))}"> 题 <button class="primary">保存目标</button></form><label class="row settingToggle"><input type="checkbox" id="autoStarWrong" ${autoStarWrong()?'checked':''}><span>做错后自动收藏到收藏夹</span></label></section>
   <section class="panel"><h2>学习进度</h2><p>仅保存于当前浏览器与站点。备份含草稿、答题记录、模考和偏好设置，请妥善保管。</p><div class="row"><button id="exportData">导出 JSON</button><button id="importData">导入 JSON</button><input type="file" id="backup" accept=".json" hidden><button class="wrong" id="clearData">清空本地进度</button></div></section></div>${serviceCard()}`;
   bindService();
   $('#goalForm').onsubmit=ev=>{ev.preventDefault();if(save('dailyGoal',$('#goal').valueAsNumber))showToast('每日目标已更新')};
+  $('#autoStarWrong').onchange=ev=>{
+    if(preference('autoStarWrong',ev.target.checked))showToast(ev.target.checked?'已开启做错自动收藏':'已关闭做错自动收藏');
+    else ev.target.checked=autoStarWrong();
+  };
   $('#exportData').onclick=()=>{
     const file=document.createElement('a');file.download='pystudy.json';file.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));file.click();setTimeout(()=>URL.revokeObjectURL(file.href),1000);
   };
@@ -1030,7 +1039,7 @@ function codeView(q,historyCard){
     if(!code.isConnected)return;
     $('#trust')?.remove();
     $('#actions').innerHTML=`<div class="warn">${esc(offlineMessage)}</div>`+(e?'':btn('自评通过','pass')+btn('需要重练','redo'));
-    if(!e)for(const id of ['pass','redo'])$('#'+id).onclick=()=>{record(q,id==='pass',true);$('#flag').textContent=id==='pass'?'自评通过':'待重练';showToast('已记录自评，不计入 AC')}
+    if(!e)for(const id of ['pass','redo'])$('#'+id).onclick=()=>{const autoStarred=record(q,id==='pass',true);$('#flag').textContent=id==='pass'?'自评通过':'待重练';showToast(autoStarred?'已记录自评并自动加入收藏夹，不计入 AC':'已记录自评，不计入 AC')}
   }
   if(!state.online)return selfRate();
   window.addEventListener('serviceoffline',selfRate,{once:true,signal:state.page.signal});
@@ -1044,9 +1053,10 @@ function codeView(q,historyCard){
         const r=await api('/api/python/'+(isJudge?'judge':'run'),isJudge?{questionId:q.id,code:text}:{code:text,stdin:stdin.value,judgeTemplate:q.judgeTemplate||''});
         if(e&&(e!==state.exam||e.settled))return;
         if(isJudge){
-          const ok=r.verdict==='AC';record(q,ok);
+          const ok=r.verdict==='AC',autoStarred=record(q,ok);
           if(e){e.answers[q.id]=ok||!!e.answers[q.id];saveExam()}
           else if(code.isConnected)$('#flag').textContent=ok?'已掌握':'待重练';
+          if(autoStarred&&code.isConnected)showToast('未通过，已自动加入收藏夹');
         }
         if(!code.isConnected)return;
         state.diagnostic=JSON.stringify(r.results?{verdict:r.verdict,passed:r.passed,total:r.total,failures:r.results.filter(t=>t.status!=='AC')}:r).slice(0,4000);
@@ -1120,10 +1130,10 @@ function theory(q,historyCard){
       if(state.queue.at(-1)===q.id)return showToast('作答已保存，可从顶栏交卷');
       return $('#next').click();
     }
-    const ok=correct(q,answer);record(q,ok);$('#submit').disabled=true;$('#flag').textContent=ok?'已掌握':'待重练';
+    const ok=correct(q,answer),autoStarred=record(q,ok);$('#submit').disabled=true;$('#flag').textContent=ok?'已掌握':'待重练';
     buttons.forEach((b,i)=>b.classList.add(keys[i]===q.answer?'yes':keys[i]===answer?'no':'plain'));
     const differences=Array.isArray(answer)?q.answer.map((a,i)=>a===answer[i]?'':`<h4>第 ${i+1} 空</h4>${diff(a,answer[i])}<small>${a.trim()===answer[i].trim()?'检查首尾空格':Number(a)===Number(answer[i])?'数值相同，请检查类型与小数位':'请逐字符核对，包括空格与引号'}</small>`).join(''):'';
-    $('#feedback').innerHTML=`<div class="explain"><b class="${ok?'right':'wrong'}">${ok?'回答正确':'再想一想'}</b>　参考答案 <code>${esc(Array.isArray(q.answer)?q.answer.join(' ｜ '):q.answer)}</code><p>${esc(q.explanation)}</p>${differences}</div>`;
+    $('#feedback').innerHTML=`<div class="explain"><b class="${ok?'right':'wrong'}">${ok?'回答正确':autoStarred?'再想一想 · 已自动收藏':'再想一想'}</b>　参考答案 <code>${esc(Array.isArray(q.answer)?q.answer.join(' ｜ '):q.answer)}</code><p>${esc(q.explanation)}</p>${differences}</div>`;
     $('#feedback').scrollIntoView({block:'nearest'})
   }
 }
@@ -1143,7 +1153,9 @@ function question(original){
     <label>第 <select id="jump" aria-label="题号跳转">${state.queue.map((id,j)=>`<option value="${id}" ${j===i?'selected':''}>${j+1}</option>`).join('')}</select> / ${state.queue.length} 题</label>
     ${i+1<state.queue.length?`<a id="next" class="button primary" href="${qURL(state.queue[i+1])}">下一题 →</a>`:`<a id="next" class="button" href="${esc(state.back)}">${e?'返回考试':'返回列表'}</a>`}</div>`;
   $('#jump').onchange=ev=>location.hash=qURL(ev.target.value);
-  $('#star').onclick=()=>{const value=rec(q);value.star=!value.star;state.records[q.id]=value;save('records',state.records);$('#star').textContent=value.star?'★ 已收藏':'☆ 收藏';progressChanged()};
+  const syncStar=()=>{const b=$('#star');if(b)b.textContent=rec(q).star?'★ 已收藏':'☆ 收藏'};
+  $('#star').onclick=()=>{const value=rec(q);value.star=!value.star;state.records[q.id]=value;save('records',state.records);syncStar();progressChanged()};
+  window.addEventListener('studychange',syncStar,{signal:state.page.signal});
   ['directory','note','ai'].forEach((id,tab)=>{if($('#'+id))$('#'+id).onclick=()=>drawer(q,tab)});
   if(coding(q))codeView(q,hist);else theory(q,hist);
   decorate();mountQuestion(q)

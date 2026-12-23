@@ -1,4 +1,4 @@
-import {$,$$,esc,types,coding,qURL,btn,label,showToast,queue,state,correct,dayKey,save,offlineMessage,progressChanged} from './core.js';
+import {$,$$,esc,types,coding,qURL,btn,label,showToast,queue,state,correct,dayKey,save,offlineMessage,progressChanged,autoStarWrong} from './core.js';
 
 function shuffle(items){
   const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a
@@ -73,6 +73,7 @@ function commitExamSettlement(result){
     if(coding(q)||item.value===undefined)continue;
     const prev=nextRecords[q.id]||{};
     const r={...prev,last:item.ok,attempts:(prev.attempts||0)+1,right:(prev.right||0)+Number(item.ok),graded:(prev.graded||0)+1,passed:(prev.passed||0)+Number(item.ok)};
+    if(!item.ok&&autoStarWrong())r.star=true;
     nextRecords[q.id]=r;
     nextDays[today]=(nextDays[today]||0)+1;
   }

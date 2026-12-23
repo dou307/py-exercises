@@ -171,6 +171,7 @@ main{flex:1;max-width:1480px;margin-inline:auto;padding:var(--gutter) var(--gutt
 fieldset{border:1px solid var(--border);padding:14px;border-radius:10px;margin:0 0 18px}
 fieldset label{display:inline-block;padding:5px}
 input[type=checkbox]{accent-color:var(--accent)}
+.settingToggle{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);cursor:pointer;font-size:14px;color:var(--dim)}
 input[type=number]{width:86px}
 .focus{border-color:var(--accent)}
 .panel small+h2{margin-top:8px}

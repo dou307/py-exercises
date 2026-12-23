@@ -48,12 +48,16 @@ export const label=q=>coding(q)?q.title:q.description.replace(/```[\s\S]*?```|[`
 export const correct=(q,a)=>JSON.stringify(q.answer)===JSON.stringify(a);
 export const dot=q=>`<i class="dot ${rec(q).last===false?'bad':rec(q).last?'good':''}"></i>`;
 export function queue(list,back){state.queue=list.map(q=>q.id);state.back=back;save('queue',state.queue);save('back',back)}
+export const autoStarWrong=()=>ui.autoStarWrong!==false;
 export function record(q,ok,manual=false){
   const r=rec(q);r.last=ok; r.attempts=(r.attempts||0)+1;r.right=(r.right||0)+Number(ok);
+  const autoStarred=!ok&&autoStarWrong()&&!r.star;
+  if(autoStarred)r.star=true;
   if(coding(q)&&ok&&!manual)r.ac=true;
   if(!manual){r.graded=(r.graded||0)+1;r.passed=(r.passed||0)+Number(ok)}
   state.records[q.id]=r;save('records',state.records);
-  const day=dayKey(new Date());state.days[day]=(state.days[day]||0)+1;save('days',state.days);progressChanged()
+  const day=dayKey(new Date());state.days[day]=(state.days[day]||0)+1;save('days',state.days);progressChanged();
+  return autoStarred
 }
 export async function api(url,body){
   let r;
@@ -106,7 +110,7 @@ export function validateStudyData(data,byId){
   const validUi=u=>isPlainObject(u)&&Object.entries(u).every(([k,v])=>{
     if(k==='width')return typeof v==='number'&&Number.isFinite(v)&&v>=280&&v<=560;
     if(k==='font')return v===0||v===1||v===2;
-    if(['collapsed','focus','folded'].includes(k))return typeof v==='boolean';
+    if(['collapsed','focus','folded','autoStarWrong'].includes(k))return typeof v==='boolean';
     return false;
   });
   const validLearned=m=>isPlainObject(m)&&Object.entries(m).every(([k,v])=>/^[1-8]$/.test(k)&&typeof v==='boolean');
@@ -127,7 +131,7 @@ export function sanitizeState(){
   if(isPlainObject(ui)){
     if(typeof ui.width==='number'&&Number.isFinite(ui.width)&&ui.width>=280&&ui.width<=560)cleanUi.width=Math.round(ui.width);
     if(ui.font===0||ui.font===1||ui.font===2)cleanUi.font=ui.font;
-    for(const k of ['collapsed','focus','folded'])if(typeof ui[k]==='boolean')cleanUi[k]=ui[k];
+    for(const k of ['collapsed','focus','folded','autoStarWrong'])if(typeof ui[k]==='boolean')cleanUi[k]=ui[k];
   }
   for(const k of Object.keys(ui))delete ui[k];
   Object.assign(ui,cleanUi);
@@ -154,7 +158,7 @@ export function sanitizeState(){
   state.queue=Array.isArray(state.queue)?state.queue.filter(id=>typeof id==='string'&&Object.hasOwn(byId,id)):[];
   if(typeof state.back!=='string'||!state.back.startsWith('#/'))state.back='#/';
 }
-export function preference(name,value){ui[name]=value;save('ui',ui)}
+export function preference(name,value){const prev=ui[name];ui[name]=value;if(save('ui',ui))return true;if(prev===undefined)delete ui[name];else ui[name]=prev;return false}
 export const chapterQuestions=id=>state.bank.filter(q=>q.chapterId===id);
 export const numberLabel=n=>String(n).padStart(2,'0');
 export const searchText=q=>[q.title,q.description,q.key,types[q.type],...q.tags,...q.sources].join(' ').toLowerCase();

@@ -53,10 +53,10 @@ function theory(q,historyCard){
       if(state.queue.at(-1)===q.id)return showToast('作答已保存，可从顶栏交卷');
       return $('#next').click();
     }
-    const ok=correct(q,answer);record(q,ok);$('#submit').disabled=true;$('#flag').textContent=ok?'已掌握':'待重练';
+    const ok=correct(q,answer),autoStarred=record(q,ok);$('#submit').disabled=true;$('#flag').textContent=ok?'已掌握':'待重练';
     buttons.forEach((b,i)=>b.classList.add(keys[i]===q.answer?'yes':keys[i]===answer?'no':'plain'));
     const differences=Array.isArray(answer)?q.answer.map((a,i)=>a===answer[i]?'':`<h4>第 ${i+1} 空</h4>${diff(a,answer[i])}<small>${a.trim()===answer[i].trim()?'检查首尾空格':Number(a)===Number(answer[i])?'数值相同，请检查类型与小数位':'请逐字符核对，包括空格与引号'}</small>`).join(''):'';
-    $('#feedback').innerHTML=`<div class="explain"><b class="${ok?'right':'wrong'}">${ok?'回答正确':'再想一想'}</b>　参考答案 <code>${esc(Array.isArray(q.answer)?q.answer.join(' ｜ '):q.answer)}</code><p>${esc(q.explanation)}</p>${differences}</div>`;
+    $('#feedback').innerHTML=`<div class="explain"><b class="${ok?'right':'wrong'}">${ok?'回答正确':autoStarred?'再想一想 · 已自动收藏':'再想一想'}</b>　参考答案 <code>${esc(Array.isArray(q.answer)?q.answer.join(' ｜ '):q.answer)}</code><p>${esc(q.explanation)}</p>${differences}</div>`;
     $('#feedback').scrollIntoView({block:'nearest'})
   }
 }
@@ -76,7 +76,9 @@ export function question(original){
     <label>第 <select id="jump" aria-label="题号跳转">${state.queue.map((id,j)=>`<option value="${id}" ${j===i?'selected':''}>${j+1}</option>`).join('')}</select> / ${state.queue.length} 题</label>
     ${i+1<state.queue.length?`<a id="next" class="button primary" href="${qURL(state.queue[i+1])}">下一题 →</a>`:`<a id="next" class="button" href="${esc(state.back)}">${e?'返回考试':'返回列表'}</a>`}</div>`;
   $('#jump').onchange=ev=>location.hash=qURL(ev.target.value);
-  $('#star').onclick=()=>{const value=rec(q);value.star=!value.star;state.records[q.id]=value;save('records',state.records);$('#star').textContent=value.star?'★ 已收藏':'☆ 收藏';progressChanged()};
+  const syncStar=()=>{const b=$('#star');if(b)b.textContent=rec(q).star?'★ 已收藏':'☆ 收藏'};
+  $('#star').onclick=()=>{const value=rec(q);value.star=!value.star;state.records[q.id]=value;save('records',state.records);syncStar();progressChanged()};
+  window.addEventListener('studychange',syncStar,{signal:state.page.signal});
   ['directory','note','ai'].forEach((id,tab)=>{if($('#'+id))$('#'+id).onclick=()=>drawer(q,tab)});
   if(coding(q))codeView(q,hist);else theory(q,hist);
   decorate();mountQuestion(q)
