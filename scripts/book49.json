@@ -1,0 +1,356 @@
+{
+  "solutions": {
+    "16.10": "value = float(input())\nif value == 0:\n    result = 0.0\nelse:\n    result = 1 / value\nprint(\"f({:.1f}) = {:.1f}\".format(value, result))",
+    "16.11": "energy = float(input())\nif energy < 0:\n    print(\"Invalid Value!\")\nelif energy <= 50:\n    print(\"cost = {:.2f}\".format(energy * 0.53))\nelse:\n    print(\"cost = {:.2f}\".format(50 * 0.53 + (energy - 50) * 0.58))",
+    "16.18": "lower, upper = map(int, input().split())\nif lower > upper:\n    print(\"Invalid.\")\nelse:\n    print(\"fahr celsius\")\n    for fahrenheit in range(lower, upper + 1, 2):\n        celsius = 5 * (fahrenheit - 32) / 9\n        print(\"{}{:6.1f}\".format(fahrenheit, celsius))",
+    "16.20": "import math\n\na, b, c = map(int, input().split())\nif a + b > c and a + c > b and b + c > a:\n    semi = (a + b + c) / 2\n    area = math.sqrt(semi * (semi - a) * (semi - b) * (semi - c))\n    print(\"area = {:.2f}; perimeter = {:.2f}\".format(area, a + b + c))\nelse:\n    print(\"These sides do not correspond to a valid triangle\")",
+    "16.21": "amount = float(input())\nif amount <= 15:\n    cost = 4 * amount / 3\nelse:\n    cost = 2.5 * amount - 17.5\nprint(\"{:.2f}\".format(cost))",
+    "16.22": "start, end = map(int, input().split())\ntotal = 0\nposition = 0\nfor number in range(start, end + 1):\n    print(\"{:5d}\".format(number), end=\"\")\n    total += number\n    position += 1\n    if position % 5 == 0 or number == end:\n        print()\nprint(\"Sum = {}\".format(total))",
+    "16.24": "weights = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2]\nmapping = \"10X98765432\"\ncount = int(input())\nfailed = []\nfor _ in range(count):\n    code = input()\n    valid = True\n    for index in range(17):\n        if code[index] < \"0\" or code[index] > \"9\":\n            valid = False\n    if valid:\n        total = 0\n        for index in range(17):\n            total += int(code[index]) * weights[index]\n        if code[17] != mapping[total % 11]:\n            valid = False\n    if not valid:\n        failed.append(code)\nif len(failed) == 0:\n    print(\"All passed\")\nelse:\n    for code in failed:\n        print(code)",
+    "16.25": "text = input()\ntargets = input().split()\nfor index in range(len(text) - 1, -1, -1):\n    if text[index] == targets[0] or text[index] == targets[1]:\n        print(\"{} {}\".format(index, text[index]))",
+    "16.26": "target = input()\ntext = input()\nlast = -1\nfor index in range(len(text)):\n    if text[index] == target:\n        last = index\nif last == -1:\n    print(\"Not Found\")\nelse:\n    print(\"index = {}\".format(last))",
+    "16.27": "text = input()\nnumber = 0\nfor char in text:\n    if \"0\" <= char <= \"9\":\n        number = number * 10 + int(char)\nprint(number)",
+    "16.31": "text = input()\nvalue = 0\nnegative = False\nbefore_first = True\nfor char in text:\n    if char == \"#\":\n        break\n    if char == \"-\" and before_first:\n        negative = True\n    elif \"0\" <= char <= \"9\":\n        value = value * 16 + int(char)\n        before_first = False\n    elif \"A\" <= char <= \"F\":\n        value = value * 16 + ord(char) - ord(\"A\") + 10\n        before_first = False\n    elif \"a\" <= char <= \"f\":\n        value = value * 16 + ord(char) - ord(\"a\") + 10\n        before_first = False\nif negative:\n    value = -value\nprint(value)",
+    "16.32": "text = input()\ncount = 0\nfor char in text:\n    if \"A\" <= char <= \"Z\" and char not in \"AEIOU\":\n        count += 1\nprint(count)",
+    "16.33": "words = input().split()\nwords.sort()\nprint(\"After sorted:\")\nfor word in words:\n    print(word)",
+    "16.35": "text = input()\nresult = \"\"\nfor char in text:\n    if \"A\" <= char <= \"Z\":\n        result += chr(ord(\"Z\") - (ord(char) - ord(\"A\")))\n    else:\n        result += char\nprint(result)",
+    "16.36": "text = input()\nresult = \"\"\nfor char in text:\n    if char == \"#\":\n        break\n    if \"a\" <= char <= \"z\":\n        result += chr(ord(\"A\") + ord(char) - ord(\"a\"))\n    elif \"A\" <= char <= \"Z\":\n        result += chr(ord(\"a\") + ord(char) - ord(\"A\"))\n    else:\n        result += char\nprint(result)",
+    "16.39": "text = input().strip()\ntarget = input().strip().lower()\nresult = \"\"\nfor char in text:\n    if char.lower() != target:\n        result += char\nprint(\"result: {}\".format(result))",
+    "16.40": "text = input()\nseen = \"\"\nresult = \"\"\nfor char in text:\n    lower_char = char.lower()\n    if \"a\" <= lower_char <= \"z\" and lower_char not in seen:\n        seen += lower_char\n        result += char\nif len(seen) < 10:\n    print(\"not found\")\nelse:\n    print(result)",
+    "16.41": "count = int(input())\nlongest = \"\"\nfor _ in range(count):\n    word = input()\n    if len(word) > len(longest):\n        longest = word\nprint(\"The longest is: {}\".format(longest))",
+    "16.44": "text = input()\nseen = \"\"\nfor char in text:\n    if \"A\" <= char <= \"Z\" and char not in seen:\n        seen += char\nif seen == \"\":\n    print(\"Not Found\")\nelse:\n    print(seen)",
+    "16.45": "limit = int(input())\nfor exponent in range(limit + 1):\n    print(\"pow(3,{}) = {}\".format(exponent, 3 ** exponent))",
+    "16.47": "days = int(input())\npeaches = 1\nfor _ in range(days - 1):\n    peaches = 2 * (peaches + 1)\nprint(peaches)",
+    "16.48": "def is_prime(number):\n    if number < 2:\n        return False\n    divisor = 2\n    while divisor * divisor <= number:\n        if number % divisor == 0:\n            return False\n        divisor += 1\n    return True\n\nnumber = int(input())\nfor first in range(2, number // 2 + 1):\n    second = number - first\n    if is_prime(first) and is_prime(second):\n        print(\"{} = {} + {}\".format(number, first, second))\n        break",
+    "16.49": "count = int(input())\ntotal = 1.0\nfactorial = 1\nfor index in range(1, count + 1):\n    factorial *= index\n    total += 1 / factorial\nprint(\"{:.8f}\".format(total))",
+    "16.50": "count = int(input())\nif count < 1:\n    print(\"Invalid.\")\nelse:\n    first = 1\n    second = 1\n    for index in range(count):\n        if index == 0:\n            current = first\n        elif index == 1:\n            current = second\n        else:\n            current = first + second\n            first = second\n            second = current\n        print(\"{:11d}\".format(current), end=\"\")\n        if index % 5 == 4 or index == count - 1:\n            print()",
+    "16.51": "count = int(input())\nscores = list(map(int, input().split()))\ntotal = 0\npassed = 0\nfor score in scores:\n    total += score\n    if score >= 60:\n        passed += 1\nif count == 0:\n    average = 0\nelse:\n    average = total / count\nprint(\"average = {:.1f}\".format(average))\nprint(\"count = {}\".format(passed))",
+    "16.52": "count = int(input())\nnumerator = 2\ndenominator = 1\ntotal = 0.0\nfor _ in range(count):\n    total += numerator / denominator\n    numerator, denominator = numerator + denominator, numerator\nprint(\"{:.2f}\".format(total))",
+    "16.53": "print(\"[1] apple\")\nprint(\"[2] pear\")\nprint(\"[3] orange\")\nprint(\"[4] grape\")\nprint(\"[0] exit\")\nprices = [0, 3.00, 2.50, 4.10, 10.20]\nchoices = input().split()\nfor index in range(len(choices)):\n    if index == 5:\n        break\n    choice = int(choices[index])\n    if choice == 0:\n        break\n    if 1 <= choice <= 4:\n        print(\"price = {:.2f}\".format(prices[choice]))\n    else:\n        print(\"price = 0.00\")",
+    "16.57": "error = float(input())\ntotal = 1.0\nfactorial = 1\nindex = 1\nwhile True:\n    factorial *= index\n    term = 1 / factorial\n    total += term\n    if term < error:\n        break\n    index += 1\nprint(\"{:.6f}\".format(total))",
+    "16.58": "text = input()\nwhile len(text) < 10:\n    text += \"\\n\" + input()\nletters = 0\nblanks = 0\ndigits = 0\nothers = 0\nfor char in text:\n    if (\"a\" <= char <= \"z\") or (\"A\" <= char <= \"Z\"):\n        letters += 1\n    elif char == \" \" or char == \"\\n\" or char == \"\\r\":\n        blanks += 1\n    elif \"0\" <= char <= \"9\":\n        digits += 1\n    else:\n        others += 1\nprint(\"letter = {}, blank = {}, digit = {}, other = {}\".format(letters, blanks, digits, others))",
+    "16.59": "amount = int(input())\ncount = 0\nfor fen5 in range(amount // 5, 0, -1):\n    rest = amount - 5 * fen5\n    for fen2 in range((rest - 1) // 2, 0, -1):\n        fen1 = rest - 2 * fen2\n        if fen1 >= 1:\n            total = fen5 + fen2 + fen1\n            print(\"fen5:{}, fen2:{}, fen1:{}, total:{}\".format(fen5, fen2, fen1, total))\n            count += 1\nprint(\"count = {}\".format(count))",
+    "16.60": "a, b, c = map(int, input().split())\nif a > 0 and b > 0 and c > 0 and a + b > c and a + c > b and b + c > a:\n    print(\"yes\")\nelse:\n    print(\"no\")",
+    "16.62": "count = int(input())\nmonkeys = list(range(1, count + 1))\nindex = 0\nwhile len(monkeys) > 1:\n    index = (index + 2) % len(monkeys)\n    monkeys.pop(index)\nprint(monkeys[0])",
+    "16.63": "size = int(input())\nmatrix = []\nfor _ in range(size):\n    matrix.append(list(map(int, input().split())))\ntotal = 0\nfor row in range(size - 1):\n    for column in range(size - 1):\n        if row + column != size - 1:\n            total += matrix[row][column]\nprint(total)",
+    "16.65": "tests = int(input())\nfor _ in range(tests):\n    size = int(input())\n    matrix = []\n    for _ in range(size):\n        matrix.append(list(map(int, input().split())))\n    upper = True\n    for row in range(size):\n        for column in range(row):\n            if matrix[row][column] != 0:\n                upper = False\n    if upper:\n        print(\"YES\")\n    else:\n        print(\"NO\")",
+    "16.66": "size = int(input())\nmatrix = []\nfor _ in range(size):\n    matrix.append(list(map(int, input().split())))\nfound = False\nfor row in range(size):\n    row_max = matrix[row][0]\n    for column in range(1, size):\n        if matrix[row][column] > row_max:\n            row_max = matrix[row][column]\n    for column in range(size):\n        if matrix[row][column] != row_max:\n            continue\n        column_min = matrix[0][column]\n        for other_row in range(1, size):\n            if matrix[other_row][column] < column_min:\n                column_min = matrix[other_row][column]\n        if matrix[row][column] == column_min:\n            print(\"{} {}\".format(row, column))\n            found = True\nif not found:\n    print(\"NONE\")",
+    "16.67": "rows, columns = map(int, input().split())\nmatrix = []\nfor _ in range(rows):\n    matrix.append(list(map(int, input().split())))\nfound = False\nfor row in range(1, rows - 1):\n    for column in range(1, columns - 1):\n        value = matrix[row][column]\n        if value > matrix[row - 1][column] and value > matrix[row + 1][column] and value > matrix[row][column - 1] and value > matrix[row][column + 1]:\n            print(\"{} {} {}\".format(value, row + 1, column + 1))\n            found = True\nif not found:\n    print(\"None {} {}\".format(rows, columns))",
+    "16.68": "limit = int(input())\nfor row in range(1, limit + 1):\n    for column in range(1, row + 1):\n        print(\"{}*{}={:<4}\".format(column, row, column * row), end=\"\")\n    print()",
+    "16.69": "rows = int(input())\ncode = ord(\"A\")\nfor width in range(rows, 0, -1):\n    for _ in range(width):\n        print(chr(code), end=\" \")\n        code += 1\n    print()",
+    "16.71": "numbers = list(map(int, input().split()))\nfor row in range(3):\n    start = row * 3\n    row_values = numbers[start:start + 3]\n    row_max = row_values[0]\n    total = 0\n    for value in row_values:\n        if value > row_max:\n            row_max = value\n        total += value\n    print(\"{:4d}{:4d}{:4d}{:4d}{:4d}\".format(row_values[0], row_values[1], row_values[2], row_max, total))",
+    "16.72": "numbers = list(map(int, input().split()))\nfor row in range(3):\n    print(\"{:4d}{:4d}{:4d}\".format(numbers[row], numbers[row + 3], numbers[row + 6]))",
+    "16.73": "first_data = list(map(int, input().split()))\nsecond_data = list(map(int, input().split()))\nfirst_count = first_data[0]\nsecond_count = second_data[0]\nfirst = first_data[1:first_count + 1]\nsecond = second_data[1:second_count + 1]\nresult = []\nfor value in first + second:\n    if value not in first or value not in second:\n        if value not in result:\n            result.append(value)\nprint(\" \".join(map(str, result)))",
+    "16.74": "lower, upper = map(int, input().split())\nfound = False\nfor number in range(lower, upper + 1):\n    factors = []\n    for divisor in range(1, number // 2 + 1):\n        if number % divisor == 0:\n            factors.append(divisor)\n    if sum(factors) == number:\n        print(\"{} = {}\".format(number, \" + \".join(map(str, factors))))\n        found = True\nif not found:\n    print(\"None\")",
+    "16.83": "size = int(input())\nmatrix = []\nfor _ in range(size):\n    matrix.append(list(map(int, input().split())))\ncount = 0\nfor row in range(size):\n    row_max = matrix[row][0]\n    for column in range(1, size):\n        if matrix[row][column] > row_max:\n            row_max = matrix[row][column]\n    for column in range(size):\n        if matrix[row][column] != row_max:\n            continue\n        column_min = matrix[0][column]\n        for other_row in range(1, size):\n            if matrix[other_row][column] < column_min:\n                column_min = matrix[other_row][column]\n        if matrix[row][column] == column_min:\n            count += 1\nprint(count)",
+    "16.87": "count = int(input())\nstudents = []\nfor _ in range(count):\n    gender, name = input().split()\n    students.append([gender, name, False])\nfor front in range(count):\n    if students[front][2]:\n        continue\n    for back in range(count - 1, front, -1):\n        if not students[back][2] and students[front][0] != students[back][0]:\n            print(\"{} {}\".format(students[front][1], students[back][1]))\n            students[front][2] = True\n            students[back][2] = True\n            break",
+    "16.88": "data = eval(input())\n\ndef number_sum(value):\n    total = 0\n    if type(value) == list or type(value) == tuple:\n        for item in value:\n            total += number_sum(item)\n    elif type(value) == int or type(value) == float:\n        total += value\n    return total\n\nprint(number_sum(data))",
+    "16.89": "data = eval(input())\n\ndef weighted_sum(value, depth):\n    total = 0\n    if type(value) == list:\n        for item in value:\n            total += weighted_sum(item, depth + 1)\n    elif type(value) == int or type(value) == float:\n        total += value * depth\n    return total\n\nprint(weighted_sum(data, 0))",
+    "16.90": "data = eval(input())\n\ndef weighted_count(value, depth):\n    total = 0\n    if type(value) == list:\n        for item in value:\n            total += weighted_count(item, depth + 1)\n    else:\n        total += depth\n    return total\n\nprint(weighted_count(data, 0))",
+    "16.91": "data = eval(input())\ntarget = int(input())\n\ndef level_count(value, depth):\n    total = 0\n    if type(value) == list:\n        for item in value:\n            total += level_count(item, depth + 1)\n    elif depth == target and (type(value) == int or type(value) == float):\n        total += 1\n    return total\n\nprint(level_count(data, 0))",
+    "16.93": "count = int(input())\nused = [False] * (count + 1)\npath = []\n\ndef output_permutations():\n    if len(path) == count:\n        print(\"\".join(map(str, path)))\n        return\n    for number in range(1, count + 1):\n        if not used[number]:\n            used[number] = True\n            path.append(number)\n            output_permutations()\n            path.pop()\n            used[number] = False\n\noutput_permutations()"
+  },
+  "extra": {
+    "16.10": [
+      "-2",
+      "f(-2.0) = -0.5"
+    ],
+    "16.11": [
+      "-1",
+      "Invalid Value!"
+    ],
+    "16.18": [
+      "1 1",
+      "fahr celsius\n1 -17.2"
+    ],
+    "16.20": [
+      "3 4 5",
+      "area = 6.00; perimeter = 12.00"
+    ],
+    "16.21": [
+      "15",
+      "20.00"
+    ],
+    "16.22": [
+      "100 100",
+      "  100\nSum = 100"
+    ],
+    "16.24": [
+      "1\n123456789012345670",
+      "123456789012345670"
+    ],
+    "16.25": [
+      "abcabc\nb c",
+      "5 c\n4 b\n2 c\n1 b"
+    ],
+    "16.26": [
+      "a\nbanana",
+      "index = 5"
+    ],
+    "16.27": [
+      "a0b",
+      "0"
+    ],
+    "16.31": [
+      "-A#",
+      "-10"
+    ],
+    "16.32": [
+      "AEIOUaeiou 123",
+      "0"
+    ],
+    "16.33": [
+      "a b c d e",
+      "After sorted:\na\nb\nc\nd\ne"
+    ],
+    "16.35": [
+      "AZaz09",
+      "ZAaz09"
+    ],
+    "16.36": [
+      "aA#",
+      "Aa"
+    ],
+    "16.39": [
+      "  AaBb  \na",
+      "result: Bb"
+    ],
+    "16.40": [
+      "aAbBcCdDeEfFgGhHiIjJj",
+      "abcdefghij"
+    ],
+    "16.41": [
+      "3\nab\ncd\nef",
+      "The longest is: ab"
+    ],
+    "16.44": [
+      "AaBBccD",
+      "ABD"
+    ],
+    "16.45": [
+      "0",
+      "pow(3,0) = 1"
+    ],
+    "16.47": [
+      "10",
+      "1534"
+    ],
+    "16.48": [
+      "4",
+      "4 = 2 + 2"
+    ],
+    "16.49": [
+      "0",
+      "1.00000000"
+    ],
+    "16.50": [
+      "1",
+      "          1"
+    ],
+    "16.51": [
+      "1\n59",
+      "average = 59.0\ncount = 0"
+    ],
+    "16.52": [
+      "1",
+      "2.00"
+    ],
+    "16.53": [
+      "0",
+      "[1] apple\n[2] pear\n[3] orange\n[4] grape\n[0] exit"
+    ],
+    "16.57": [
+      "0.005",
+      "2.718056"
+    ],
+    "16.58": [
+      "1234567890",
+      "letter = 0, blank = 0, digit = 10, other = 0"
+    ],
+    "16.59": [
+      "9",
+      "fen5:1, fen2:1, fen1:2, total:4\ncount = 1"
+    ],
+    "16.60": [
+      "1 1 1",
+      "yes"
+    ],
+    "16.62": [
+      "1",
+      "1"
+    ],
+    "16.63": [
+      "2\n5 1\n2 3",
+      "5"
+    ],
+    "16.65": [
+      "1\n1\n0",
+      "YES"
+    ],
+    "16.66": [
+      "1\n5",
+      "0 0"
+    ],
+    "16.67": [
+      "3 3\n0 0 0\n0 9 0\n0 0 0",
+      "9 2 2"
+    ],
+    "16.68": [
+      "1",
+      "1*1=1   "
+    ],
+    "16.69": [
+      "1",
+      "A "
+    ],
+    "16.71": [
+      "1 2 3 4 5 6 7 8 9",
+      "   1   2   3   3   6\n   4   5   6   6  15\n   7   8   9   9  24"
+    ],
+    "16.72": [
+      "9 8 7 6 5 4 3 2 1",
+      "   9   6   3\n   8   5   2\n   7   4   1"
+    ],
+    "16.73": [
+      "3 1 1 2\n2 2 3",
+      "1 3"
+    ],
+    "16.74": [
+      "7 7",
+      "None"
+    ],
+    "16.83": [
+      "1\n5",
+      "1"
+    ],
+    "16.87": [
+      "2\n0 A\n1 B",
+      "A B"
+    ],
+    "16.88": [
+      "[1,[2,[3]],\"x\"]",
+      "6"
+    ],
+    "16.89": [
+      "[1,[2,[3]]]",
+      "14"
+    ],
+    "16.90": [
+      "[1,[2,[3]]]",
+      "6"
+    ],
+    "16.91": [
+      "[1,[2,[3,4]],5]\n2",
+      "1"
+    ],
+    "16.93": [
+      "4",
+      "1234\n1243\n1324\n1342\n1423\n1432\n2134\n2143\n2314\n2341\n2413\n2431\n3124\n3142\n3214\n3241\n3412\n3421\n4123\n4132\n4213\n4231\n4312\n4321"
+    ]
+  },
+  "tips": {
+    "16.10": "先判断零点，非零时计算倒数并按一位小数输出。",
+    "16.11": "按50千瓦时分界分别计算基础电费和超出部分电费。",
+    "16.18": "检查范围后以步长2遍历华氏温度并用公式计算摄氏温度。",
+    "16.20": "先用三角形两边和大于第三边判断，再用海伦公式求面积。",
+    "16.21": "按15吨分段套用两种水费公式并保留两位小数。",
+    "16.22": "顺序遍历区间整数，每输出5个换行并同步累加总和。",
+    "16.24": "按权重计算前17位校验和，用模11映射表核对最后一位。",
+    "16.25": "从字符串末端向前扫描，遇到两个目标字符就输出索引和字符。",
+    "16.26": "顺序扫描字符串并持续更新目标字符的最新下标。",
+    "16.27": "逐字符筛选数字，并按十进制位权累积成整数。",
+    "16.31": "截到井号后筛选十六进制字符，按位累积并处理前置负号。",
+    "16.32": "只统计范围内的大写字母，再排除五个大写元音。",
+    "16.33": "分割出5个单词排序后逐行输出。",
+    "16.35": "对每个大写字母用A到Z的镜像位置替换，其余字符保留。",
+    "16.36": "遇到井号停止，分别把大小写字母转换到相反大小写。",
+    "16.39": "去掉原字符串两端空格后按忽略大小写规则筛除目标字符。",
+    "16.40": "按出现顺序记录小写形式的未重复字母，同时保留首次出现的大小写。",
+    "16.41": "逐个读取字符串，仅在长度更长时更新当前最长字符串。",
+    "16.44": "顺序扫描并记录未出现的大写字母，最后处理空结果。",
+    "16.45": "从指数0递增计算3的幂并逐行输出。",
+    "16.47": "从第N天剩1个桃子开始逆推每天早上的桃子数。",
+    "16.48": "从最小的候选素数开始检查互补数，找到首个分解即为最小前项。",
+    "16.49": "递推维护阶乘并累加前n+1项的倒数。",
+    "16.50": "迭代生成斐波那契数，按每5个一行的11位宽度输出。",
+    "16.51": "累加成绩并统计不低于60分的人数，再计算一位小数平均值。",
+    "16.52": "用前一项分子分母递推下一项并累加序列。",
+    "16.53": "先打印菜单，再按最多5次查询处理编号和对应价格。",
+    "16.57": "逐项累加e级数，加入当前项后在项值小于误差时停止。",
+    "16.58": "直接读取10个字符，按字母、空白、数字和其他字符分类计数。",
+    "16.59": "按5分硬币数递减、2分硬币数递减枚举，剩余为1分硬币。",
+    "16.60": "检查三边均为正且任意两边之和大于第三边。",
+    "16.62": "用列表模拟循环报数，每次删除下标偏移2的猴子。",
+    "16.63": "遍历方阵并排除副对角线、最后一行和最后一列后累加。",
+    "16.65": "检查每个主对角线下方元素是否全部为零。",
+    "16.66": "逐行找最大值，再检查该位置是否是所在列的最小值。",
+    "16.67": "只检查非边界元素与上下左右四个邻居的严格大小关系。",
+    "16.68": "按行列嵌套循环输出下三角乘法表并固定结果宽度。",
+    "16.69": "按行宽递减输出连续的大写字母并在每个字母后保留空格。",
+    "16.71": "按三行切分数据，分别求每行最大值和元素和后统一宽度输出。",
+    "16.72": "输出原矩阵第0、1、2列组成的三行转置矩阵。",
+    "16.73": "合并两数组后保留只属于一方且首次出现的数字。",
+    "16.74": "枚举每个数的真因子并判断因子和是否等于该数。",
+    "16.83": "统计同时满足行最大和列最小条件的矩阵元素个数。",
+    "16.87": "从排名前端依次取未配对学生，到后端寻找最后一个异性未配对学生。",
+    "16.88": "递归遍历列表或元组，遇到数字就累加，其他非容器元素忽略。",
+    "16.89": "递归传递层数，数字值乘当前层数后累加。",
+    "16.90": "递归传递层数，每个非列表元素贡献对应层数。",
+    "16.91": "递归记录层数，只在目标层统计数字元素。",
+    "16.93": "用回溯逐位选择未使用数字，按从小到大尝试保证字典序。"
+  },
+  "tags": {
+    "16.10": "分支,格式化",
+    "16.11": "分支,格式化",
+    "16.18": "循环,格式化",
+    "16.20": "分支,math,格式化",
+    "16.21": "分支,格式化",
+    "16.22": "循环,格式化",
+    "16.24": "循环,字符串",
+    "16.25": "字符串,循环",
+    "16.26": "字符串,循环",
+    "16.27": "字符串,循环",
+    "16.31": "字符串,进制,循环",
+    "16.32": "字符串,分支",
+    "16.33": "列表,排序",
+    "16.35": "字符串,字符编码",
+    "16.36": "字符串,分支",
+    "16.39": "字符串,大小写",
+    "16.40": "字符串,去重",
+    "16.41": "循环,字符串",
+    "16.44": "字符串,去重",
+    "16.45": "循环,幂运算",
+    "16.47": "循环,递推",
+    "16.48": "循环,素数",
+    "16.49": "循环,阶乘",
+    "16.50": "循环,格式化",
+    "16.51": "循环,统计",
+    "16.52": "循环,递推",
+    "16.53": "循环,列表",
+    "16.57": "循环,级数",
+    "16.58": "字符流,统计",
+    "16.59": "循环,枚举",
+    "16.60": "分支,三角形",
+    "16.62": "列表,模拟",
+    "16.63": "矩阵,循环",
+    "16.65": "矩阵,分支",
+    "16.66": "矩阵,鞍点",
+    "16.67": "矩阵,局部极值",
+    "16.68": "循环,格式化",
+    "16.69": "循环,字符编码",
+    "16.71": "矩阵,统计,格式化",
+    "16.72": "矩阵,转置",
+    "16.73": "列表,去重",
+    "16.74": "循环,因子",
+    "16.83": "矩阵,鞍点",
+    "16.87": "列表,配对",
+    "16.88": "列表,递归,eval",
+    "16.89": "列表,递归,eval",
+    "16.90": "列表,递归,eval",
+    "16.91": "列表,递归,eval",
+    "16.93": "递归,回溯"
+  },
+  "description_fixes": {
+    "16.10": "参考题集文本给出的公式为：x=0 时 f(x)=0，x≠0 时 f(x)=1/x。站点题面原公式图片缺失，已按该定义实现。"
+  }
+}

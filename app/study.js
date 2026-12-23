@@ -28,7 +28,7 @@ function remaining(date){
 }
 const daysText=d=>d>0?`${d} 天`:d===0?'今天':'已结束';
 const countdown=()=>deadlines.map(([title,date])=>`<span class="chip">${remaining(date)>0?'距':''}${title} ${date.slice(5).replace('-','/')} <b>${daysText(remaining(date))}</b></span>`).join('');
-export const destinations=[['','学习工作台','home'],['plan','冲刺路线图','plan'],['notes','Obsidian 笔记','notes'],['exam','模拟考试','exam'],['stats','学习统计','stats'],['wrong/history','PTA 历史错题','history'],['wrong/local','本站错题本','wrong'],['wrong/star','收藏夹','star'],['source/s1','PTA 原卷与题集','source'],['settings','设置与数据','settings']];
+export const destinations=[['','学习工作台','home'],['plan','冲刺路线图','plan'],['notes','Obsidian 笔记','notes'],['exam','模拟考试','exam'],['stats','学习统计','stats'],['wrong/history','PTA 历史错题','history'],['wrong/local','本站错题本','wrong'],['wrong/star','收藏夹','star'],['source/s1','PTA 与 CC98 题集','source'],['settings','设置与数据','settings']];
 export function sidebar(){
   const path=state.current?state.back.slice(2):location.hash.slice(2);
   const next=deadlines.find(([,date])=>remaining(date)>=0);
@@ -60,7 +60,7 @@ export function dashboard(){
   const chapter=([6,7,8,1,2,3,4,5].find(id=>!learned[id])||6),c=state.chapters[chapter-1];
   const theory=chapterQuestions(chapter).filter(q=>!coding(q)),last=state.byId[load('last','')];
   const metrics=[['总覆盖',count(all,r=>r.attempts),` / ${all.length}`],['理论正确率',rate(all.filter(q=>!coding(q))),''],['编程 AC',count(codes,r=>r.ac),` / ${codes.length}`],['当前错题 / 收藏',count(all,r=>r.last===false),` / ${count(all,r=>r.star)}`]];
-  $('main').innerHTML=`<section class="panel hero"><div><div class="row">${countdown()}</div><h1>Python 程序设计练习站</h1><p>8 章 · 383 题（265 理论 + 118 编程/函数）· 真机判题与 Obsidian 笔记联动</p>
+  $('main').innerHTML=`<section class="panel hero"><div><div class="row">${countdown()}</div><h1>Python 程序设计练习站</h1><p>8 章 · ${all.length} 题（${all.length-codes.length} 理论 + ${codes.length} 编程/函数）· 含 PTA 与 CC98 历年真题</p>
     <div class="row"><button class="primary" id="today">${icon('bolt')}今日开工</button><a class="button" href="${last?qURL(last.id):'#/exam/lab'}">${last?'继续上次题目':'50 分钟实验模拟'}</a></div></div>
     <div class="heroStats"><a class="ring" href="#/settings" title="修改每日目标"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="48"/>${today?`<circle cx="55" cy="55" r="48" pathLength="100" stroke-dasharray="${Math.min(100,today/goal*100)} 100"/>`:''}</svg><div><small>今日目标</small><strong>${today}<em> / ${goal}</em></strong></div></a>
     <div class="metrics">${metrics.map(([title,n,suffix])=>`<div><small>${title}</small><strong>${n}<em>${suffix}</em></strong></div>`).join('')}</div></div></section>

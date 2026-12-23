@@ -2805,6 +2805,528 @@
           "chapterId": 7
         }
       ]
+    },
+    {
+      "id": "cc98_2324_final",
+      "name": "23-24理论期末卷",
+      "fullName": "CC98 2023-2024春夏 Python理论期末完整卷",
+      "entries": [
+        {
+          "id": "cc98-th-023",
+          "label": "判断 1",
+          "score": 2,
+          "originalId": "cc98-th-023"
+        },
+        {
+          "id": "cc98-th-024",
+          "label": "判断 2",
+          "score": 2,
+          "originalId": "cc98-th-024"
+        },
+        {
+          "id": "cc98-th-025",
+          "label": "判断 3",
+          "score": 2,
+          "originalId": "cc98-th-025"
+        },
+        {
+          "id": "cc98-th-026",
+          "label": "判断 4",
+          "score": 2,
+          "originalId": "cc98-th-026"
+        },
+        {
+          "id": "cc98-th-027",
+          "label": "单选 2",
+          "score": 2,
+          "originalId": "cc98-th-027"
+        },
+        {
+          "id": "cc98-th-028",
+          "label": "单选 3",
+          "score": 2,
+          "originalId": "cc98-th-028"
+        },
+        {
+          "id": "cc98-th-029",
+          "label": "单选 4",
+          "score": 2,
+          "originalId": "cc98-th-029"
+        },
+        {
+          "id": "cc98-th-030",
+          "label": "填空 1",
+          "score": 2,
+          "originalId": "cc98-th-030"
+        },
+        {
+          "id": "cc98-th-031",
+          "label": "填空 2",
+          "score": 2,
+          "originalId": "cc98-th-031"
+        },
+        {
+          "id": "cc98-th-032",
+          "label": "填空 3",
+          "score": 2,
+          "originalId": "cc98-th-032"
+        },
+        {
+          "id": "cc98-th-033",
+          "label": "填空 4",
+          "score": 2,
+          "originalId": "cc98-th-033"
+        },
+        {
+          "id": "cc98-th-034",
+          "label": "填空 5",
+          "score": 2,
+          "originalId": "cc98-th-034"
+        },
+        {
+          "id": "cc98-th-035",
+          "label": "填空 6",
+          "score": 2,
+          "originalId": "cc98-th-035"
+        },
+        {
+          "id": "cc98-th-036",
+          "label": "程序阅读 1",
+          "score": 2,
+          "originalId": "cc98-th-036"
+        },
+        {
+          "id": "cc98-th-037",
+          "label": "程序阅读 2",
+          "score": 2,
+          "originalId": "cc98-th-037"
+        },
+        {
+          "id": "cc98-th-038",
+          "label": "程序阅读 3",
+          "score": 2,
+          "originalId": "cc98-th-038"
+        },
+        {
+          "id": "cc98-th-039",
+          "label": "程序阅读 4",
+          "score": 2,
+          "originalId": "cc98-th-039"
+        },
+        {
+          "id": "cc98-th-040",
+          "label": "程序阅读 5",
+          "score": 2,
+          "originalId": "cc98-th-040"
+        },
+        {
+          "id": "cc98-th-041",
+          "label": "程序填空 1",
+          "score": 2,
+          "originalId": "cc98-th-041"
+        },
+        {
+          "id": "cc98-th-042",
+          "label": "程序填空 2",
+          "score": 2,
+          "originalId": "cc98-th-042"
+        }
+      ]
+    },
+    {
+      "id": "cc98_2526_parallel",
+      "name": "25-26平行班理论题库",
+      "fullName": "CC98 2025-2026秋冬 sqx班理论平时习题整理",
+      "entries": [
+        {
+          "id": "cc98-th-043",
+          "label": "判断 1",
+          "score": 2,
+          "originalId": "cc98-th-043"
+        },
+        {
+          "id": "cc98-th-044",
+          "label": "判断 3",
+          "score": 2,
+          "originalId": "cc98-th-044"
+        },
+        {
+          "id": "cc98-th-045",
+          "label": "判断 4",
+          "score": 2,
+          "originalId": "cc98-th-045"
+        },
+        {
+          "id": "cc98-th-046",
+          "label": "判断 5",
+          "score": 2,
+          "originalId": "cc98-th-046"
+        },
+        {
+          "id": "cc98-th-047",
+          "label": "判断 6",
+          "score": 2,
+          "originalId": "cc98-th-047"
+        },
+        {
+          "id": "cc98-th-048",
+          "label": "单选 1",
+          "score": 2,
+          "originalId": "cc98-th-048"
+        },
+        {
+          "id": "cc98-th-049",
+          "label": "单选 2",
+          "score": 2,
+          "originalId": "cc98-th-049"
+        },
+        {
+          "id": "cc98-th-050",
+          "label": "单选 3",
+          "score": 2,
+          "originalId": "cc98-th-050"
+        },
+        {
+          "id": "cc98-th-051",
+          "label": "单选 4",
+          "score": 2,
+          "originalId": "cc98-th-051"
+        },
+        {
+          "id": "cc98-th-052",
+          "label": "单选 5",
+          "score": 2,
+          "originalId": "cc98-th-052"
+        },
+        {
+          "id": "cc98-th-053",
+          "label": "单选 6",
+          "score": 2,
+          "originalId": "cc98-th-053"
+        },
+        {
+          "id": "cc98-th-054",
+          "label": "填空 1",
+          "score": 2,
+          "originalId": "cc98-th-054"
+        },
+        {
+          "id": "cc98-th-055",
+          "label": "填空 2",
+          "score": 2,
+          "originalId": "cc98-th-055"
+        },
+        {
+          "id": "cc98-th-056",
+          "label": "填空 3",
+          "score": 2,
+          "originalId": "cc98-th-056"
+        },
+        {
+          "id": "cc98-th-057",
+          "label": "填空 4",
+          "score": 2,
+          "originalId": "cc98-th-057"
+        },
+        {
+          "id": "cc98-th-058",
+          "label": "程序填空 1",
+          "score": 2,
+          "originalId": "cc98-th-058"
+        },
+        {
+          "id": "cc98-th-059",
+          "label": "程序填空 2",
+          "score": 2,
+          "originalId": "cc98-th-059"
+        }
+      ]
+    },
+    {
+      "id": "cc98_2019_mock",
+      "name": "2019模拟与历年理论",
+      "fullName": "CC98 2019模拟考试理论题与历年理论精华",
+      "entries": [
+        {
+          "id": "cc98-th-001",
+          "label": "判断 1",
+          "score": 2,
+          "originalId": "cc98-th-001"
+        },
+        {
+          "id": "cc98-th-002",
+          "label": "判断 2",
+          "score": 2,
+          "originalId": "cc98-th-002"
+        },
+        {
+          "id": "cc98-th-003",
+          "label": "判断 3",
+          "score": 2,
+          "originalId": "cc98-th-003"
+        },
+        {
+          "id": "cc98-th-004",
+          "label": "判断 4",
+          "score": 2,
+          "originalId": "cc98-th-004"
+        },
+        {
+          "id": "cc98-th-005",
+          "label": "判断 5",
+          "score": 2,
+          "originalId": "cc98-th-005"
+        },
+        {
+          "id": "cc98-th-006",
+          "label": "判断 6",
+          "score": 2,
+          "originalId": "cc98-th-006"
+        },
+        {
+          "id": "cc98-th-007",
+          "label": "判断 7",
+          "score": 2,
+          "originalId": "cc98-th-007"
+        },
+        {
+          "id": "cc98-th-008",
+          "label": "判断 8",
+          "score": 2,
+          "originalId": "cc98-th-008"
+        },
+        {
+          "id": "cc98-th-009",
+          "label": "判断 9",
+          "score": 2,
+          "originalId": "cc98-th-009"
+        },
+        {
+          "id": "cc98-th-010",
+          "label": "判断 10",
+          "score": 2,
+          "originalId": "cc98-th-010"
+        },
+        {
+          "id": "cc98-th-011",
+          "label": "单选 1",
+          "score": 2,
+          "originalId": "cc98-th-011"
+        },
+        {
+          "id": "cc98-th-012",
+          "label": "单选 2",
+          "score": 2,
+          "originalId": "cc98-th-012"
+        },
+        {
+          "id": "cc98-th-013",
+          "label": "单选 3",
+          "score": 2,
+          "originalId": "cc98-th-013"
+        },
+        {
+          "id": "cc98-th-014",
+          "label": "单选 4",
+          "score": 2,
+          "originalId": "cc98-th-014"
+        },
+        {
+          "id": "cc98-th-015",
+          "label": "单选 5",
+          "score": 2,
+          "originalId": "cc98-th-015"
+        },
+        {
+          "id": "cc98-th-016",
+          "label": "单选 6",
+          "score": 2,
+          "originalId": "cc98-th-016"
+        },
+        {
+          "id": "cc98-th-017",
+          "label": "单选 7",
+          "score": 2,
+          "originalId": "cc98-th-017"
+        },
+        {
+          "id": "cc98-th-018",
+          "label": "单选 8",
+          "score": 2,
+          "originalId": "cc98-th-018"
+        },
+        {
+          "id": "cc98-th-019",
+          "label": "单选 9",
+          "score": 2,
+          "originalId": "cc98-th-019"
+        },
+        {
+          "id": "cc98-th-020",
+          "label": "单选 10",
+          "score": 2,
+          "originalId": "cc98-th-020"
+        },
+        {
+          "id": "cc98-th-021",
+          "label": "单选 11",
+          "score": 2,
+          "originalId": "cc98-th-021"
+        },
+        {
+          "id": "cc98-th-022",
+          "label": "单选 12",
+          "score": 2,
+          "originalId": "cc98-th-022"
+        }
+      ]
+    },
+    {
+      "id": "cc98_2425_h_selected",
+      "name": "24-25高阶班精选（考纲内）",
+      "fullName": "CC98 2024-2025春夏 Python(H)资料中普通班考纲内精选",
+      "entries": [
+        {
+          "id": "cc98-th-060",
+          "label": "判断 1",
+          "score": 2,
+          "originalId": "cc98-th-060"
+        },
+        {
+          "id": "cc98-th-061",
+          "label": "判断 2",
+          "score": 2,
+          "originalId": "cc98-th-061"
+        },
+        {
+          "id": "cc98-th-062",
+          "label": "判断 3",
+          "score": 2,
+          "originalId": "cc98-th-062"
+        },
+        {
+          "id": "cc98-th-063",
+          "label": "判断 4",
+          "score": 2,
+          "originalId": "cc98-th-063"
+        },
+        {
+          "id": "cc98-th-064",
+          "label": "单选 1",
+          "score": 2,
+          "originalId": "cc98-th-064"
+        },
+        {
+          "id": "cc98-th-065",
+          "label": "单选 2",
+          "score": 2,
+          "originalId": "cc98-th-065"
+        },
+        {
+          "id": "cc98-th-066",
+          "label": "单选 3",
+          "score": 2,
+          "originalId": "cc98-th-066"
+        },
+        {
+          "id": "cc98-th-067",
+          "label": "单选 4",
+          "score": 2,
+          "originalId": "cc98-th-067"
+        },
+        {
+          "id": "cc98-th-068",
+          "label": "填空 1",
+          "score": 2,
+          "originalId": "cc98-th-068"
+        }
+      ]
+    },
+    {
+      "id": "cc98_exp_past",
+      "name": "历年实验真题",
+      "fullName": "CC98 2019-2026 历年实验与编程真题回忆",
+      "entries": [
+        {
+          "id": "cc98-code-001",
+          "label": "25-26春夏-1",
+          "score": 10,
+          "originalId": "cc98-code-001"
+        },
+        {
+          "id": "cc98-code-002",
+          "label": "25-26春夏-1",
+          "score": 10,
+          "originalId": "cc98-code-002"
+        },
+        {
+          "id": "cc98-code-003",
+          "label": "25-26秋冬-2",
+          "score": 10,
+          "originalId": "cc98-code-003"
+        },
+        {
+          "id": "cc98-code-004",
+          "label": "25-26秋冬-2",
+          "score": 10,
+          "originalId": "cc98-code-004"
+        },
+        {
+          "id": "cc98-code-005",
+          "label": "25-26秋冬-3",
+          "score": 10,
+          "originalId": "cc98-code-005"
+        },
+        {
+          "id": "cc98-code-006",
+          "label": "24-25秋冬-3",
+          "score": 10,
+          "originalId": "cc98-code-006"
+        },
+        {
+          "id": "cc98-code-007",
+          "label": "24-25秋冬-3",
+          "score": 10,
+          "originalId": "cc98-code-007"
+        },
+        {
+          "id": "cc98-code-008",
+          "label": "2024实验考-第三场",
+          "score": 10,
+          "originalId": "cc98-code-008"
+        },
+        {
+          "id": "cc98-code-012",
+          "label": "2023实验样卷",
+          "score": 10,
+          "originalId": "cc98-code-012"
+        }
+      ]
+    },
+    {
+      "id": "cc98_exp_adapted",
+      "name": "CC98 精选实验改编题",
+      "fullName": "CC98 历年实验题与 PTA 精选编程题改编",
+      "entries": [
+        {
+          "id": "cc98-code-009",
+          "label": "2019模拟考-3",
+          "score": 10,
+          "originalId": "cc98-code-009"
+        },
+        {
+          "id": "cc98-code-010",
+          "label": "2019模拟考-4",
+          "score": 10,
+          "originalId": "cc98-code-010"
+        },
+        {
+          "id": "cc98-code-011",
+          "label": "PTA精选实验题",
+          "score": 10,
+          "originalId": "cc98-code-011"
+        }
+      ]
     }
   ]
 }

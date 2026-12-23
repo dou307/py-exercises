@@ -202,7 +202,8 @@ def check(browser, dist):
         for color in ['dark', 'light']:
             theme(color)
             for path, selector in [('', '.hero'), ('plan', '.planRow'), ('chapter/1', '#begin'),
-                                   ('source/book', '#tags'), ('wrong/history', '.entry'), ('settings', '#goal'),
+                                   ('source/book', '#tags'), ('source/cc98_2324_final', '#paper'),
+                                   ('wrong/history', '.entry'), ('settings', '#goal'),
                                    ('stats', '.heat'), ('exam', '#custom'), ('q/' + theory['id'], '.option'),
                                    ('q/' + question['id'], '#code'), ('notes', '#search')]:
                 go(path, selector)
@@ -263,7 +264,7 @@ def check(browser, dist):
         }
         return graded;
     }""")
-    assert graded == 265
+    assert graded == 333
     page.goto(PAGES + 'app/#/exam')
     page.click('#theory')
     page.wait_for_selector('.option')

@@ -49,6 +49,13 @@ for line in Path(__file__).with_name('coding_tips.txt').read_text('utf8').splitl
     CUSTOM_TAGS[key] = tags
     TIPS[key] = tip
 
+BOOK49 = json.loads(Path(__file__).with_name('book49.json').read_text('utf8'))
+SOLUTIONS.update(BOOK49['solutions'])
+EXTRA.update({k: tuple(v) for k, v in BOOK49['extra'].items()})
+TIPS.update(BOOK49['tips'])
+CUSTOM_TAGS.update(BOOK49['tags'])
+BOOK49_DESC_FIXES = BOOK49.get('description_fixes', {})
+
 
 def read_export(name, digest):
     raw = (ROOT.parent/'work'/'pta'/name).read_bytes()
@@ -137,7 +144,7 @@ def coding_data(q,p,key,i):
     if key=='16.76':
         q['description'] = re.sub(r'!\[.*?\]\(.*?\)','示例图的出边为 O → A（2）、O → B（5）、O → C（4）。',p['content'])
     if key=='16.10':
-        q['description'] = p['content'].replace('![公式](~/1)','原导出未附公式图片。已知样例给出 f(10)=0.1 和 f(0)=0，请对照原题确认其余定义。')
+        q['description'] = p['content'].replace('![公式](~/1)', BOOK49_DESC_FIXES.get('16.10', '分段函数定义：x=0 时 f(x)=0，x≠0 时 f(x)=1/x。'))
     if key in {'16.6','16.9','16.12','16.13','16.14','16.19'}:
         q['examGroup']='basic'
     if key in {'3.2','9.35','9.36','9.37','16.38','16.29','16.28'}:
@@ -196,8 +203,54 @@ def build():
                 if p['lostPoints']:
                     q['history'].update(wrongAnswer=p['myAnswer'],reason=q['explanation'])
         sources.append(dict(id='book' if i==16 else f's{i+1}',name=NAMES[i],fullName=s['setName'],entries=entries))
+    cc98 = json.loads(Path(__file__).with_name('cc98_bank.json').read_text('utf8'))
+    src_map = {s['id']: dict(id=s['id'], name=s['name'], fullName=s['fullName'], entries=[]) for s in cc98['sources']}
+    for item in cc98['theory']:
+        qid = item['id']
+        assert qid not in by_id, qid
+        sid = item['sourceId']
+        src_obj = src_map[sid]
+        label_text = f"{src_obj['name']} {item['sourceLabel']}"
+        q = dict(
+            id=qid, key=qid, type=item['type'], title=item['title'].strip(),
+            description=item['description'].replace('\r\n', '\n'),
+            sources=[label_text], userHistoryWrong=False, userHistoryStruggled=False,
+            chapterId=int(item['chapterId']), tags=list(item['tags']),
+            explanation=item['explanation'], answer=item['answer'],
+            choices=list(item.get('choices', [])),
+            answerSource=item.get('answerSource', 'cc98_verified'),
+        )
+        if item['type'] in ('FILL_IN_THE_BLANK', 'FILL_IN_THE_BLANK_FOR_PROGRAMMING'):
+            q['blanksCount'] = int(item.get('blanksCount', len(item['answer'])))
+            q['blankChoices'] = dict(item.get('blankChoices', {}))
+        by_id[qid] = q
+        src_obj['entries'].append(dict(id=qid, label=item['sourceLabel'], score=2, originalId=qid))
+    for item in cc98['coding']:
+        qid = item['id']
+        assert qid not in by_id, qid
+        sid = item['sourceId']
+        src_obj = src_map[sid]
+        label_text = f"{src_obj['name']} {item['sourceLabel']}"
+        q = dict(
+            id=qid, key=qid, type=item['type'], title=item['title'].strip(),
+            description=item['description'].replace('\r\n', '\n'),
+            sources=[label_text], userHistoryWrong=False, userHistoryStruggled=False,
+            chapterId=int(item['chapterId']), tags=list(item['tags']),
+            testCases=item['testCases'], starterCode=item.get('starterCode', ''),
+            referenceSolution=item['referenceSolution'],
+            explanation=item['explanation'],
+            answerSource=item.get('answerSource', 'verified_by_python'),
+        )
+        if item.get('judgeTemplate'):
+            q['judgeTemplate'] = item['judgeTemplate']
+        if item.get('examGroup'):
+            q['examGroup'] = item['examGroup']
+        by_id[qid] = q
+        src_obj['entries'].append(dict(id=qid, label=item['sourceLabel'], score=10, originalId=qid))
+    for s in cc98['sources']:
+        sources.append(src_map[s['id']])
     questions = list(by_id.values())
-    assert not notes and len(questions)==383,len(questions)
+    assert not notes and len(questions)==463,len(questions)
     chapters = [dict(id=i+1,name=name,notes=[n+'.md' for n in NOTES[i].split('|')]) for i,name in enumerate(CHAPTERS)]
     return questions,dict(chapters=chapters,sources=sources)
 

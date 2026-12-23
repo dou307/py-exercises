@@ -47,13 +47,15 @@ EXPECT = {'0.43':'Welcome!','0.44':'++hello++','0.45':'110592','0.46':'78.5','1.
 '5.1':'B','5.2':'负数','6.7':' ****\n* ***\n** **\n*** *\n**** ','6.11':'=>>>>\n<= >>>\n<<=>>\n<<<= >\n<<<<='.replace(' ',''),
 '6.13':'55','6.17':'4','7.3':'5.0','7.6':'成年','7.7':'45','7.15':'0\n1\n2\n3\n4','7.17':'1221是回文','9.6':'no','9.11':"<class 'int'>",
 '10.5':'张秀华','10.6':'True','10.7':'2','10.8':'shape','11.3':'triangle','11.33':'种类数：3，browse 出现 2 次',
-'14.19':'25\n32','14.20':'3','15.1':'13','15.4':'文件行数: 2'}
+'14.19':'25\n32','14.20':'3','15.1':'13','15.4':'文件行数: 2',
+'cc98-th-040':'1\n1#1\n1#2#1\n1#3#3#1\n1#4#6#4#1','cc98-th-041':'1010','cc98-th-042':'Bob 5\nAlice 3',
+'cc98-th-057':'True\nFalse\nFalse','cc98-th-058':'a 2\nb 1\nc 1'}
 ERRORS = {'11.2':'TypeError','14.7':'UnboundLocalError','11.0':'TypeError'}
-PREFIX = {'5.11':'x,y=3,4','6.12':'x,y=1,2','15.2':r"open('data.txt','w').write('a\nb')",'15.4':r"open('data.txt','w').write('a\nb')",'15.8':"open('cj.txt','w').write('中文')"}
+PREFIX = {'5.11':'x,y=3,4','6.12':'x,y=1,2','15.2':r"open('data.txt','w').write('a\nb')",'15.4':r"open('data.txt','w').write('a\nb')",'15.8':"open('cj.txt','w').write('中文')",'cc98-th-042':r"open('vote.txt','w',encoding='utf-8').write('Alice 3\nBob 5\n')"}
 SUFFIX = {'1.13':'assert c==6 and type(c)==int','5.13':'print(y)','6.3':'assert (x,y)==(20,10)','6.12':'assert max==2','6.14':"assert nums=='123'",'7.5':'print(result)',
 '9.10':'assert my_list==[1,5,3]','9.12':'assert a[0]==5','9.14':'assert items==[1,2,3,[4,5]]','9.15':'assert data==[1,5,2,3]',
 '11.23':'print(t)','11.26':'print(d)','15.0':r"assert open('list.txt').read()=='苹果\n香蕉\n橙子\n'",'15.2':r"assert lines==['a\n','b']",'15.8':"assert open('cjback.txt').read()=='中文'"}
-STDIN={'1.17':'25','1.20':'3\n2\n3','5.15':'8\n-3','6.17':'20\n12','7.17':'a1b22a1','11.33':'browse purchase browse cart'}
+STDIN={'1.17':'25','1.20':'3\n2\n3','5.15':'8\n-3','6.17':'20\n12','7.17':'a1b22a1','11.33':'browse purchase browse cart','cc98-th-041':'10'}
 
 
 def check(q):

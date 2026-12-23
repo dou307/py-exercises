@@ -1,3 +1,4 @@
+import ast
 import http.client
 import io
 import json
@@ -40,10 +41,10 @@ class BankTests(unittest.TestCase):
     def test_integrity(self):
         if EXPORT.is_file():
             self.assertEqual(build(),(BANK,CAT))
-        self.assertEqual(len(BANK),383)
-        self.assertEqual(len({q['id'] for q in BANK}),383)
+        self.assertEqual(len(BANK),463)
+        self.assertEqual(len({q['id'] for q in BANK}),463)
         self.assertEqual(set(q['chapterId'] for q in BANK),set(range(1,9)))
-        self.assertEqual(Counter(q['type'] for q in BANK),{'TRUE_OR_FALSE':113,'MULTIPLE_CHOICE':110,'FILL_IN_THE_BLANK':36,'FILL_IN_THE_BLANK_FOR_PROGRAMMING':6,'PROGRAMMING':110,'CODE_COMPLETION':8})
+        self.assertEqual(Counter(q['type'] for q in BANK),{'TRUE_OR_FALSE':136,'MULTIPLE_CHOICE':135,'FILL_IN_THE_BLANK':46,'FILL_IN_THE_BLANK_FOR_PROGRAMMING':16,'PROGRAMMING':122,'CODE_COMPLETION':8})
         for q in BANK:
             self.assertTrue(q['tags'] and q['sources'] and q['description'].strip())
             self.assertNotIn('\ufffd',str(q))
@@ -56,16 +57,21 @@ class BankTests(unittest.TestCase):
         self.assertEqual({q['key'] for q in BANK if q.get('blankChoices')},{'7.17','11.33','14.20','15.8'})
 
     def test_source_views(self):
-        sources=CAT['sources'];self.assertEqual(len(sources),17)
-        course=[e['id'] for s in sources[:-1] for e in s['entries']]
-        book={e['id'] for e in sources[-1]['entries']}
-        self.assertEqual((len(course),len(set(course)),len(book),len(set(course)&book)),(327,304,95,16))
-        self.assertEqual(set(course)|book,{q['id'] for q in BANK})
+        sources=CAT['sources'];self.assertEqual(len(sources),23)
+        term_sources=[s for s in sources if s['id'].startswith('s') and s['id'][1:].isdigit()]
+        book_source=next(s for s in sources if s['id']=='book')
+        cc98_sources=[s for s in sources if s['id'].startswith('cc98_')]
+        self.assertEqual((len(term_sources),len(cc98_sources)),(16,6))
+        course=[e['id'] for s in term_sources for e in s['entries']]
+        book={e['id'] for e in book_source['entries']}
+        cc98={e['id'] for s in cc98_sources for e in s['entries']}
+        self.assertEqual((len(course),len(set(course)),len(book),len(set(course)&book),len(cc98)),(327,304,95,16,80))
+        self.assertEqual(set(course)|book|cc98,{q['id'] for q in BANK})
         self.assertNotEqual(KEYS['9.36']['id'],KEYS['16.43']['id'])
         self.assertEqual(len(KEYS['9.34']['testCases']),3)
         if EXPORT.is_file():
             raw=json.loads(EXPORT.read_text('utf8'))
-            for s,orig in zip(sources[:-1],raw['sets'],strict=True):
+            for s,orig in zip(term_sources,raw['sets'],strict=True):
                 for e,p in zip(s['entries'],orig['problems'],strict=True):
                     q=next(q for q in BANK if q['id']==e['id'])
                     if p['answerVerified'] and p['problemType'] not in CODE:
@@ -92,8 +98,15 @@ class BankTests(unittest.TestCase):
             for t in cases:
                 for k in ('name','input','expectedOutput','source'):
                     self.assertIsInstance(t[k],str);self.assertNotIn('```',t[k]);self.assertNotIn('\r',t[k])
-            if not q['key'].startswith('16.'):
-                self.assertTrue(q['referenceSolution']);self.assertTrue(any(t['source']=='boundary' for t in cases))
+            self.assertTrue(q['referenceSolution']);self.assertTrue(any(t['source']=='boundary' for t in cases))
+            tree=ast.parse(q['referenceSolution'])
+            for node in ast.walk(tree):
+                if isinstance(node,ast.Import):
+                    for a in node.names:self.assertIn(a.name,('math','random'),q['key'])
+                elif isinstance(node,ast.ImportFrom):
+                    self.assertIn(node.module,('math','random'),q['key'])
+                elif isinstance(node,(ast.NamedExpr,ast.ClassDef,ast.Try,ast.With,ast.Yield,ast.YieldFrom,ast.Starred)):
+                    self.fail((q['key'],type(node).__name__))
             if q['type']=='CODE_COMPLETION':
                 self.assertIn('def ',q['starterCode']);self.assertEqual(len(runner.PLACEHOLDER.findall(q['judgeTemplate'])),1)
                 compile(q['starterCode'],'template','exec')
@@ -102,7 +115,7 @@ class BankTests(unittest.TestCase):
         self.assertIn('print(acronym(phrase))',KEYS['16.5']['judgeTemplate'])
 
     def test_all_references_and_theory(self):
-        self.assertEqual(verify(BANK),(149,153))
+        self.assertEqual(verify(BANK),(159,301))
 
     def test_diff(self):
         for a,b,term in [('x\r\n','x',''),('x\n\n','x','换行'),('YES','yes','大小写'),('1.0','1','小数位'),('x','input:x','提示语'),('x','x ','空格')]:
@@ -115,7 +128,7 @@ class PagesTests(unittest.TestCase):
         html=(ROOT/'app/index.html').read_text('utf8')
         imports=json.loads(html.split('<script type="importmap">')[1].split('</script>')[0])['imports']
         modules={f'./{p.name}' for p in (ROOT/'app').glob('*.js') if p.name not in ('boot.js','offline.js')}
-        self.assertEqual(imports,{path:path+'?v=20261223-5' for path in modules})
+        self.assertEqual(imports,{path:path+'?v=20261223-6' for path in modules})
         (ROOT/'work').mkdir(exist_ok=True)
         with TemporaryDirectory(dir=ROOT/'work') as tmp,patch('build_pages.ROOT',Path(tmp).resolve()):
             root=Path(tmp)

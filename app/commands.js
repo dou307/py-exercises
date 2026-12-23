@@ -15,7 +15,7 @@ export function initCommands(){
   const groups=[
     ['常用命令',[...destinations.map(([href,name,key])=>[name,'#/'+href,key]),...safeActions]],
     ['课程章节',state.chapters.map(c=>[`第 ${c.id} 章 · ${c.name}`,'#/chapter/'+c.id,'notes'])],
-    ['PTA 与教材',state.sources.map(s=>[s.name+' · '+s.entries.length+' 题','#/source/'+s.id,'source',(s.id==='book'?'浙大版 教材':'PTA')+' '+s.name])],
+    ['PTA 与 CC98 题集',state.sources.map(s=>[s.name+' · '+s.entries.length+' 题','#/source/'+s.id,'source',(s.id==='book'?'浙大版 教材':s.id.startsWith('cc98_')?'CC98 历年 真题 模拟':'PTA')+' '+s.name])],
     ['练习题',state.bank.map(q=>[label(q),qURL(q.id),'list',searchText(q),`第 ${q.chapterId} 章 · ${types[q.type]}`])]
   ];
   let rows=[],rowKeys=[],index=0,moved=false,timer,serial=0;

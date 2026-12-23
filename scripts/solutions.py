@@ -24,6 +24,10 @@ for x in numbers:
 print(' '.join(map(str, res)))''',
 '9.38': '''lst = eval(input())
 print(sum(lst))''',
+'10.21': '''votes = set(map(int, input().split(',')))
+second_team = {6, 7, 8, 9, 10}
+no_vote = sorted(second_team - votes)
+print(' '.join(map(str, no_vote)))''',
 '3.0': '''price = float(input())
 n = int(input())
 total = round(price * n, 6)

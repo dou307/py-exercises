@@ -1,0 +1,1860 @@
+{
+  "sources": [
+    {
+      "id": "cc98_2324_final",
+      "name": "23-24理论期末卷",
+      "fullName": "CC98 2023-2024春夏 Python理论期末完整卷"
+    },
+    {
+      "id": "cc98_2526_parallel",
+      "name": "25-26平行班理论题库",
+      "fullName": "CC98 2025-2026秋冬 sqx班理论平时习题整理"
+    },
+    {
+      "id": "cc98_2019_mock",
+      "name": "2019模拟与历年理论",
+      "fullName": "CC98 2019模拟考试理论题与历年理论精华"
+    },
+    {
+      "id": "cc98_2425_h_selected",
+      "name": "24-25高阶班精选（考纲内）",
+      "fullName": "CC98 2024-2025春夏 Python(H)资料中普通班考纲内精选"
+    },
+    {
+      "id": "cc98_exp_past",
+      "name": "历年实验真题",
+      "fullName": "CC98 2019-2026 历年实验与编程真题回忆"
+    },
+    {
+      "id": "cc98_exp_adapted",
+      "name": "CC98 精选实验改编题",
+      "fullName": "CC98 历年实验题与 PTA 精选编程题改编"
+    }
+  ],
+  "theory": [
+    {
+      "id": "cc98-th-001",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "判断 1",
+      "type": "TRUE_OR_FALSE",
+      "title": "字符串结束标志",
+      "description": "Python 字符串以空字符\\0 作为结束标志。",
+      "choices": [],
+      "answer": "FALSE",
+      "chapterId": 2,
+      "tags": [
+        "字符串",
+        "语法基础"
+      ],
+      "explanation": "Python 字符串对象保存长度信息，不以 C 语言的空字符作为统一结束标志。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-002",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "判断 2",
+      "type": "TRUE_OR_FALSE",
+      "title": "三引号字符串",
+      "description": "三引号字符串中可以包含单引号和双引号字符。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 2,
+      "tags": [
+        "字符串",
+        "字符串字面量"
+      ],
+      "explanation": "三引号可以跨行，并允许另一种引号直接出现在字符串内容中。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-003",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "判断 3",
+      "type": "TRUE_OR_FALSE",
+      "title": "浮点数精确相等",
+      "description": "表达式 `2.1 - 2 == 0.1` 的结果为 `True`。",
+      "choices": [],
+      "answer": "FALSE",
+      "chapterId": 2,
+      "tags": [
+        "浮点数",
+        "表达式求值"
+      ],
+      "explanation": "二进制浮点数表示会引入舍入误差，这个表达式在 Python 中不应直接判定为 True。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-004",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "判断 4",
+      "type": "TRUE_OR_FALSE",
+      "title": "高级语言的执行方式",
+      "description": "高级语言程序要被机器执行，只能通过解释器解释执行。",
+      "choices": [],
+      "answer": "FALSE",
+      "chapterId": 1,
+      "tags": [
+        "程序执行",
+        "编译与解释"
+      ],
+      "explanation": "高级语言可以通过编译器生成机器代码，也可以采用解释执行或混合方式。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-005",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "判断 5",
+      "type": "TRUE_OR_FALSE",
+      "title": "元组的可变性",
+      "description": "元组对象是可变对象。",
+      "choices": [],
+      "answer": "FALSE",
+      "chapterId": 3,
+      "tags": [
+        "元组",
+        "可变与不可变"
+      ],
+      "explanation": "元组本身不可修改。元组可以包含可变对象，但这不改变元组对象不可变的性质。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-006",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "判断 6",
+      "type": "TRUE_OR_FALSE",
+      "title": "链式比较",
+      "description": "表达式 `3 > 2 >= 2` 的值为 `True`。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 2,
+      "tags": [
+        "比较运算",
+        "表达式求值"
+      ],
+      "explanation": "链式比较等价于 `3 > 2 and 2 >= 2`，两个条件都成立。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-007",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "判断 7",
+      "type": "TRUE_OR_FALSE",
+      "title": "赋值表达式语法",
+      "description": "已知 `z` 已赋值，语句 `x = (y = z + 1)` 是合法 Python 语句。",
+      "choices": [],
+      "answer": "FALSE",
+      "chapterId": 2,
+      "tags": [
+        "赋值",
+        "语法错误"
+      ],
+      "explanation": "普通赋值语句不能嵌套在括号表达式中，该写法会产生 SyntaxError。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-008",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "判断 8",
+      "type": "TRUE_OR_FALSE",
+      "title": "集合键的限制",
+      "description": "表达式 `{[1, 2, 3]: 'user'}` 不能创建一个字典。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 3,
+      "tags": [
+        "字典",
+        "可哈希性"
+      ],
+      "explanation": "列表不可哈希，不能作为字典键，因此该字典字面量会抛出 TypeError。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-009",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "判断 9",
+      "type": "TRUE_OR_FALSE",
+      "title": "局部变量遮蔽全局变量",
+      "description": "在一个函数中，如果局部变量与全局变量同名，局部变量会遮蔽全局变量。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 6,
+      "tags": [
+        "作用域",
+        "局部变量"
+      ],
+      "explanation": "函数内对同名变量的读取优先使用局部命名空间中的变量。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-010",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "判断 10",
+      "type": "TRUE_OR_FALSE",
+      "title": "条件语句冒号",
+      "description": "Python 的 `if` 语句头部必须以冒号结束。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 4,
+      "tags": [
+        "条件语句",
+        "语法基础"
+      ],
+      "explanation": "条件表达式后必须写冒号，后续缩进块才构成 if 语句体。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-011",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 1",
+      "type": "MULTIPLE_CHOICE",
+      "title": "对象地址函数",
+      "description": "下列内置函数中，用于返回对象身份标识的是：",
+      "choices": [
+        "max()",
+        "sum()",
+        "id()",
+        "type()"
+      ],
+      "answer": "C",
+      "chapterId": 2,
+      "tags": [
+        "内置函数",
+        "对象身份"
+      ],
+      "explanation": "`id()` 返回对象的身份标识，通常可理解为对象在当前运行中的唯一身份值。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-012",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 2",
+      "type": "MULTIPLE_CHOICE",
+      "title": "随机数标准库",
+      "description": "Python 标准库中提供随机数生成相关函数的模块是：",
+      "choices": [
+        "math",
+        "random",
+        "re",
+        "sys"
+      ],
+      "answer": "B",
+      "chapterId": 5,
+      "tags": [
+        "模块",
+        "随机数"
+      ],
+      "explanation": "`random` 模块提供 `randint()` 等随机数函数。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-013",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 3",
+      "type": "MULTIPLE_CHOICE",
+      "title": "二维列表推导式",
+      "description": "下列表达式可以生成 `[[1, 2, 3], [4, 5, 6], [7, 8, 9]]` 的是：",
+      "choices": [
+        "[i for i in range(1, 10)]",
+        "[[i + j for i in range(3)] for j in range(3)]",
+        "[[i * 3 + j + 1 for j in range(3)] for i in range(3)]",
+        "[[i * 3 + j + 1 for i in range(3)] for j in range(3)]"
+      ],
+      "answer": "C",
+      "chapterId": 4,
+      "tags": [
+        "列表推导式",
+        "嵌套列表"
+      ],
+      "explanation": "外层推导式生成行，内层推导式按行号和列号计算元素值。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-014",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 4",
+      "type": "MULTIPLE_CHOICE",
+      "title": "除零异常",
+      "description": "执行表达式 `5 / 0` 时会引发哪种异常？",
+      "choices": [
+        "IndexError",
+        "ModuleNotFoundError",
+        "TypeError",
+        "ZeroDivisionError"
+      ],
+      "answer": "D",
+      "chapterId": 7,
+      "tags": [
+        "异常",
+        "除法"
+      ],
+      "explanation": "除数为零时，Python 抛出 `ZeroDivisionError`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-015",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 5",
+      "type": "MULTIPLE_CHOICE",
+      "title": "条件表达式取最小值",
+      "description": "已知变量 `x` 和 `y`，下列表达式可以求出较小值并赋给 `m` 的是：",
+      "choices": [
+        "m = if x < y: x else y",
+        "m = x if x > y else y",
+        "m = x < y",
+        "m = x if x < y else y"
+      ],
+      "answer": "D",
+      "chapterId": 4,
+      "tags": [
+        "条件表达式",
+        "表达式求值"
+      ],
+      "explanation": "条件表达式的形式是 `真值 if 条件 else 假值`，因此应写成 `x if x < y else y`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-016",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 6",
+      "type": "MULTIPLE_CHOICE",
+      "title": "实数除法类型",
+      "description": "表达式 `type(1 / 3)` 的结果类型是：",
+      "choices": [
+        "int",
+        "long",
+        "float",
+        "double"
+      ],
+      "answer": "C",
+      "chapterId": 2,
+      "tags": [
+        "数据类型",
+        "除法"
+      ],
+      "explanation": "Python 3 中 `/` 执行真除法，结果是浮点数。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-017",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 7",
+      "type": "MULTIPLE_CHOICE",
+      "title": "比较表达式类型",
+      "description": "表达式 `1 + 2 * 3.14 > 0` 的结果类型是：",
+      "choices": [
+        "int",
+        "long",
+        "float",
+        "bool"
+      ],
+      "answer": "D",
+      "chapterId": 2,
+      "tags": [
+        "布尔表达式",
+        "运算符优先级"
+      ],
+      "explanation": "先进行算术运算，再比较大小，比较运算的结果类型是 `bool`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-018",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 8",
+      "type": "MULTIPLE_CHOICE",
+      "title": "continue 的作用",
+      "description": "`continue` 语句用于：",
+      "choices": [
+        "退出整个循环",
+        "结束本次循环",
+        "执行空操作",
+        "终止程序"
+      ],
+      "answer": "B",
+      "chapterId": 4,
+      "tags": [
+        "循环控制",
+        "continue"
+      ],
+      "explanation": "`continue` 跳过本轮循环剩余语句，直接进入下一轮循环。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-019",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 9",
+      "type": "MULTIPLE_CHOICE",
+      "title": "字典定义",
+      "description": "下列定义字典的语句正确的是：",
+      "choices": [
+        "momthdays = dict(Jan=31, Feb=28, Mar=31, Apr=30)",
+        "momthdays = dict('Jan'=31, 'Feb'=28)",
+        "momthdays = {Jan:31, Feb:28}",
+        "momthdays = {Jan=31, Feb=28}"
+      ],
+      "answer": "A",
+      "chapterId": 3,
+      "tags": [
+        "字典",
+        "构造函数"
+      ],
+      "explanation": "`dict(Jan=31, Feb=28, Mar=31, Apr=30)` 使用合法的关键字参数创建字典。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-020",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 10",
+      "type": "MULTIPLE_CHOICE",
+      "title": "文件读取方式",
+      "description": "下列代码可以以只读文本方式打开 `input.txt` 的是：",
+      "choices": [
+        "in_file = open('input.txt', 'w')",
+        "in_file = open('input.txt', 'r')",
+        "in_file = open('input.txt', 'x')",
+        "in_file = open('input.txt', 'a')"
+      ],
+      "answer": "B",
+      "chapterId": 7,
+      "tags": [
+        "文件",
+        "open"
+      ],
+      "explanation": "`open()` 的第二个参数使用字符串 `'r'` 表示文本只读模式。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-021",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 11",
+      "type": "MULTIPLE_CHOICE",
+      "title": "列表索引越界",
+      "description": "执行 `s = [1, 2, 3]; y = s[3]` 时会抛出：",
+      "choices": [
+        "NameError",
+        "IndexError",
+        "SyntaxError",
+        "TypeError"
+      ],
+      "answer": "B",
+      "chapterId": 3,
+      "tags": [
+        "列表",
+        "异常类型"
+      ],
+      "explanation": "列表的有效下标是 0、1、2，访问下标 3 会抛出 `IndexError`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-022",
+      "sourceId": "cc98_2019_mock",
+      "sourceLabel": "单选 12",
+      "type": "MULTIPLE_CHOICE",
+      "title": "面向对象要素",
+      "description": "下列选项中不属于面向对象基本要素的是：",
+      "choices": [
+        "对象",
+        "过程",
+        "继承",
+        "封装"
+      ],
+      "answer": "B",
+      "chapterId": 8,
+      "tags": [
+        "面向对象",
+        "基本概念"
+      ],
+      "explanation": "对象、继承和封装属于面向对象基础概念，过程属于程序设计思想而非面向对象要素。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-023",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "判断 1",
+      "type": "TRUE_OR_FALSE",
+      "title": "幂运算结合性",
+      "description": "表达式 `2 ** 3 ** 2` 的结果是 `64`。",
+      "choices": [],
+      "answer": "FALSE",
+      "chapterId": 2,
+      "tags": [
+        "幂运算",
+        "运算符优先级"
+      ],
+      "explanation": "幂运算按从右向左结合，结果是 `2 ** (3 ** 2)`，即 512。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-024",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "判断 2",
+      "type": "TRUE_OR_FALSE",
+      "title": "字典键和值的唯一性",
+      "description": "字典的键和值都必须是唯一的。",
+      "choices": [],
+      "answer": "FALSE",
+      "chapterId": 3,
+      "tags": [
+        "字典",
+        "键值对"
+      ],
+      "explanation": "字典键必须唯一且可哈希，值可以重复。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-025",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "判断 3",
+      "type": "TRUE_OR_FALSE",
+      "title": "空字典类型",
+      "description": "执行 `a = {}` 后，`type(a)` 的结果是 `dict`。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 3,
+      "tags": [
+        "字典",
+        "类型判断"
+      ],
+      "explanation": "`{}` 是空字典字面量，空集合应写作 `set()`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-026",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "判断 4",
+      "type": "TRUE_OR_FALSE",
+      "title": "全局变量声明",
+      "description": "若要在函数内部给全局变量赋值，可以使用 `global` 声明该变量。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 6,
+      "tags": [
+        "函数作用域",
+        "global"
+      ],
+      "explanation": "函数内使用 `global name` 后，对该名称的赋值会作用于模块级全局变量。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-027",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "单选 2",
+      "type": "MULTIPLE_CHOICE",
+      "title": "列表排序键函数",
+      "description": "对整数列表调用 `sort(key=lambda x: str(x))` 时，排序依据是：",
+      "choices": [
+        "数值大小",
+        "字符串字典序",
+        "元素出现次数",
+        "元素的内存地址"
+      ],
+      "answer": "B",
+      "chapterId": 4,
+      "tags": [
+        "列表排序",
+        "lambda",
+        "字符串比较"
+      ],
+      "explanation": "键函数把整数转成字符串，排序使用字符串的字典序，而不是数值大小。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-028",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "单选 3",
+      "type": "MULTIPLE_CHOICE",
+      "title": "函数对象类型",
+      "description": "表达式 `type(lambda x: 2 * x)` 的结果是：",
+      "choices": [
+        "<class 'function'>",
+        "<class 'float'>",
+        "<class 'lambda'>",
+        "<class 'object'>"
+      ],
+      "answer": "A",
+      "chapterId": 6,
+      "tags": [
+        "函数",
+        "lambda"
+      ],
+      "explanation": "lambda 表达式创建函数对象，其类型为 `function`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-029",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "单选 4",
+      "type": "MULTIPLE_CHOICE",
+      "title": "累加循环边界",
+      "description": "下列代码可以把 1 到 100 的和保存到 `total` 的是：",
+      "choices": [
+        "total=0; for i in range(1,101): total+=i",
+        "total=0; for i in range(100,0): total+=i",
+        "total=0; i=1; while i<100: total+=i",
+        "total=sum(i for i in range(100))"
+      ],
+      "answer": "A",
+      "chapterId": 4,
+      "tags": [
+        "循环",
+        "range"
+      ],
+      "explanation": "`range(1, 101)` 包含 1 到 100，右端点 101 不参与迭代。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-030",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "填空 1",
+      "type": "FILL_IN_THE_BLANK",
+      "title": "十六进制转十进制",
+      "description": "表达式 `int('A1', 16)` 的结果是【1】。",
+      "choices": [],
+      "answer": [
+        "161"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 2,
+      "tags": [
+        "进制转换",
+        "int"
+      ],
+      "explanation": "十六进制 `A1` 等于 10×16+1，即 161。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-031",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "填空 2",
+      "type": "FILL_IN_THE_BLANK",
+      "title": "列表 pop 返回值",
+      "description": "已知 `lst = [1, 2, 3, 4, 5, 6]`，执行 `lst.pop(3)` 的返回值是【1】。",
+      "choices": [],
+      "answer": [
+        "4"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 3,
+      "tags": [
+        "列表",
+        "pop"
+      ],
+      "explanation": "下标 3 对应元素 4，`pop(3)` 返回被删除的元素。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-032",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "填空 3",
+      "type": "FILL_IN_THE_BLANK",
+      "title": "any 的结果类型和值",
+      "description": "`lst = [item for item in range(1, 10, 3)]`，表达式 `any(num % 2 for num in lst)` 的值是【1】。",
+      "choices": [],
+      "answer": [
+        "True"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 3,
+      "tags": [
+        "列表推导式",
+        "any"
+      ],
+      "explanation": "列表为 `[1, 4, 7]`，其中存在奇数，生成器中有真值，因此 `any()` 返回 True。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-033",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "填空 4",
+      "type": "FILL_IN_THE_BLANK",
+      "title": "字符串 find",
+      "description": "表达式 `\"This is a sample\".find('is', 6)` 的结果是【1】。",
+      "choices": [],
+      "answer": [
+        "-1"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 2,
+      "tags": [
+        "字符串方法",
+        "find"
+      ],
+      "explanation": "字符串中的第二个 `is` 从下标 5 开始，搜索起点 6 已经跳过它，因此 `find()` 返回 -1。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-034",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "填空 5",
+      "type": "FILL_IN_THE_BLANK",
+      "title": "模块函数调用",
+      "description": "执行 `import math` 后，调用正弦函数 `sin(x)` 的完整表达式是【1】。",
+      "choices": [],
+      "answer": [
+        "math.sin(x)"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 6,
+      "tags": [
+        "模块",
+        "函数调用"
+      ],
+      "explanation": "使用 `import math` 导入模块后，需要通过模块名限定其中的函数。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-035",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "填空 6",
+      "type": "FILL_IN_THE_BLANK",
+      "title": "负步长切片",
+      "description": "执行 `print('ZheJiangUniversity'[:-7:-2])`，输出是【1】。",
+      "choices": [],
+      "answer": [
+        "yir"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 3,
+      "tags": [
+        "字符串切片",
+        "负步长"
+      ],
+      "explanation": "负步长从字符串末尾方向取值，切片得到字符 `y`、`i`、`r`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-036",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "程序阅读 1",
+      "type": "FILL_IN_THE_BLANK_FOR_PROGRAMMING",
+      "title": "字符串元素重复输出",
+      "description": "程序输出是【1】。\n```python\ns = 'Hello'\nitems = [ch * 2 for ch in s]\nfor item in items:\n    print(item, end='#')\n```",
+      "choices": [],
+      "answer": [
+        "HH#ee#ll#ll#oo#"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 2,
+      "tags": [
+        "列表推导式",
+        "输出格式"
+      ],
+      "explanation": "列表推导式把每个字符重复两次，循环中每次输出后追加一个 `#`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-037",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "程序阅读 2",
+      "type": "FILL_IN_THE_BLANK_FOR_PROGRAMMING",
+      "title": "字符串键排序",
+      "description": "程序输出的列表是【1】。\n```python\nvalues = [89, 199, 29, 82, 299]\nvalues.sort(key=lambda x: str(x), reverse=True)\nprint(values)\n```",
+      "choices": [],
+      "answer": [
+        "[89, 82, 299, 29, 199]"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 6,
+      "tags": [
+        "列表排序",
+        "lambda",
+        "字符串比较"
+      ],
+      "explanation": "排序键是字符串，按字典序降序排列，因此 `89` 和 `82` 排在 `299` 前面。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-038",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "程序阅读 3",
+      "type": "FILL_IN_THE_BLANK_FOR_PROGRAMMING",
+      "title": "递归函数输出",
+      "description": "程序输出是【1】。\n```python\ndef f(n):\n    if n == 1 or n == 2 or n == 3:\n        return 2\n    return f(n - 1) + f(n - 3)\n\nfor i in range(5, 10):\n    print(f(i), end='#')\n```",
+      "choices": [],
+      "answer": [
+        "6#8#12#18#26#"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 6,
+      "tags": [
+        "递归",
+        "函数调用"
+      ],
+      "explanation": "由基例和递推式逐项计算，`f(5)` 到 `f(9)` 依次为 6、8、12、18、26。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-039",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "程序阅读 4",
+      "type": "FILL_IN_THE_BLANK_FOR_PROGRAMMING",
+      "title": "continue 与输出",
+      "description": "程序输出是【1】。\n```python\nfor i in range(5, 20):\n    if i % 3:\n        continue\n    print(i, end='#')\n```",
+      "choices": [],
+      "answer": [
+        "6#9#12#15#18#"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 4,
+      "tags": [
+        "循环控制",
+        "continue"
+      ],
+      "explanation": "只有 3 的倍数不会执行 `continue`，因此输出 6、9、12、15、18 及各自的 `#`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-040",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "程序阅读 5",
+      "type": "FILL_IN_THE_BLANK_FOR_PROGRAMMING",
+      "title": "杨辉三角输出",
+      "description": "当 n = 5 时，程序输出的五行依次是【1】、【2】、【3】、【4】、【5】。\n```python\nn = 5\nrows = []\nfor i in range(n):\n    row = [0 for _ in range(i + 1)]\n    row[0] = 1\n    row[i] = 1\n    for j in range(1, i):\n        row[j] = rows[i - 1][j - 1] + rows[i - 1][j]\n    rows.append(row)\nfor row in rows:\n    print('#'.join(str(x) for x in row))\n```",
+      "choices": [],
+      "answer": [
+        "1",
+        "1#1",
+        "1#2#1",
+        "1#3#3#1",
+        "1#4#6#4#1"
+      ],
+      "blanksCount": 5,
+      "blankChoices": {},
+      "chapterId": 4,
+      "tags": [
+        "二维列表",
+        "循环",
+        "程序输出"
+      ],
+      "explanation": "每行首尾置为 1，中间位置由上一行相邻两项相加得到，输入 5 时输出前五行杨辉三角。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-041",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "程序填空 1",
+      "type": "FILL_IN_THE_BLANK_FOR_PROGRAMMING",
+      "title": "十进制转二进制",
+      "description": "补全两个空位，使程序输出非负整数的二进制表示。\n```python\nn = int(input())\nbits = []\nif n == 0:\n    bits.append('0')\nwhile n > 0:\n    bits.append(str(【1】))\n    n = n // 2\nprint(''.join(【2】))\n```\n",
+      "choices": [],
+      "answer": [
+        "n % 2",
+        "reversed(bits)"
+      ],
+      "blanksCount": 2,
+      "blankChoices": {},
+      "chapterId": 4,
+      "tags": [
+        "进制转换",
+        "循环",
+        "程序填空"
+      ],
+      "explanation": "每次取除 2 的余数得到最低位，最后逆序拼接各位。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-042",
+      "sourceId": "cc98_2324_final",
+      "sourceLabel": "程序填空 2",
+      "type": "FILL_IN_THE_BLANK_FOR_PROGRAMMING",
+      "title": "选票汇总与排序",
+      "description": "补全程序中的两个空位，读取每行“姓名 票数”并按票数降序输出。\n```python\nvotes = {}\nwith open('vote.txt', 'r', encoding='utf-8') as file:\n    for line in file:\n        name, count = line.split()\n        votes[name] = votes.get(name, 0) + int(【1】)\nresult = sorted(votes.items(), key=lambda item: item[1], reverse=【2】)\nfor name, count in result:\n    print(name, count)\n```",
+      "choices": [],
+      "answer": [
+        "count",
+        "True"
+      ],
+      "blanksCount": 2,
+      "blankChoices": {},
+      "chapterId": 7,
+      "tags": [
+        "文件",
+        "字典",
+        "排序",
+        "程序填空"
+      ],
+      "explanation": "票数必须转为整数并累加，排序键取元组第二项，降序参数为 True。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-043",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "判断 1",
+      "type": "TRUE_OR_FALSE",
+      "title": "字典值的类型",
+      "description": "字典中的值可以是任意类型。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 3,
+      "tags": [
+        "字典",
+        "键值对"
+      ],
+      "explanation": "字典要求键可哈希且唯一，值可以是数字、字符串、列表等类型。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-044",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "判断 3",
+      "type": "TRUE_OR_FALSE",
+      "title": "字典 update 返回值",
+      "description": "`d.update(other)` 返回更新后的字典对象。",
+      "choices": [],
+      "answer": "FALSE",
+      "chapterId": 3,
+      "tags": [
+        "字典方法",
+        "update"
+      ],
+      "explanation": "`update()` 原地修改字典，返回值是 `None`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-045",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "判断 4",
+      "type": "TRUE_OR_FALSE",
+      "title": "切片越界",
+      "description": "对列表使用越界切片不会抛出 IndexError，通常会返回截取到的有效部分。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 3,
+      "tags": [
+        "列表切片",
+        "异常边界"
+      ],
+      "explanation": "切片会自动限制在有效下标范围内，单个下标访问越界才会抛出 IndexError。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-046",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "判断 5",
+      "type": "TRUE_OR_FALSE",
+      "title": "别名与修改",
+      "description": "执行 `b = a` 后，修改 `b` 指向的列表会影响 `a`。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 3,
+      "tags": [
+        "列表",
+        "别名"
+      ],
+      "explanation": "赋值语句让两个名称指向同一个列表对象，修改其中一个名称看到的对象会同步变化。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-047",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "判断 6",
+      "type": "TRUE_OR_FALSE",
+      "title": "列表浅拷贝",
+      "description": "`a.copy()` 会创建一个新的外层列表对象。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 3,
+      "tags": [
+        "列表",
+        "浅拷贝"
+      ],
+      "explanation": "`copy()` 产生新的外层列表，但其中的嵌套可变对象仍可能共享。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-048",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "单选 1",
+      "type": "MULTIPLE_CHOICE",
+      "title": "空集合的创建",
+      "description": "下列哪种写法可以创建空集合？",
+      "choices": [
+        "set()",
+        "{}",
+        "[]",
+        "()"
+      ],
+      "answer": "A",
+      "chapterId": 3,
+      "tags": [
+        "集合",
+        "集合字面量"
+      ],
+      "explanation": "`set()` 创建空集合，`{}` 创建空字典。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-049",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "单选 2",
+      "type": "MULTIPLE_CHOICE",
+      "title": "集合真子集",
+      "description": "若 `s1` 是 `s2` 的真子集，应使用哪个关系表达式？",
+      "choices": [
+        "s1 == s2",
+        "s1 > s2",
+        "s1 < s2",
+        "len(s1) < len(s2)"
+      ],
+      "answer": "C",
+      "chapterId": 3,
+      "tags": [
+        "集合",
+        "集合关系"
+      ],
+      "explanation": "`s1 < s2` 表示 s1 是 s2 的真子集，允许元素集合严格更小。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-050",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "单选 3",
+      "type": "MULTIPLE_CHOICE",
+      "title": "集合添加元素",
+      "description": "对于集合 `s`，下列操作可以添加一个元素的是：",
+      "choices": [
+        "s.append(1)",
+        "s.add(1)",
+        "s.addLast(1)",
+        "s.insert(1)"
+      ],
+      "answer": "B",
+      "chapterId": 3,
+      "tags": [
+        "集合",
+        "集合方法"
+      ],
+      "explanation": "集合使用 `add()` 添加单个元素，列表才使用 `append()`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-051",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "单选 4",
+      "type": "MULTIPLE_CHOICE",
+      "title": "字典成员判断",
+      "description": "确定键 `key` 是否存在于字典 `dic` 中，可以使用：",
+      "choices": [
+        "key in dic",
+        "key is dic",
+        "key == dic",
+        "key not dic"
+      ],
+      "answer": "A",
+      "chapterId": 3,
+      "tags": [
+        "字典",
+        "in 运算符"
+      ],
+      "explanation": "`key in dic` 判断的是字典键是否存在。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-052",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "单选 5",
+      "type": "MULTIPLE_CHOICE",
+      "title": "字典遍历对象",
+      "description": "执行 `for x in dic:` 时，默认遍历的是：",
+      "choices": [
+        "值",
+        "键值对元组",
+        "键",
+        "下标"
+      ],
+      "answer": "C",
+      "chapterId": 3,
+      "tags": [
+        "字典",
+        "循环"
+      ],
+      "explanation": "直接遍历字典会依次得到键，遍历键值对应使用 `dic.items()`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-053",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "单选 6",
+      "type": "MULTIPLE_CHOICE",
+      "title": "字典缺省值",
+      "description": "对于 `m = {1: 'A', '2': 'B'}`，表达式 `m.get(2, -1)` 的结果是：",
+      "choices": [
+        "'A'",
+        "'B'",
+        "None",
+        "-1"
+      ],
+      "answer": "D",
+      "chapterId": 3,
+      "tags": [
+        "字典",
+        "get"
+      ],
+      "explanation": "整数键 2 与字符串键 `'2'` 不相同，键 2 不存在时返回给定默认值 -1。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-054",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "填空 1",
+      "type": "FILL_IN_THE_BLANK",
+      "title": "列表切片结果",
+      "description": "`lst = [1, 2, 3, 4, 5, 4, 3, 2, 1]`，表达式 `lst[:-1]` 的结果是【1】。",
+      "choices": [],
+      "answer": [
+        "[1, 2, 3, 4, 5, 4, 3, 2]"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 3,
+      "tags": [
+        "列表切片"
+      ],
+      "explanation": "`[:-1]` 表示从开头取到倒数第一个元素之前。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-055",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "填空 2",
+      "type": "FILL_IN_THE_BLANK",
+      "title": "列表追加",
+      "description": "把 5 加到列表 `lst` 末尾的表达式是【1】。",
+      "choices": [],
+      "answer": [
+        "lst.append(5)"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 3,
+      "tags": [
+        "列表方法",
+        "append"
+      ],
+      "explanation": "`append()` 把一个元素追加到列表末尾并原地修改列表。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-056",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "填空 3",
+      "type": "FILL_IN_THE_BLANK",
+      "title": "随机整数闭区间",
+      "description": "若要生成 `[0, 100]` 范围内的随机整数，`random.randint(0, n)` 中的 `n` 应为【1】。",
+      "choices": [],
+      "answer": [
+        "100"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 5,
+      "tags": [
+        "随机数",
+        "randint"
+      ],
+      "explanation": "`randint(a, b)` 包含两个端点，因此要包含 100，第二个参数应为 100。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-057",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "填空 4",
+      "type": "FILL_IN_THE_BLANK_FOR_PROGRAMMING",
+      "title": "列表浅拷贝输出",
+      "description": "程序输出的三行依次是【1】、【2】、【3】。\n```python\na = [1, 2, 3, 4]\nb = a\nc = a.copy()\nd = a[:]\nprint(id(a) == id(b))\nprint(id(a) == id(c))\nprint(id(a) == id(d))\n```",
+      "choices": [],
+      "answer": [
+        "True",
+        "False",
+        "False"
+      ],
+      "blanksCount": 3,
+      "blankChoices": {},
+      "chapterId": 3,
+      "tags": [
+        "列表",
+        "对象身份",
+        "浅拷贝"
+      ],
+      "explanation": "直接赋值产生别名，`copy()` 和切片都会创建新的外层列表对象。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-058",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "程序填空 1",
+      "type": "FILL_IN_THE_BLANK_FOR_PROGRAMMING",
+      "title": "字符频次统计",
+      "description": "补全程序中的两个空位，统计字符串中每个字符的出现次数并按键值对输出。\n```python\ntext = 'abca'\ncounts = 【1】\nfor ch in text:\n    counts[ch] = counts.get(ch, 0) + 1\nfor key, value in counts.【2】:\n    print(key, value)\n```",
+      "choices": [],
+      "answer": [
+        "{}",
+        "items()"
+      ],
+      "blanksCount": 2,
+      "blankChoices": {},
+      "chapterId": 6,
+      "tags": [
+        "字典",
+        "函数",
+        "程序填空"
+      ],
+      "explanation": "先创建空字典，再用 `get()` 累加，输出键值对要遍历 `items()`。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-059",
+      "sourceId": "cc98_2526_parallel",
+      "sourceLabel": "程序填空 2",
+      "type": "FILL_IN_THE_BLANK_FOR_PROGRAMMING",
+      "title": "异常分支输出",
+      "description": "程序输入 `abc123` 时输出【1】。\n```python\ntry:\n    x = float('abc123')\nexcept ValueError:\n    print('This code caused a ValueError')\n```",
+      "choices": [],
+      "answer": [
+        "This code caused a ValueError"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 7,
+      "tags": [
+        "异常处理",
+        "ValueError"
+      ],
+      "explanation": "无法把字符串 `abc123` 转换为浮点数，`float()` 抛出 ValueError 并进入 except 分支。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-060",
+      "sourceId": "cc98_2425_h_selected",
+      "sourceLabel": "判断 1",
+      "type": "TRUE_OR_FALSE",
+      "title": "构造方法初始化",
+      "description": "创建类的实例时，类中定义的 `__init__()` 方法通常会被自动调用以完成初始化。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 8,
+      "tags": [
+        "类",
+        "__init__",
+        "实例"
+      ],
+      "explanation": "实例化对象时，Python 会调用类的 `__init__()` 方法执行初始化逻辑。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-061",
+      "sourceId": "cc98_2425_h_selected",
+      "sourceLabel": "判断 2",
+      "type": "TRUE_OR_FALSE",
+      "title": "类可以创建多个实例",
+      "description": "一个类可以创建多个实例，每个实例可以拥有自己的实例属性。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 8,
+      "tags": [
+        "类",
+        "实例"
+      ],
+      "explanation": "类是对象的模板，同一个类可以实例化出多个相互独立的对象。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-062",
+      "sourceId": "cc98_2425_h_selected",
+      "sourceLabel": "判断 3",
+      "type": "TRUE_OR_FALSE",
+      "title": "方法重写",
+      "description": "子类定义与父类同名的方法时，调用该方法通常优先使用子类版本。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 8,
+      "tags": [
+        "继承",
+        "方法重写"
+      ],
+      "explanation": "子类方法会覆盖继承来的同名方法，这体现了继承中的方法重写。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-063",
+      "sourceId": "cc98_2425_h_selected",
+      "sourceLabel": "判断 4",
+      "type": "TRUE_OR_FALSE",
+      "title": "封装概念",
+      "description": "面向对象中的封装强调隐藏实现细节并提供公开接口。",
+      "choices": [],
+      "answer": "TRUE",
+      "chapterId": 8,
+      "tags": [
+        "封装",
+        "面向对象"
+      ],
+      "explanation": "封装把数据和操作数据的方法组织在一起，并通过接口控制使用方式。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-064",
+      "sourceId": "cc98_2425_h_selected",
+      "sourceLabel": "单选 1",
+      "type": "MULTIPLE_CHOICE",
+      "title": "构造方法名称",
+      "description": "下列哪个方法是 Python 类中常见的构造初始化方法？",
+      "choices": [
+        "__newclass__()",
+        "__init__()",
+        "constructor()",
+        "create()"
+      ],
+      "answer": "B",
+      "chapterId": 8,
+      "tags": [
+        "类",
+        "__init__"
+      ],
+      "explanation": "`__init__()` 在实例创建后负责执行初始化操作。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-065",
+      "sourceId": "cc98_2425_h_selected",
+      "sourceLabel": "单选 2",
+      "type": "MULTIPLE_CHOICE",
+      "title": "实例方法第一个参数",
+      "description": "Python 实例方法通常把哪个名称作为第一个参数，用于接收当前实例？",
+      "choices": [
+        "this",
+        "object",
+        "self",
+        "instance"
+      ],
+      "answer": "C",
+      "chapterId": 8,
+      "tags": [
+        "类",
+        "self"
+      ],
+      "explanation": "实例方法的第一个形参通常命名为 `self`，它引用当前实例。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-066",
+      "sourceId": "cc98_2425_h_selected",
+      "sourceLabel": "单选 3",
+      "type": "MULTIPLE_CHOICE",
+      "title": "封装的含义",
+      "description": "下列哪项最符合面向对象封装的含义？",
+      "choices": [
+        "隐藏实现细节并提供公开接口",
+        "向用户暴露所有内部细节",
+        "只允许修改类中的数据",
+        "禁止修改任何方法实现"
+      ],
+      "answer": "A",
+      "chapterId": 8,
+      "tags": [
+        "封装",
+        "面向对象"
+      ],
+      "explanation": "封装通过类组织数据和方法，隐藏实现细节并提供可用接口。",
+      "answerSource": "cc98_verified"
+    },
+    {
+      "id": "cc98-th-067",
+      "sourceId": "cc98_2425_h_selected",
+      "sourceLabel": "单选 4",
+      "type": "MULTIPLE_CHOICE",
+      "title": "实例判断函数",
+      "description": "判断对象 `obj` 是否是类 `Student` 的实例，应使用：",
+      "choices": [
+        "typeis(obj, Student)",
+        "instance(obj, Student)",
+        "obj.is(Student)",
+        "isinstance(obj, Student)"
+      ],
+      "answer": "D",
+      "chapterId": 8,
+      "tags": [
+        "类",
+        "isinstance"
+      ],
+      "explanation": "`isinstance(obj, Student)` 返回对象是否属于指定类或其子类。",
+      "answerSource": "verified_by_python"
+    },
+    {
+      "id": "cc98-th-068",
+      "sourceId": "cc98_2425_h_selected",
+      "sourceLabel": "填空 1",
+      "type": "FILL_IN_THE_BLANK",
+      "title": "实例属性初始化",
+      "description": "在类的实例初始化方法中，通常使用【1】参数访问当前实例，并通过 `self.name = name` 保存实例属性。",
+      "choices": [],
+      "answer": [
+        "self"
+      ],
+      "blanksCount": 1,
+      "blankChoices": {},
+      "chapterId": 8,
+      "tags": [
+        "类",
+        "实例属性"
+      ],
+      "explanation": "实例方法通过 `self` 引用当前对象，实例属性通常写成 `self.属性名`。",
+      "answerSource": "cc98_verified"
+    }
+  ],
+  "coding": [
+    {
+      "id": "cc98-code-001",
+      "sourceId": "cc98_exp_past",
+      "sourceLabel": "25-26春夏-1",
+      "type": "PROGRAMMING",
+      "title": "字符串对称移位加密",
+      "description": "[据 CC98 历年回忆整理]\n\n输入一行字符串并按规则加密后输出。\n\n1. 大写字母按字母表首尾对称转换，`A` 变为 `Z`，`B` 变为 `Y`。\n2. 小写字母向后循环移动 3 位，`x`、`y`、`z` 分别变为 `a`、`b`、`c`。\n3. 数字字符 `1` 到 `9` 变为 `10 - 数字`，`0` 保持不变。\n4. 其他字符保持不变。\n\n### 输入格式\n\n输入一行字符串。\n\n### 输出格式\n\n输出加密后的字符串。",
+      "chapterId": 4,
+      "tags": [
+        "字符串",
+        "字符编码",
+        "循环移位"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "Azby 309!\n",
+          "expectedOutput": "Zceb 701!\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 0 与循环",
+          "input": "0XYZxyz 18\n",
+          "expectedOutput": "0CBAabc 92\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "s = input()\nanswer = \"\"\nfor c in s:\n    if \"A\" <= c <= \"Z\":\n        answer += chr(ord(\"A\") + ord(\"Z\") - ord(c))\n    elif \"a\" <= c <= \"z\":\n        answer += chr((ord(c) - ord(\"a\") + 3) % 26 + ord(\"a\"))\n    elif \"0\" <= c <= \"9\":\n        if c == \"0\":\n            answer += \"0\"\n        else:\n            answer += str(10 - int(c))\n    else:\n        answer += c\nprint(answer)",
+      "explanation": "按字符类别分别处理，大写字母使用首尾 ASCII 码和，小写字母使用模 26 循环，数字单独保留 0。",
+      "answerSource": "verified_by_python",
+      "examGroup": "basic"
+    },
+    {
+      "id": "cc98-code-002",
+      "sourceId": "cc98_exp_past",
+      "sourceLabel": "25-26春夏-1",
+      "type": "PROGRAMMING",
+      "title": "外卖搭配推荐",
+      "description": "[据 CC98 历年回忆整理]\n\n第一行输入一个二维列表，每个子列表表示一次历史点餐记录。第二行输入目标食品名称。\n\n只统计包含目标食品的记录，并统计这些记录中其他食品出现的次数。输出出现次数最多的食品。若有多个并列最高，按字典序升序输出，食品之间用一个空格分隔。没有可推荐食品时输出 `NONE`。\n\n### 输入格式\n\n第一行输入 Python 列表字面量形式的二维列表。\n\n第二行输入目标食品名称。\n\n### 输出格式\n\n输出推荐食品名称，多个名称之间用一个空格分隔。没有推荐结果时输出 `NONE`。",
+      "chapterId": 5,
+      "tags": [
+        "列表",
+        "字典统计",
+        "多关键字排序"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "[['炸鸡', '薯条', '可乐'], ['炸鸡', '薯条'], ['可乐', '薯条'], ['炸鸡', '薯条']]\n薯条\n",
+          "expectedOutput": "炸鸡\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 无候选",
+          "input": "[['炸鸡'], ['可乐']]\n薯条\n",
+          "expectedOutput": "NONE\n",
+          "source": "boundary"
+        },
+        {
+          "name": "并列按字典序",
+          "input": "[['a', 'b'], ['a', 'c'], ['a', 'b', 'c']]\na\n",
+          "expectedOutput": "b c\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "orders = eval(input())\ntarget = input()\ncounts = {}\nfor order in orders:\n    if target in order:\n        for food in order:\n            if food != target:\n                if food in counts:\n                    counts[food] += 1\n                else:\n                    counts[food] = 1\nif len(counts) == 0:\n    print(\"NONE\")\nelse:\n    highest = max(counts.values())\n    answer = sorted([food for food in counts if counts[food] == highest])\n    print(\" \".join(answer))",
+      "explanation": "先筛选包含目标食品的订单，再用字典计数，最后筛出最高频项目并排序。",
+      "answerSource": "verified_by_python",
+      "examGroup": "mapping"
+    },
+    {
+      "id": "cc98-code-003",
+      "sourceId": "cc98_exp_past",
+      "sourceLabel": "25-26秋冬-2",
+      "type": "PROGRAMMING",
+      "title": "3 的奇数倍筛选求和",
+      "description": "[据 CC98 历年回忆整理]\n\n输入正整数 `n`，求 `1` 到 `n` 中所有能被 3 整除但不能被 2 整除的整数之和。\n\n输出时使用宽度为 8 的格式右对齐。\n\n### 输入格式\n\n输入一个正整数 `n`。\n\n### 输出格式\n\n输出满足条件的整数之和，宽度为 8，右对齐。",
+      "chapterId": 3,
+      "tags": [
+        "循环",
+        "条件筛选",
+        "格式化输出"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "10\n",
+          "expectedOutput": "      12\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 无满足项",
+          "input": "2\n",
+          "expectedOutput": "       0\n",
+          "source": "boundary"
+        },
+        {
+          "name": "边界测试 恰有一个",
+          "input": "3\n",
+          "expectedOutput": "       3\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "n = int(input())\nanswer = 0\nfor value in range(3, n + 1, 6):\n    answer += value\nprint(\"{:8d}\".format(answer))",
+      "explanation": "满足条件的数每次相差 6，可直接遍历 3、9、15 等数并累加，再按宽度 8 输出。",
+      "answerSource": "verified_by_python",
+      "examGroup": "basic"
+    },
+    {
+      "id": "cc98-code-004",
+      "sourceId": "cc98_exp_past",
+      "sourceLabel": "25-26秋冬-2",
+      "type": "PROGRAMMING",
+      "title": "八进制字符过滤与转换",
+      "description": "[据 CC98 历年回忆整理]\n\n输入一行字符串，提取其中所有 `'0'` 到 `'7'` 的字符，按原顺序拼接成八进制数字字符串，再转换为十进制整数输出。\n\n如果没有任何合法八进制字符，输出 `NONE`。全零字符串是合法输入，应输出 `0`。\n\n### 输入格式\n\n输入一行字符串。\n\n### 输出格式\n\n输出转换后的十进制整数，或者输出 `NONE`。",
+      "chapterId": 4,
+      "tags": [
+        "字符串",
+        "进制转换",
+        "字符过滤"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "a1b2c7d8e\n",
+          "expectedOutput": "87\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 无合法字符",
+          "input": "8&9\n",
+          "expectedOutput": "NONE\n",
+          "source": "boundary"
+        },
+        {
+          "name": "边界测试 全零",
+          "input": "x000y\n",
+          "expectedOutput": "0\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "text = input()\ndigits = \"\"\nfor c in text:\n    if \"0\" <= c <= \"7\":\n        digits += c\nif digits == \"\":\n    print(\"NONE\")\nelse:\n    print(int(digits, 8))",
+      "explanation": "先按字符范围筛选八进制数码，使用筛选结果是否为空判断 NONE，避免把合法的全零数误判为空。",
+      "answerSource": "verified_by_python",
+      "examGroup": "basic"
+    },
+    {
+      "id": "cc98-code-005",
+      "sourceId": "cc98_exp_past",
+      "sourceLabel": "25-26秋冬-3",
+      "type": "PROGRAMMING",
+      "title": "十六进制字符逆序转换",
+      "description": "[据 CC98 历年回忆整理]\n\n输入一行字符串，提取其中所有十六进制字符 `0-9`、`a-f`、`A-F`，保持原顺序组成新字符串，再将新字符串逆序后按十六进制转换为十进制整数输出。\n\n如果没有任何十六进制字符，输出 `NONE`。全零字符串是合法输入，应输出 `0`。\n\n### 输入格式\n\n输入一行字符串。\n\n### 输出格式\n\n输出转换后的十进制整数，或者输出 `NONE`。",
+      "chapterId": 4,
+      "tags": [
+        "字符串",
+        "十六进制",
+        "逆序"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "xxabZ19\n",
+          "expectedOutput": "37306\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 无合法字符",
+          "input": "GHI-xyz\n",
+          "expectedOutput": "NONE\n",
+          "source": "boundary"
+        },
+        {
+          "name": "边界测试 全零",
+          "input": "z000q\n",
+          "expectedOutput": "0\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "text = input()\ndigits = \"\"\nfor c in text:\n    if c in \"0123456789abcdefABCDEF\":\n        digits += c\nif digits == \"\":\n    print(\"NONE\")\nelse:\n    print(int(digits[::-1], 16))",
+      "explanation": "先保留所有合法十六进制字符，再用切片逆序并调用 `int` 完成进制转换。",
+      "answerSource": "verified_by_python",
+      "examGroup": "basic"
+    },
+    {
+      "id": "cc98-code-006",
+      "sourceId": "cc98_exp_past",
+      "sourceLabel": "24-25秋冬-3",
+      "type": "PROGRAMMING",
+      "title": "分母每次增加 4 的级数求和",
+      "description": "[据 CC98 历年回忆整理]\n\n输入正整数 `n`，计算数列\n\n`1/2 + 1/6 + 1/10 + ...`\n\n的前 `n` 项和。第 `i` 项的分母为 `2 + 4*i`，其中 `i` 从 0 开始。\n\n### 输入格式\n\n输入一个正整数 `n`。\n\n### 输出格式\n\n输出前 `n` 项和，保留两位小数。",
+      "chapterId": 3,
+      "tags": [
+        "循环",
+        "级数求和",
+        "浮点数格式化"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "3\n",
+          "expectedOutput": "0.77\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 一项",
+          "input": "1\n",
+          "expectedOutput": "0.50\n",
+          "source": "boundary"
+        },
+        {
+          "name": "边界测试 五项",
+          "input": "5\n",
+          "expectedOutput": "0.89\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "n = int(input())\nanswer = 0.0\nfor i in range(n):\n    answer += 1 / (2 + 4 * i)\nprint(\"{:.2f}\".format(answer))",
+      "explanation": "第 i 项分母为 `2+4*i`，循环累加后用两位小数格式输出。",
+      "answerSource": "verified_by_python",
+      "examGroup": "sequence"
+    },
+    {
+      "id": "cc98-code-007",
+      "sourceId": "cc98_exp_past",
+      "sourceLabel": "24-25秋冬-3",
+      "type": "PROGRAMMING",
+      "title": "马尔可夫矩阵判定",
+      "description": "[据 CC98 历年回忆整理]\n\n输入一个矩阵，判断它是否为马尔可夫矩阵。马尔可夫矩阵需要同时满足以下条件。\n\n1. 矩阵是 `n*n` 方阵。\n2. 所有元素都非负。\n3. 每一行元素之和等于 1。\n\n由于输入元素可能是小数，判断行和时允许 `1e-9` 的误差。\n\n### 输入格式\n\n第一行输入正整数 `n`。随后输入矩阵的各行，每行是空格分隔的数值。\n\n### 输出格式\n\n是马尔可夫矩阵时输出小写 `yes`，否则输出小写 `no`。",
+      "chapterId": 5,
+      "tags": [
+        "二维列表",
+        "矩阵",
+        "浮点数判断"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "3\n0 0 1\n0.5 0.5 0\n0.3 0.5 0.2\n",
+          "expectedOutput": "yes\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 负数",
+          "input": "3\n0.5 0.5 0\n-0.5 1.5 0\n0 0.25 0.75\n",
+          "expectedOutput": "no\n",
+          "source": "boundary"
+        },
+        {
+          "name": "边界测试 行长度不足",
+          "input": "2\n1\n0 1\n",
+          "expectedOutput": "no\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "n = int(input())\nmatrix = []\nfor i in range(n):\n    matrix.append(list(map(float, input().split())))\nvalid = True\nfor row in matrix:\n    if len(row) != n:\n        valid = False\n    else:\n        for value in row:\n            if value < 0:\n                valid = False\n        if abs(sum(row) - 1.0) >= 1e-9:\n            valid = False\nif valid:\n    print(\"yes\")\nelse:\n    print(\"no\")",
+      "explanation": "逐行检查长度、非负性和行和，行和使用绝对误差避免浮点数表示误差。",
+      "answerSource": "verified_by_python",
+      "examGroup": "mapping"
+    },
+    {
+      "id": "cc98-code-008",
+      "sourceId": "cc98_exp_past",
+      "sourceLabel": "2024实验考-第三场",
+      "type": "PROGRAMMING",
+      "title": "矩阵唯一内部素数与八邻域和",
+      "description": "[据 CC98 历年回忆整理]\n\n输入一个 `n*n` 整数矩阵。题目保证矩阵中存在唯一一个素数，并且该素数位于非边界位置，所有元素都大于 2。\n\n输出该素数的行号、列号和数值。行号与列号从 0 开始，格式为 `(行,列):值`。随后输出该素数周围八个相邻元素的和。\n\n### 输入格式\n\n第一行输入正整数 `n`。随后输入 `n` 行，每行包含 `n` 个整数。\n\n### 输出格式\n\n第一行输出 `(行,列):值`。\n\n第二行输出八邻域元素之和。",
+      "chapterId": 5,
+      "tags": [
+        "矩阵",
+        "素数判断",
+        "八邻域"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "4\n4 4 4 4\n4 4 4 4\n4 4 37 4\n4 4 4 4\n",
+          "expectedOutput": "(2,2):37\n32\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 3 阶矩阵",
+          "input": "3\n4 4 4\n4 5 4\n4 4 4\n",
+          "expectedOutput": "(1,1):5\n32\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "def is_prime(number):\n    if number < 2:\n        return False\n    divisor = 2\n    while divisor * divisor <= number:\n        if number % divisor == 0:\n            return False\n        divisor += 1\n    return True\n\nn = int(input())\nmatrix = []\nfor i in range(n):\n    matrix.append(list(map(int, input().split())))\nrow_index = 0\ncolumn_index = 0\nprime_value = 0\nfor i in range(1, n - 1):\n    for j in range(1, n - 1):\n        if is_prime(matrix[i][j]):\n            row_index = i\n            column_index = j\n            prime_value = matrix[i][j]\ntotal = 0\nfor i in range(row_index - 1, row_index + 2):\n    for j in range(column_index - 1, column_index + 2):\n        total += matrix[i][j]\ntotal -= prime_value\nprint(\"({},{}):{}\".format(row_index, column_index, prime_value))\nprint(total)",
+      "explanation": "只扫描内部位置判断唯一素数，再遍历其 3×3 邻域并减去中心值。",
+      "answerSource": "verified_by_python",
+      "examGroup": "mapping"
+    },
+    {
+      "id": "cc98-code-009",
+      "sourceId": "cc98_exp_adapted",
+      "sourceLabel": "2019模拟考-3",
+      "type": "PROGRAMMING",
+      "title": "边框与内部填充方阵",
+      "description": "[据 CC98 历年上机样卷整理]\n\n输入方阵阶数 `n` 和边框数字 `digit`。输出一个 `n*n` 方阵，边界上的元素全部为 `digit`，内部元素全部为 `digit-1`。\n\n### 输入格式\n\n一行输入两个整数 `n` 和 `digit`，中间用空格分隔。\n\n### 输出格式\n\n输出方阵，每行元素之间用一个空格分隔。",
+      "chapterId": 5,
+      "tags": [
+        "二维列表",
+        "矩阵",
+        "条件判断"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "4 2\n",
+          "expectedOutput": "2 2 2 2\n2 1 1 2\n2 1 1 2\n2 2 2 2\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 最小阶数",
+          "input": "3 9\n",
+          "expectedOutput": "9 9 9\n9 8 9\n9 9 9\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "n, digit = map(int, input().split())\nfor i in range(n):\n    row = []\n    for j in range(n):\n        if i == 0 or i == n - 1 or j == 0 or j == n - 1:\n            row.append(digit)\n        else:\n            row.append(digit - 1)\n    print(\" \".join(map(str, row)))",
+      "explanation": "边界位置使用 `digit`，其余位置使用 `digit-1`，按行构造并输出。",
+      "answerSource": "verified_by_python",
+      "examGroup": "mapping"
+    },
+    {
+      "id": "cc98-code-010",
+      "sourceId": "cc98_exp_adapted",
+      "sourceLabel": "2019模拟考-4",
+      "type": "PROGRAMMING",
+      "title": "列表元素个数的倒序加权和",
+      "description": "[据 CC98 历年上机样卷整理]\n\n输入一个嵌套列表，嵌套层次不超过 10。按元素所在层次计算加权个数。\n\n最外层元素每个计 10 个，第二层元素每个计 9 个，第三层元素每个计 8 个，依次递减，到第十层每个计 1 个。嵌套列表本身继续向下一层展开，不把列表对象本身计入结果。\n\n例如 `[1, 2, [3, 4, [5, 6], 7], 8]` 的结果是 `73`。\n\n### 输入格式\n\n输入一行 Python 列表字面量形式的嵌套列表。\n\n### 输出格式\n\n输出加权元素个数和。",
+      "chapterId": 6,
+      "tags": [
+        "递归",
+        "嵌套列表",
+        "加权计数"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "[1, 2, [3, 4, [5, 6], 7], 8]\n",
+          "expectedOutput": "73\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 单元素",
+          "input": "[1]\n",
+          "expectedOutput": "10\n",
+          "source": "boundary"
+        },
+        {
+          "name": "边界测试 空列表",
+          "input": "[]\n",
+          "expectedOutput": "0\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "def weighted_count(items, depth):\n    total = 0\n    for item in items:\n        if type(item) == list:\n            total += weighted_count(item, depth + 1)\n        else:\n            total += 11 - depth\n    return total\n\ndata = eval(input())\nprint(weighted_count(data, 1))",
+      "explanation": "递归下钻时层数加 1，普通元素的权重为 `11-层数`，列表对象本身不计数。",
+      "answerSource": "verified_by_python",
+      "examGroup": "mapping"
+    },
+    {
+      "id": "cc98-code-011",
+      "sourceId": "cc98_exp_adapted",
+      "sourceLabel": "PTA精选实验题",
+      "type": "PROGRAMMING",
+      "title": "字符串最大字符及其最右下标",
+      "description": "输入一行字符串，找出其中按字符编码比较最大的字符，并输出该字符以及它在原字符串中出现的最大下标。\n\n### 输入格式\n\n输入一行非空字符串。\n\n### 输出格式\n\n输出最大字符、三个空格和该字符的最大下标。",
+      "chapterId": 4,
+      "tags": [
+        "字符串",
+        "最值",
+        "下标"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "Hello Python\n",
+          "expectedOutput": "y   7\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 全部相同",
+          "input": "AAAA\n",
+          "expectedOutput": "A   3\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "text = input()\nlargest = max(text)\nlast_index = 0\nfor i in range(len(text)):\n    if text[i] == largest:\n        last_index = i\nprint(\"{}   {}\".format(largest, last_index))",
+      "explanation": "先求字符最大值，再从左到右更新匹配下标，因此最后保留的是最右侧出现位置。",
+      "answerSource": "verified_by_python",
+      "examGroup": "basic"
+    },
+    {
+      "id": "cc98-code-012",
+      "sourceId": "cc98_exp_past",
+      "sourceLabel": "2023实验样卷",
+      "type": "PROGRAMMING",
+      "title": "逆时针蛇形矩阵",
+      "description": "[据 CC98 2023 实验样卷整理]\n\n输入正整数 `n`，构造一个 `n*n` 方阵。数字从左上角的 1 开始，按向下、向右、向上、向左的逆时针螺旋方向依次填入，直到填完 `1` 到 `n*n`。\n\n### 输入格式\n\n输入一个正整数 `n`。\n\n### 输出格式\n\n输出方阵，每行 `n` 个数字，每个数字占 4 个字符宽度，右对齐。",
+      "chapterId": 5,
+      "tags": [
+        "二维列表",
+        "矩阵",
+        "螺旋遍历"
+      ],
+      "testCases": [
+        {
+          "name": "样例 1",
+          "input": "5\n",
+          "expectedOutput": "   1  16  15  14  13\n   2  17  24  23  12\n   3  18  25  22  11\n   4  19  20  21  10\n   5   6   7   8   9\n",
+          "source": "sample"
+        },
+        {
+          "name": "边界测试 单阶",
+          "input": "1\n",
+          "expectedOutput": "   1\n",
+          "source": "boundary"
+        },
+        {
+          "name": "边界测试 双阶",
+          "input": "2\n",
+          "expectedOutput": "   1   4\n   2   3\n",
+          "source": "boundary"
+        }
+      ],
+      "starterCode": "",
+      "referenceSolution": "n = int(input())\nmatrix = [[0 for j in range(n)] for i in range(n)]\ntop = 0\nbottom = n - 1\nleft = 0\nright = n - 1\nvalue = 1\nwhile top <= bottom and left <= right:\n    for i in range(top, bottom + 1):\n        matrix[i][left] = value\n        value += 1\n    left += 1\n    for j in range(left, right + 1):\n        matrix[bottom][j] = value\n        value += 1\n    bottom -= 1\n    if left <= right:\n        for i in range(bottom, top - 1, -1):\n            matrix[i][right] = value\n            value += 1\n        right -= 1\n    if top <= bottom:\n        for j in range(right, left - 1, -1):\n            matrix[top][j] = value\n            value += 1\n        top += 1\nfor row in matrix:\n    print(\"\".join(\"{:4d}\".format(item) for item in row))",
+      "explanation": "维护上下左右四个边界，按左列、下行、右列、上行的顺序逐圈填充，并在每一步填充后收缩边界。",
+      "answerSource": "verified_by_python",
+      "examGroup": "sequence"
+    }
+  ]
+}

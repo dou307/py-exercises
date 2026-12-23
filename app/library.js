@@ -9,15 +9,21 @@ export function listView(route,id){
     const chapter=state.chapters.find(c=>c.id===+id);if(!chapter)return listView(route);
     title=`第 ${id} 章　${chapter.name}`;base=base.filter(q=>q.chapterId===+id)
   }else if(route==='source'){
-    source=state.sources.find(s=>s.id===id)||state.sources[0];const book=source.id==='book';
-    title=book?'浙大版《Python 程序设计》':'本学期 PTA 原卷';
-    head=`<div class="row pills"><a class="${!book?'active':''}" href="#/source/s1">本学期 16 套</a><a class="${book?'active':''}" href="#/source/book">浙大版 95 题</a></div>`;
+    source=state.sources.find(s=>s.id===id)||state.sources[0];
+    const book=source.id==='book',cc98=source.id.startsWith('cc98_');
+    const cc98Sources=state.sources.filter(s=>s.id.startsWith('cc98_'));
+    const cc98Count=cc98Sources.reduce((n,s)=>n+s.entries.length,0);
+    const termSources=state.sources.filter(s=>/^s\d+$/.test(s.id));
+    title=book?'浙大版《Python 程序设计》':cc98?`CC98 历年真题 · ${source.name}`:'本学期 PTA 原卷';
+    head=`<div class="row pills"><a class="${!book&&!cc98?'active':''}" href="#/source/s1">本学期 16 套</a><a class="${book?'active':''}" href="#/source/book">浙大版 95 题</a>${cc98Sources.length?`<a class="${cc98?'active':''}" href="#/source/${cc98Sources[0].id}">CC98 历年真题 (${cc98Count})</a>`:''}</div>`;
     base=source.entries.map(en=>state.byId[en.id]);
     if(book){
       const tags=[...new Set(base.flatMap(q=>q.tags))].sort();
       extra=`<div class="row"><select id="bookChapter"><option value="">全部教材章节</option>${Array.from({length:7},(_,i)=>`<option value="${i+1}">第 ${i+1} 章</option>`).join('')}</select><select id="tags"><option value="">全部考点</option>${tags.map(t=>`<option>${esc(t)}</option>`).join('')}</select></div>`
+    }else if(cc98){
+      extra=`<select id="paper">${[['理论真题与平行班',s=>!s.id.includes('_exp_')],['历年实验与编程',s=>s.id.includes('_exp_')]].map(([name,fn])=>`<optgroup label="${name}">${cc98Sources.filter(fn).map(s=>`<option value="${s.id}" ${source===s?'selected':''}>${esc(s.name)} · ${s.entries.length} 题</option>`).join('')}</optgroup>`).join('')}</select>`
     }else{
-      extra=`<select id="paper">${['周次练习','阶段测','Bonus'].map((name,i)=>`<optgroup label="${name}">${state.sources.slice(0,16).filter(s=>(s.name.startsWith('阶段')?1:s.name==='Bonus'?2:0)===i).map(s=>`<option value="${s.id}" ${source===s?'selected':''}>${esc(s.name)} · ${s.entries.length} 题</option>`).join('')}</optgroup>`).join('')}</select>`
+      extra=`<select id="paper">${['周次练习','阶段测','Bonus'].map((name,i)=>`<optgroup label="${name}">${termSources.filter(s=>(s.name.startsWith('阶段')?1:s.name==='Bonus'?2:0)===i).map(s=>`<option value="${s.id}" ${source===s?'selected':''}>${esc(s.name)} · ${s.entries.length} 题</option>`).join('')}</optgroup>`).join('')}</select>`
     }
   }else{
     title='错题与收藏';id=id||'history';head=`<div class="row pills">${[['history','PTA 历史错题 (18)'],['local','本站错题本'],['star','收藏夹']].map(([v,n])=>`<a class="${v===id?'active':''}" href="#/wrong/${v}">${n}</a>`).join('')}</div>`;
