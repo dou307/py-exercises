@@ -57,6 +57,10 @@ SUFFIX = {'1.13':'assert c==6 and type(c)==int','5.13':'print(y)','6.3':'assert 
 '11.23':'print(t)','11.26':'print(d)','15.0':r"assert open('list.txt').read()=='苹果\n香蕉\n橙子\n'",'15.2':r"assert lines==['a\n','b']",'15.8':"assert open('cjback.txt').read()=='中文'"}
 STDIN={'1.17':'25','1.20':'3\n2\n3','5.15':'8\n-3','6.17':'20\n12','7.17':'a1b22a1','11.33':'browse purchase browse cart','cc98-th-041':'10'}
 
+_SR_HINTS = json.loads(Path(__file__).with_name('sr_stage4_bank.json').read_text('utf8')).get('verify_hints', {})
+for _name, _target in (('CHECKS', CHECKS), ('EXPECT', EXPECT), ('ERRORS', ERRORS), ('PREFIX', PREFIX), ('SUFFIX', SUFFIX), ('STDIN', STDIN)):
+    _target.update(_SR_HINTS.get(_name, {}))
+
 
 def check(q):
     k=q['key']

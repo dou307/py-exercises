@@ -12,10 +12,10 @@ export function listView(route,id){
     source=state.sources.find(s=>s.id===id)||state.sources[0];
     const book=source.id==='book',cc98=source.id.startsWith('cc98_');
     const cc98Sources=state.sources.filter(s=>s.id.startsWith('cc98_'));
-    const cc98Count=cc98Sources.reduce((n,s)=>n+s.entries.length,0);
+    const cc98Count=new Set(cc98Sources.flatMap(s=>s.entries.map(e=>e.id))).size;
     const termSources=state.sources.filter(s=>/^s\d+$/.test(s.id));
-    title=book?'浙大版《Python 程序设计》':cc98?`CC98 历年真题 · ${source.name}`:'本学期 PTA 原卷';
-    head=`<div class="row pills"><a class="${!book&&!cc98?'active':''}" href="#/source/s1">本学期 16 套</a><a class="${book?'active':''}" href="#/source/book">浙大版 95 题</a>${cc98Sources.length?`<a class="${cc98?'active':''}" href="#/source/${cc98Sources[0].id}">CC98 历年真题 (${cc98Count})</a>`:''}</div>`;
+    title=book?'浙大版《Python 程序设计》':cc98?`历年真题 · ${source.name}`:'本学期 PTA 原卷';
+    head=`<div class="row pills"><a class="${!book&&!cc98?'active':''}" href="#/source/s1">本学期 16 套</a><a class="${book?'active':''}" href="#/source/book">浙大版 95 题</a>${cc98Sources.length?`<a class="${cc98?'active':''}" href="#/source/${cc98Sources[0].id}">CC98 与沈睿真题 (${cc98Count})</a>`:''}</div>`;
     base=source.entries.map(en=>state.byId[en.id]);
     if(book){
       const tags=[...new Set(base.flatMap(q=>q.tags))].sort();

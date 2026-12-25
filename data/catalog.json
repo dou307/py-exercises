@@ -3327,6 +3327,302 @@
           "originalId": "cc98-code-011"
         }
       ]
+    },
+    {
+      "id": "cc98_sr_s4_theory",
+      "name": "沈睿历年阶段测四·理论",
+      "fullName": "沈睿老师 2024–2026 历年阶段测四理论真题全集（去重）",
+      "entries": [
+        {
+          "id": "cc98-th-004",
+          "label": "判断 1",
+          "score": 1,
+          "originalId": "cc98-th-004"
+        },
+        {
+          "id": "sr-s4-t01",
+          "label": "判断 2",
+          "score": 2,
+          "originalId": "sr-s4-t01"
+        },
+        {
+          "id": "py-2122132004606095361",
+          "label": "判断 3",
+          "score": 1,
+          "originalId": "py-2122132004606095361"
+        },
+        {
+          "id": "sr-s4-t02",
+          "label": "判断 4",
+          "score": 2,
+          "originalId": "sr-s4-t02"
+        },
+        {
+          "id": "sr-s4-t03",
+          "label": "判断 5",
+          "score": 2,
+          "originalId": "sr-s4-t03"
+        },
+        {
+          "id": "py-2119693331844902921",
+          "label": "判断 6",
+          "score": 1,
+          "originalId": "py-2119693331844902921"
+        },
+        {
+          "id": "sr-s4-t04",
+          "label": "判断 7",
+          "score": 2,
+          "originalId": "sr-s4-t04"
+        },
+        {
+          "id": "sr-s4-t05",
+          "label": "判断 8",
+          "score": 2,
+          "originalId": "sr-s4-t05"
+        },
+        {
+          "id": "py-2126981588882665472",
+          "label": "判断 9",
+          "score": 1,
+          "originalId": "py-2126981588882665472"
+        },
+        {
+          "id": "sr-s4-t06",
+          "label": "判断 10",
+          "score": 2,
+          "originalId": "sr-s4-t06"
+        },
+        {
+          "id": "sr-s4-t07",
+          "label": "判断 11",
+          "score": 2,
+          "originalId": "sr-s4-t07"
+        },
+        {
+          "id": "sr-s4-t08",
+          "label": "判断 12",
+          "score": 2,
+          "originalId": "sr-s4-t08"
+        },
+        {
+          "id": "sr-s4-t09",
+          "label": "判断 13",
+          "score": 2,
+          "originalId": "sr-s4-t09"
+        },
+        {
+          "id": "py-2126981588882665474",
+          "label": "判断 14",
+          "score": 1,
+          "originalId": "py-2126981588882665474"
+        },
+        {
+          "id": "sr-s4-t20",
+          "label": "单选 1",
+          "score": 2,
+          "originalId": "sr-s4-t20"
+        },
+        {
+          "id": "sr-s4-t21",
+          "label": "单选 2",
+          "score": 2,
+          "originalId": "sr-s4-t21"
+        },
+        {
+          "id": "sr-s4-t10",
+          "label": "单选 3",
+          "score": 2,
+          "originalId": "sr-s4-t10"
+        },
+        {
+          "id": "sr-s4-t22",
+          "label": "单选 4",
+          "score": 2,
+          "originalId": "sr-s4-t22"
+        },
+        {
+          "id": "py-2126981588882665488",
+          "label": "单选 5",
+          "score": 2,
+          "originalId": "py-2126981588882665488"
+        },
+        {
+          "id": "sr-s4-t11",
+          "label": "单选 6",
+          "score": 2,
+          "originalId": "sr-s4-t11"
+        },
+        {
+          "id": "sr-s4-t12",
+          "label": "单选 7",
+          "score": 2,
+          "originalId": "sr-s4-t12"
+        },
+        {
+          "id": "sr-s4-t13",
+          "label": "单选 8",
+          "score": 2,
+          "originalId": "sr-s4-t13"
+        },
+        {
+          "id": "sr-s4-t14",
+          "label": "单选 9",
+          "score": 2,
+          "originalId": "sr-s4-t14"
+        },
+        {
+          "id": "sr-s4-t15",
+          "label": "单选 10",
+          "score": 2,
+          "originalId": "sr-s4-t15"
+        },
+        {
+          "id": "sr-s4-t16",
+          "label": "单选 11",
+          "score": 2,
+          "originalId": "sr-s4-t16"
+        },
+        {
+          "id": "sr-s4-t23",
+          "label": "单选 12",
+          "score": 2,
+          "originalId": "sr-s4-t23"
+        },
+        {
+          "id": "sr-s4-t17",
+          "label": "单选 13",
+          "score": 2,
+          "originalId": "sr-s4-t17"
+        },
+        {
+          "id": "sr-s4-t24",
+          "label": "单选 14",
+          "score": 2,
+          "originalId": "sr-s4-t24"
+        },
+        {
+          "id": "sr-s4-t18",
+          "label": "单选 15",
+          "score": 2,
+          "originalId": "sr-s4-t18"
+        },
+        {
+          "id": "sr-s4-t19",
+          "label": "单选 16",
+          "score": 2,
+          "originalId": "sr-s4-t19"
+        },
+        {
+          "id": "py-2132825868359532559",
+          "label": "单选 17",
+          "score": 2,
+          "originalId": "py-2132825868359532559"
+        },
+        {
+          "id": "sr-s4-t25",
+          "label": "单选 18",
+          "score": 2,
+          "originalId": "sr-s4-t25"
+        },
+        {
+          "id": "sr-s4-t26",
+          "label": "填空 1",
+          "score": 2,
+          "originalId": "sr-s4-t26"
+        },
+        {
+          "id": "sr-s4-t27",
+          "label": "填空 2",
+          "score": 2,
+          "originalId": "sr-s4-t27"
+        },
+        {
+          "id": "py-2122132004606095377",
+          "label": "填空 3",
+          "score": 2,
+          "originalId": "py-2122132004606095377"
+        },
+        {
+          "id": "sr-s4-t28",
+          "label": "填空 4",
+          "score": 2,
+          "originalId": "sr-s4-t28"
+        },
+        {
+          "id": "sr-s4-t29",
+          "label": "填空 5",
+          "score": 2,
+          "originalId": "sr-s4-t29"
+        },
+        {
+          "id": "sr-s4-t30",
+          "label": "选填 1",
+          "score": 2,
+          "originalId": "sr-s4-t30"
+        },
+        {
+          "id": "sr-s4-t31",
+          "label": "选填 2",
+          "score": 2,
+          "originalId": "sr-s4-t31"
+        },
+        {
+          "id": "sr-s4-t32",
+          "label": "选填 3",
+          "score": 2,
+          "originalId": "sr-s4-t32"
+        },
+        {
+          "id": "sr-s4-t33",
+          "label": "选填 4",
+          "score": 2,
+          "originalId": "sr-s4-t33"
+        },
+        {
+          "id": "sr-s4-t34",
+          "label": "选填 5",
+          "score": 2,
+          "originalId": "sr-s4-t34"
+        }
+      ]
+    },
+    {
+      "id": "cc98_exp_sr_s4",
+      "name": "沈睿历年阶段测四·实验",
+      "fullName": "沈睿老师 2024–2026 历年阶段测四实验编程真题全集",
+      "entries": [
+        {
+          "id": "sr-s4-c01",
+          "label": "编程 1",
+          "score": 10,
+          "originalId": "sr-s4-c01"
+        },
+        {
+          "id": "sr-s4-c02",
+          "label": "编程 2",
+          "score": 10,
+          "originalId": "sr-s4-c02"
+        },
+        {
+          "id": "sr-s4-c03",
+          "label": "编程 3",
+          "score": 10,
+          "originalId": "sr-s4-c03"
+        },
+        {
+          "id": "sr-s4-c04",
+          "label": "编程 4",
+          "score": 10,
+          "originalId": "sr-s4-c04"
+        },
+        {
+          "id": "py-2132825868363726849",
+          "label": "编程 5",
+          "score": 12,
+          "originalId": "py-2132825868363726849"
+        }
+      ]
     }
   ]
 }

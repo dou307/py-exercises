@@ -9,7 +9,7 @@ function theory(q,historyCard){
   const options=q.type==='TRUE_OR_FALSE'?['正确','错误']:q.choices;
   const keys=q.type==='TRUE_OR_FALSE'?['TRUE','FALSE']:options.map((_,i)=>String.fromCharCode(65+i));
   const pool=Object.entries(q.blankChoices||{});
-  const stem=pool.length?q.description.split('可在下面八个')[0]:q.description;
+  const stem=pool.length?q.description.split(/可在下面[八九\d]+个/)[0]:q.description;
   const md=s=>renderObsidianMarkdown(s.replaceAll('\\*','*').replaceAll('\\[','[').replaceAll('\\]',']')).html;
   const renderOpt=s=>s.includes('```')?`<pre><code>${esc(s.trim().replace(/^```[^\n]*\n/,'').replace(/\n```$/,''))}</code></pre>`:s.startsWith('$')?md(s):`<span class="optionText">${esc(s.trim().replace(/^`|`$/g,''))}</span>`;
   $('#body').innerHTML=`<article class="panel theory"><div class="row tags"><span class="chip">${types[q.type]}</span>${e?'':q.tags.map(t=>`<span class="violet">${esc(t)}</span>`).join('')}</div><div class="stem">${md(stem)}</div>

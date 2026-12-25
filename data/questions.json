@@ -4696,7 +4696,8 @@
     "title": "列表的sort ____ 方法会返回一个新的排序后的列表。",
     "description": "列表的sort()方法会返回一个新的排序后的列表。  \n\n",
     "sources": [
-      "第七周练习 1-20"
+      "第七周练习 1-20",
+      "沈睿历年阶段测四·理论 判断 6"
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
@@ -5325,7 +5326,8 @@
     "description": "len(set(\\[0,4,5,6,0,7,8\\]))的结果是7。  ",
     "sources": [
       "练习8 1-2",
-      "阶段测三理论 1-2"
+      "阶段测三理论 1-2",
+      "沈睿历年阶段测四·理论 判断 3"
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
@@ -5679,7 +5681,8 @@
     "description": "下面程序的输出结果是【1】 。\n```\ndic1 = {\"姓名\": \"xiaoming\", \"年龄\": 27} \ndic2 = {\"性别\": \"male\",\"年龄\": 30} \ndic3 = {k:v for d in [dic1, dic2] for k,v in d.items()} \nprint(dic3[\"年龄\"])\n```\n\n\n",
     "sources": [
       "练习8 4-3",
-      "阶段测三理论 4-3"
+      "阶段测三理论 4-3",
+      "沈睿历年阶段测四·理论 填空 3"
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
@@ -5907,7 +5910,8 @@
     "title": "dict={[1,2,3]:\"user\"}不能创建一个字典。",
     "description": "dict={[1,2,3]:\"user\"}不能创建一个字典。  ",
     "sources": [
-      "阶段测三理论 1-1"
+      "阶段测三理论 1-1",
+      "沈睿历年阶段测四·理论 判断 9"
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
@@ -5927,7 +5931,8 @@
     "title": "下面程序的输出是`15929494512`。",
     "description": "下面程序的输出是`15929494512`。  \n\n```\ndic1={\"赵洁\" : 15264771766,\"张秀华\" : 13063767486,\"胡桂珍\" : 15146046882,\"龚丽丽\" : 13606379542,\"岳瑜\" : 13611987725}\ndic2={\"王玉兰\" : 15619397270,\"王强\" : 15929494512,\"王桂荣\" : 13794876998,\"邓玉英\" : 18890393268,\"何小红\" : 13292597821}\ndic3=dic1.update(dic2)\nprint(dic3[\"王强\"])\n```",
     "sources": [
-      "阶段测三理论 1-3"
+      "阶段测三理论 1-3",
+      "沈睿历年阶段测四·理论 判断 14"
     ],
     "userHistoryWrong": true,
     "userHistoryStruggled": false,
@@ -6226,7 +6231,8 @@
     "title": "下列程序运行输出结果为_______。",
     "description": "下列程序运行输出结果为_______。\n```python\nm={1:'A','2':'B'}\nprint(m.get(2,-1))\n```",
     "sources": [
-      "阶段测三理论 2-2"
+      "阶段测三理论 2-2",
+      "沈睿历年阶段测四·理论 单选 5"
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
@@ -7470,7 +7476,8 @@
     "title": "文件操作单选困难",
     "description": "以下代码片段用于打开一个只读文件并获取行数。哪个方法最合适？\n\n```python\nwith open(\"data.txt\", \"r\") as file:\n    lines = file.readlines()\nprint(f\"文件行数: {len(___)}\")\n```",
     "sources": [
-      "练习10 2-5"
+      "练习10 2-5",
+      "沈睿历年阶段测四·理论 单选 17"
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
@@ -7606,7 +7613,8 @@
     "description": "请编写程序，对一段英文文本，统计其中所有不同单词的个数，以及词频最大的前10%的单词。\n\n所谓“单词”，是指由不超过80个单词字符组成的连续字符串，但长度超过15的单词将只截取保留前15个单词字符。而合法的“单词字符”为大小写字母、数字和下划线，其它字符均认为是单词分隔符。\n\n### 输入格式:\n\n输入给出一段非空文本，最后以符号`#`结尾。输入保证存在至少10个不同的单词。\n\n### 输出格式:\n\n在第一行中输出文本中所有不同单词的个数。注意“单词”不区分英文大小写，例如“PAT”和“pat”被认为是同一个单词。\n\n随后按照词频递减的顺序，按照`词频:单词`的格式输出词频最大的前10%的单词。若有并列，则按递增字典序输出。\n\n### 输入样例：\n```in\nThis is a test.\n\nThe word \"this\" is the word with the highest frequency.\n\nLonglonglonglongword should be cut off, so is considered as the same as longlonglonglonee.  But this_8 is different than this, and this, and this...#\nthis line should be ignored.\n```\n\n### 输出样例：（注意：虽然单词`the`也出现了4次，但因为我们只要输出前10%（即23个单词中的前2个）单词，而按照字母序，`the`排第3位，所以不输出。）\n```out\n23\n5:this\n4:is\n```\n\n### 感谢武汉理工大学的郭小兵老师修正测试数据！",
     "sources": [
       "练习10 7-1",
-      "浙大版 第7章-1"
+      "浙大版 第7章-1",
+      "沈睿历年阶段测四·实验 编程 5"
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
@@ -10748,7 +10756,8 @@
     "title": "高级语言的执行方式",
     "description": "高级语言程序要被机器执行，只能通过解释器解释执行。",
     "sources": [
-      "2019模拟与历年理论 判断 4"
+      "2019模拟与历年理论 判断 4",
+      "沈睿历年阶段测四·理论 判断 1"
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
@@ -12819,5 +12828,1081 @@
     "explanation": "维护上下左右四个边界，按左列、下行、右列、上行的顺序逐圈填充，并在每一步填充后收缩边界。",
     "answerSource": "verified_by_python",
     "examGroup": "sequence"
+  },
+  {
+    "id": "sr-s4-t01",
+    "key": "sr-s4-t01",
+    "type": "TRUE_OR_FALSE",
+    "title": "第三方模块安装",
+    "description": "第三方模块要先安装才能使用。",
+    "sources": [
+      "沈睿历年阶段测四·理论 判断 2"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 6,
+    "tags": [
+      "模块",
+      "安装"
+    ],
+    "explanation": "第三方模块通常需要先安装到当前 Python 环境中，之后才能导入使用。",
+    "answer": "TRUE",
+    "choices": [],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t02",
+    "key": "sr-s4-t02",
+    "type": "TRUE_OR_FALSE",
+    "title": "字符串大小比较",
+    "description": "字符串可以使用 `max()` 和 `min()` 函数进行比较大小。",
+    "sources": [
+      "沈睿历年阶段测四·理论 判断 4"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 4,
+    "tags": [
+      "字符串",
+      "内置函数"
+    ],
+    "explanation": "字符串可以按字符的 Unicode 编码顺序使用 `max()` 和 `min()` 比较大小。",
+    "answer": "TRUE",
+    "choices": [],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t03",
+    "key": "sr-s4-t03",
+    "type": "TRUE_OR_FALSE",
+    "title": "元组中的可变对象",
+    "description": "对于元组 `t = (1, 2, {3: 4})`，执行 `t[2][0] = 5` 会报错。",
+    "sources": [
+      "沈睿历年阶段测四·理论 判断 5"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 5,
+    "tags": [
+      "元组",
+      "字典",
+      "可变对象"
+    ],
+    "explanation": "元组本身不可变，但其中的字典对象可以修改。执行后字典会增加键值对 `0: 5`。",
+    "answer": "FALSE",
+    "choices": [],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t04",
+    "key": "sr-s4-t04",
+    "type": "TRUE_OR_FALSE",
+    "title": "int 类型转换",
+    "description": "执行 Python 语句 `a=int(\"9\")` 后，此刻变量 `a` 代表的是整数类型的数据。",
+    "sources": [
+      "沈睿历年阶段测四·理论 判断 7"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 2,
+    "tags": [
+      "类型转换",
+      "int"
+    ],
+    "explanation": "`int(\"9\")` 返回整数 `9`，因此变量 `a` 的类型是整数。",
+    "answer": "TRUE",
+    "choices": [],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t05",
+    "key": "sr-s4-t05",
+    "type": "TRUE_OR_FALSE",
+    "title": "dict 关键字参数",
+    "description": "该语句可以正确创建一个字典：`monthdays=dict(Jan=31,Feb=28,Mar=31,Apr=30)`。",
+    "sources": [
+      "沈睿历年阶段测四·理论 判断 8"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 5,
+    "tags": [
+      "字典",
+      "dict"
+    ],
+    "explanation": "`dict()` 可以使用合法标识符形式的关键字参数创建字典。",
+    "answer": "TRUE",
+    "choices": [],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t06",
+    "key": "sr-s4-t06",
+    "type": "TRUE_OR_FALSE",
+    "title": "集合元素的可哈希性",
+    "description": "`{(1,2,[4]),10,'abc'}` 是一个合法的 Python 集合。",
+    "sources": [
+      "沈睿历年阶段测四·理论 判断 10"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 5,
+    "tags": [
+      "集合",
+      "可哈希性",
+      "元组"
+    ],
+    "explanation": "元组 `(1, 2, [4])` 含有列表，整体不可哈希，不能作为集合元素。",
+    "answer": "FALSE",
+    "choices": [],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t07",
+    "key": "sr-s4-t07",
+    "type": "TRUE_OR_FALSE",
+    "title": "实例方法 self 参数",
+    "description": "在 Python 中，实例方法必须包含 `self` 参数。",
+    "sources": [
+      "沈睿历年阶段测四·理论 判断 11"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 8,
+    "tags": [
+      "面向对象",
+      "实例方法",
+      "self"
+    ],
+    "explanation": "课程 PTA 标答为 T：定义实例方法须声明接收实例的首形参，按惯例命名 self，调用时不显式传参。",
+    "answer": "TRUE",
+    "choices": [],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t08",
+    "key": "sr-s4-t08",
+    "type": "TRUE_OR_FALSE",
+    "title": "列表 pop 下标",
+    "description": "执行 `numbers = [1, 2, 3, 2, 4]; numbers.pop(1)` 后，`numbers` 的内容将变成 `[1, 3, 2, 4]`。",
+    "sources": [
+      "沈睿历年阶段测四·理论 判断 12"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 4,
+    "tags": [
+      "列表",
+      "pop"
+    ],
+    "explanation": "`pop(1)` 删除下标 1 的元素 `2`，剩余列表为 `[1, 3, 2, 4]`。",
+    "answer": "TRUE",
+    "choices": [],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t09",
+    "key": "sr-s4-t09",
+    "type": "TRUE_OR_FALSE",
+    "title": "read 函数返回值",
+    "description": "`read` 函数返回的是列表。",
+    "sources": [
+      "沈睿历年阶段测四·理论 判断 13"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 7,
+    "tags": [
+      "文件",
+      "read"
+    ],
+    "explanation": "`read()` 和 `readline()` 返回字符串，`readlines()` 才返回列表。",
+    "answer": "FALSE",
+    "choices": [],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t10",
+    "key": "sr-s4-t10",
+    "type": "MULTIPLE_CHOICE",
+    "title": "负步长切片",
+    "description": "已知 `nums = [1, 2, 3, 4, 5, 6]`，以下哪个切片表达式会返回列表 `[5, 4, 3]`？",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 3"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 4,
+    "tags": [
+      "列表",
+      "切片",
+      "负步长"
+    ],
+    "explanation": "下标 4、3、2 对应元素 5、4、3，负步长切片的终点下标 1 不包含。",
+    "answer": "B",
+    "choices": [
+      "`nums[4:1]`",
+      "`nums[4:1:-1]`",
+      "`nums[5:2:-1]`",
+      "`nums[-1:-4:-1]`"
+    ],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t11",
+    "key": "sr-s4-t11",
+    "type": "MULTIPLE_CHOICE",
+    "title": "真值测试与隐式布尔转换",
+    "description": "输入 `10`，下面程序行号为 2 的语句输出是多少？\n```python\nthe_max = int(input())\nthe_sum = 0\nextra = 0\nfor number in range(1, the_max):\n    if number % 2 and not number % 3:\n        the_sum = the_sum + number\n    else:\n        extra = extra + 1\nprint(the_sum)  # 行号为 2\nprint(extra)    # 行号为 3\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 6"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 3,
+    "tags": [
+      "条件表达式",
+      "布尔转换",
+      "循环"
+    ],
+    "explanation": "在 1 到 9 中，奇数且为 3 的倍数的数是 3 和 9，总和为 12，其他 7 个数进入 else。",
+    "answer": "A",
+    "choices": [
+      "12",
+      "7",
+      "13",
+      "8"
+    ],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t12",
+    "key": "sr-s4-t12",
+    "type": "MULTIPLE_CHOICE",
+    "title": "逻辑短路与非布尔返回值",
+    "description": "在 Python 中，以下哪个表达式的结果不是布尔型？",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 7"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 2,
+    "tags": [
+      "布尔运算",
+      "短路求值"
+    ],
+    "explanation": "C 的左侧为 False，因此返回右侧整数表达式 `2 - 1` 的结果 1，而不是布尔值。",
+    "answer": "C",
+    "choices": [
+      "`100*0 or 4>5`",
+      "`bool(100)`",
+      "`3 > 4 or 2 - 1`",
+      "`not 2`"
+    ],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t13",
+    "key": "sr-s4-t13",
+    "type": "MULTIPLE_CHOICE",
+    "title": "遍历字典",
+    "description": "程序输出什么？\n```python\nfor x in {'a':'b', 'c':'d'}:\n    print(x, end=' ')\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 8"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 5,
+    "tags": [
+      "字典",
+      "循环"
+    ],
+    "explanation": "直接遍历字典时遍历的是键，因此输出 `a c`，末尾带一个空格。",
+    "answer": "B",
+    "choices": [
+      "`a:b c:d`",
+      "`a c`",
+      "`b d`",
+      "以上都不对"
+    ],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t14",
+    "key": "sr-s4-t14",
+    "type": "MULTIPLE_CHOICE",
+    "title": "字典新增键值",
+    "description": "现有 `d = {}`，Python 3 解释器执行 `d['a'] = 'b'` 后 `d` 的结果是：",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 9"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 5,
+    "tags": [
+      "字典",
+      "赋值"
+    ],
+    "explanation": "使用键 `a` 给空字典赋值后，字典中包含键值对 `'a': 'b'`。",
+    "answer": "A",
+    "choices": [
+      "`{'a':'b'}`",
+      "`{a:b}`",
+      "`{'a','b'}`",
+      "报错无法运行"
+    ],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t15",
+    "key": "sr-s4-t15",
+    "type": "MULTIPLE_CHOICE",
+    "title": "Python 语言特性",
+    "description": "以下关于 Python 的描述不正确的是：",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 10"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 1,
+    "tags": [
+      "Python",
+      "语言特性"
+    ],
+    "explanation": "课程题面将 Python 归为解释型程序设计语言，因此 B 的描述不正确。",
+    "answer": "B",
+    "choices": [
+      "Python 适用于深度学习框架开发。",
+      "Python 是一种编译型程序设计语言。",
+      "Python 拥有丰富的 AI 库，如 scikit-learn、Keras，是当前 AI 开发的主流语言。",
+      "Python 可以实现数据分析处理。"
+    ],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t16",
+    "key": "sr-s4-t16",
+    "type": "MULTIPLE_CHOICE",
+    "title": "递归函数 factors",
+    "description": "下面程序的输出是：\n```python\nimport math\ndef factors(x):\n    y = int(math.sqrt(x))\n    for i in range(2, y + 1):\n        if (x % i == 0):\n            print(i, end=' ')\n            factors(x // i)\n            break\n        else:\n            print(x, end=' ')\n    return\nfactors(18)\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 11"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 6,
+    "tags": [
+      "递归",
+      "break",
+      "math"
+    ],
+    "explanation": "对 18 先输出 2 并递归处理 9，处理 9 时先输出 9，再输出 3，最终得到 `2 9 3`。",
+    "answer": "B",
+    "choices": [
+      "`3 2 3`",
+      "`2 9 3`",
+      "`3 6 3`",
+      "`2 3 6`"
+    ],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t17",
+    "key": "sr-s4-t17",
+    "type": "MULTIPLE_CHOICE",
+    "title": "全局与局部变量作用域",
+    "description": "下面程序的输出对应哪个选项？\n```python\nb, c = 2, 4\ndef g_func():\n    b = 1\n    b = b * c\n    d = b\n    print(b, d, end='  ')\ng_func()\nprint(b, c)\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 13"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 6,
+    "tags": [
+      "作用域",
+      "局部变量",
+      "全局变量"
+    ],
+    "explanation": "函数内的 b 是局部变量，使用全局 c 计算得到 4，函数外的全局 b 仍为 2。",
+    "answer": "A",
+    "choices": [
+      "`4 4 2 4`",
+      "`4 4 4 4`",
+      "`4 2 4 4`",
+      "`2 4 2 4`"
+    ],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t18",
+    "key": "sr-s4-t18",
+    "type": "MULTIPLE_CHOICE",
+    "title": "Student 实例属性访问",
+    "description": "以下完整程序中，哪个操作可以正确获取学生 `s1` 的学号？\n```python\nclass Student:\n    def __init__(self, name, student_id):\n        self.name = name\n        self.student_id = student_id\n        self.courses = []\n\n    def enroll(self, course_name):\n        self.courses.append(course_name)\n\n    def display_info(self):\n        print(f\"学生姓名: {self.name}\")\n        print(f\"学号: {self.student_id}\")\n        print(f\"已选课程: {', '.join(self.courses)}\")\n\ns1 = Student(\"张三\", \"2023001\")\ns1.enroll(\"Python程序设计\")\ns1.enroll(\"数据结构\")\ns1.display_info()\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 15"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 8,
+    "tags": [
+      "类",
+      "实例",
+      "属性访问"
+    ],
+    "explanation": "student_id 是实例属性，使用 `s1.student_id` 访问，属性名后不加括号。",
+    "answer": "B",
+    "choices": [
+      "`s1.student_id()`",
+      "`s1.student_id`",
+      "`Student.student_id`",
+      "`s1[\"student_id\"]`"
+    ],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t19",
+    "key": "sr-s4-t19",
+    "type": "MULTIPLE_CHOICE",
+    "title": "异常处理 finally",
+    "description": "执行下面程序时，输出结果对应哪个选项？\n```python\ndef divide_numbers(a, b):\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print(\"错误：除数不能为零！\")\n        return None\n    except TypeError:\n        print(\"错误：操作数类型不匹配！\")\n        return None\n    else:\n        print(f\"计算结果为: {result}\")\n        return result\n    finally:\n        print(\"除法操作完成。\")\ndivide_numbers(10, \"a\")\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 16"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 7,
+    "tags": [
+      "异常",
+      "try-except",
+      "finally"
+    ],
+    "explanation": "发生 TypeError 后进入对应 except 分支，但 finally 始终执行，因此输出两行错误和完成提示。",
+    "answer": "D",
+    "choices": [
+      "错误：操作数类型不匹配！",
+      "错误：除数不能为零！ / 错误：操作数类型不匹配！ / 除法操作完成。",
+      "除法操作完成。",
+      "错误：操作数类型不匹配！ / 除法操作完成。"
+    ],
+    "answerSource": "source_document_verified"
+  },
+  {
+    "id": "sr-s4-t20",
+    "key": "sr-s4-t20",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "素数判断 break",
+    "description": "程序输出结果为【1】。\n```python\nnumber = 25\nisPrime = True\nfor i in range(2, number):\n    if number % i == 0:\n        isPrime = False\n        break\nprint(\"i is\", i, \"isPrime is\", isPrime)\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 1"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 3,
+    "tags": [
+      "循环",
+      "break",
+      "素数判断"
+    ],
+    "explanation": "当 i 等于 5 时 25 能被整除，程序设置 isPrime 为 False 并执行 break。",
+    "answer": [
+      "i is 5 isPrime is False"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 1,
+    "blankChoices": {}
+  },
+  {
+    "id": "sr-s4-t21",
+    "key": "sr-s4-t21",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "猴子吃桃循环",
+    "description": "程序输出结果为【1】。\n```python\nday = 4\nx = 1\nwhile day > 0:\n    x = (x + 1) * 2\n    day -= 1\nprint(x)\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 2"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 3,
+    "tags": [
+      "while",
+      "循环"
+    ],
+    "explanation": "循环四次，x 依次变为 4、10、22、46。",
+    "answer": [
+      "46"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 1,
+    "blankChoices": {}
+  },
+  {
+    "id": "sr-s4-t22",
+    "key": "sr-s4-t22",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "dict.get 缺省值",
+    "description": "程序输出结果为【1】。\n```python\nd = {'a': 1, 'b': 2, 'c': 3}\nprint(d.get('d'))\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 4"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 5,
+    "tags": [
+      "字典",
+      "get"
+    ],
+    "explanation": "键 `'d'` 不存在且没有给出默认值，`get()` 返回 `None`。",
+    "answer": [
+      "None"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 1,
+    "blankChoices": {}
+  },
+  {
+    "id": "sr-s4-t23",
+    "key": "sr-s4-t23",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "递归 factors 的 continue 变体",
+    "description": "程序输出结果（不含末尾空格）为【1】。\n```python\nimport math\ndef factors(x):\n    y = int(math.sqrt(x))\n    for i in range(2, y + 1):\n        if (x % i == 0):\n            print(i, end=' ')\n            factors(x // i)\n            continue\n        else:\n            print(x, end='# ')\n    return\nfactors(10)\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 12"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 6,
+    "tags": [
+      "递归",
+      "continue",
+      "程序输出"
+    ],
+    "explanation": "10 在 i=2 时输出 2 并递归处理 5，递归返回后继续原循环，随后输出 10#。",
+    "answer": [
+      "2 5# 10#"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 1,
+    "blankChoices": {}
+  },
+  {
+    "id": "sr-s4-t24",
+    "key": "sr-s4-t24",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "默认可变参数",
+    "description": "第 1 行输出为【1】，第 2 行输出为【2】。\n```python\nlst = [1]\ndef g_func(a, lst=[]):\n    lst.append(a)\ng_func(10, lst)\nprint(lst)\ng_func(100)\nprint(lst)\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 14"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 6,
+    "tags": [
+      "函数参数",
+      "可变对象",
+      "列表"
+    ],
+    "explanation": "第一次调用显式传入全局列表，第二次调用修改默认列表对象，两者不是同一个列表。",
+    "answer": [
+      "[1, 10]",
+      "[1, 10]"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 2,
+    "blankChoices": {}
+  },
+  {
+    "id": "sr-s4-t25",
+    "key": "sr-s4-t25",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "二进制编码位数",
+    "description": "用二进制对 50 个对象进行编码，至少需要【1】位二进制。",
+    "sources": [
+      "沈睿历年阶段测四·理论 单选 18"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 1,
+    "tags": [
+      "二进制",
+      "编码"
+    ],
+    "explanation": "5 位只能表示 32 个编码，6 位可以表示 64 个编码，因此至少需要 6 位。",
+    "answer": [
+      "6"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 1,
+    "blankChoices": {}
+  },
+  {
+    "id": "sr-s4-t26",
+    "key": "sr-s4-t26",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "一维列表浅拷贝",
+    "description": "程序输出结果为【1】。\n```python\nd1 = [1, 5, 7]\nd2 = d1.copy()\nd1[0] = 6\nprint(d1[0] + d2[0])\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 填空 1"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 4,
+    "tags": [
+      "列表",
+      "copy",
+      "浅拷贝"
+    ],
+    "explanation": "copy() 创建新的外层列表，d2[0] 仍为 1，输出 6+1=7。",
+    "answer": [
+      "7"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 1,
+    "blankChoices": {}
+  },
+  {
+    "id": "sr-s4-t27",
+    "key": "sr-s4-t27",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "嵌套字典浅拷贝",
+    "description": "程序输出结果为【1】。\n```python\nd1 = {'a': [1, 2], 'b': 2}\nd2 = d1.copy()\nd1['a'][0] = 6\nprint(d1['a'][0] + d2['a'][0])\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 填空 2"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 5,
+    "tags": [
+      "字典",
+      "浅拷贝",
+      "嵌套列表"
+    ],
+    "explanation": "浅拷贝共享内层列表，两个表达式都读取到 6，结果为 12。",
+    "answer": [
+      "12"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 1,
+    "blankChoices": {}
+  },
+  {
+    "id": "sr-s4-t28",
+    "key": "sr-s4-t28",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "lambda map sum",
+    "description": "程序输出结果为【1】。\n```python\nfunc = lambda x: x % 3\nnums = [1, 3, 5, 7]\nresult = list(map(lambda y: -y**2 if not func(y) else y, nums))\nprint(sum(result))\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 填空 4"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 6,
+    "tags": [
+      "lambda",
+      "map",
+      "sum"
+    ],
+    "explanation": "结果列表为 `[1, -9, 5, 7]`，总和为 4。",
+    "answer": [
+      "4"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 1,
+    "blankChoices": {}
+  },
+  {
+    "id": "sr-s4-t29",
+    "key": "sr-s4-t29",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "递推列表函数",
+    "description": "程序输出结果为【1】。\n```python\ndef f(n):\n    result = [3, 4]\n    for i in range(n - 2):\n        result.append(result[-2] + result[-1] + 2)\n    return result[-1]\nprint(f(5))\n```",
+    "sources": [
+      "沈睿历年阶段测四·理论 填空 5"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 6,
+    "tags": [
+      "列表",
+      "函数",
+      "递推"
+    ],
+    "explanation": "列表依次追加 9、15、26，f(5) 返回 26。",
+    "answer": [
+      "26"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 1,
+    "blankChoices": {}
+  },
+  {
+    "id": "sr-s4-t30",
+    "key": "sr-s4-t30",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "0 到 9 数字频次统计",
+    "description": "补全程序中的三个空位。输入一行数字后，程序统计 0 到 9 的出现次数。\n```python\na = map(int, input().split())\nm = ____(1)____\nfor x in range(10):\n    m[x] = 0\nfor x in a:\n    m[x] = ____(2)____\nfor k in m:\n    print(m[k], ____(3)____)\n```\n可在下面九个选项中选择正确答案，依次填入空格，填写选项编号，如 A。\n\nA) `{}`　B) `[]`　C) `0`　D) `m[x]+1`　E) `x+1`　F) `x`　G) `end=''`　H) `''`　I) `k`\n\n(1)的答案是：【1】\n(2)的答案是：【2】\n(3)的答案是：【3】",
+    "sources": [
+      "沈睿历年阶段测四·理论 选填 1"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 5,
+    "tags": [
+      "字典",
+      "计数",
+      "程序填空"
+    ],
+    "explanation": "先使用空字典按数字键初始化，再把对应频次加一，输出时使用 end='' 连接结果。",
+    "answer": [
+      "A",
+      "D",
+      "G"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 3,
+    "blankChoices": {
+      "A": "{}",
+      "B": "[]",
+      "C": "0",
+      "D": "m[x]+1",
+      "E": "x+1",
+      "F": "x",
+      "G": "end=''",
+      "H": "''",
+      "I": "k"
+    }
+  },
+  {
+    "id": "sr-s4-t31",
+    "key": "sr-s4-t31",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "count_words 文件词频",
+    "description": "补全程序中的三个空位。\n```python\ndef count_words(____(1)____):\n    word_count = {}\n    with open(infile, \"r\") as file:\n        content = file.read()\n    words = content.split()\n    for word in words:\n        word = word.lower()\n        word_count[word] = ____(2)____\n    with open(outfile, \"w\") as out_file:\n        for word, count in word_count.items():\n            ____(3)____(f\"{word}: {count}\\n\")\ncount_words(\"data.txt\", \"word_count.txt\")\n```\n可在下面八个选项中选择正确答案，依次填入空格，填写选项编号，如 A。\n\nA) `infile, outfile`　B) `\"infile\", \"outfile\"`　C) `data.txt, word_count.txt`　D) `word_count.get(word)+1`\nE) `word_count[word]+1`　F) `word_count.get(word,0)+1`　G) `write`　H) `out_file.write`\n\n(1)的答案是：【1】\n(2)的答案是：【2】\n(3)的答案是：【3】",
+    "sources": [
+      "沈睿历年阶段测四·理论 选填 2"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 7,
+    "tags": [
+      "文件",
+      "字典",
+      "词频统计"
+    ],
+    "explanation": "函数参数应为两个变量名，计数从 0 开始，输出调用文件对象的 write 方法。",
+    "answer": [
+      "A",
+      "F",
+      "H"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 3,
+    "blankChoices": {
+      "A": "infile, outfile",
+      "B": "\"infile\", \"outfile\"",
+      "C": "data.txt, word_count.txt",
+      "D": "word_count.get(word)+1",
+      "E": "word_count[word]+1",
+      "F": "word_count.get(word,0)+1",
+      "G": "write",
+      "H": "out_file.write"
+    }
+  },
+  {
+    "id": "sr-s4-t32",
+    "key": "sr-s4-t32",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "连续乘积边界",
+    "description": "补全程序，使其计算 `1×2×4×8×…×1024`。\n```python\n____(1)____\nwhile ____(2)____:\n    f = f * k\n    ____(3)____\nf = f * k\nprint(f)\n```\n可在下面八个选项中选择正确答案，依次填入空格，填写选项编号，如 A。\n\nA) `f=1; i=0`　B) `k=2`　C) `f=1; k=2`　D) `i=i+1`　E) `k=k*2`　F) `k < 1024`　G) `k<=1024`　H) `k=k+2`\n\n(1)的答案是：【1】\n(2)的答案是：【2】\n(3)的答案是：【3】",
+    "sources": [
+      "沈睿历年阶段测四·理论 选填 3"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 3,
+    "tags": [
+      "循环",
+      "边界",
+      "乘积"
+    ],
+    "explanation": "先初始化 f 和 k，循环乘到 512 并把 k 翻倍，循环外再乘一次 1024。",
+    "answer": [
+      "C",
+      "F",
+      "E"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 3,
+    "blankChoices": {
+      "A": "f=1; i=0",
+      "B": "k=2",
+      "C": "f=1; k=2",
+      "D": "i=i+1",
+      "E": "k=k*2",
+      "F": "k < 1024",
+      "G": "k<=1024",
+      "H": "k=k+2"
+    }
+  },
+  {
+    "id": "sr-s4-t33",
+    "key": "sr-s4-t33",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "人口数据首数字统计",
+    "description": "补全程序中的三个空位，统计人口数据行首数字的百分比。\n```python\npopulationfile = open('populationdata.txt', ____(1)____)\ndigit_counts = {d: 0 for d in \"123456789\"}\ntotal = 0\nfor line in ____(2)____:\n    line = line.strip()\n    if line and ____(3)____:\n        first_digit = line[0]\n        digit_counts[first_digit] += 1\n        total += 1\npercents = sorted([(int(digit), count * 100 / total) for digit, count in digit_counts.items()])\nprint(percents)\n```\n可在下面九个选项中选择正确答案，依次填入空格，填写选项编号，如 A。\n\nA) `digit_counts`　B) `'w'`　C) `digit_count`　D) `line[1].isalpha()`　E) `line[0].isalnum()`\nF) `'a'`　G) `line[0].isdigit()`　H) `'r'`　I) `populationfile`\n\n(1)的答案是：【1】\n(2)的答案是：【2】\n(3)的答案是：【3】",
+    "sources": [
+      "沈睿历年阶段测四·理论 选填 4"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 7,
+    "tags": [
+      "文件",
+      "字典",
+      "百分比统计"
+    ],
+    "explanation": "文件以只读方式打开并遍历，只有非空且首字符为数字的行计入统计。",
+    "answer": [
+      "H",
+      "I",
+      "G"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 3,
+    "blankChoices": {
+      "A": "digit_counts",
+      "B": "'w'",
+      "C": "digit_count",
+      "D": "line[1].isalpha()",
+      "E": "line[0].isalnum()",
+      "F": "'a'",
+      "G": "line[0].isdigit()",
+      "H": "'r'",
+      "I": "populationfile"
+    }
+  },
+  {
+    "id": "sr-s4-t34",
+    "key": "sr-s4-t34",
+    "type": "FILL_IN_THE_BLANK",
+    "title": "twoSum 两数之和",
+    "description": "补全程序中的三个空位。\n```python\nnumbers = [2, 7, 9, 11, 15]\ns = 18\ndef twoSum(____(1)____):\n    dic = {}\n    for i in range(len(num)):\n        if dic.get(____(2)____, None) == None:\n            dic[num[i]] = i\n        else:\n            return (dic[target - num[i]], ____(3)____)\nprint(twoSum(numbers, s))\n```\n可在下面九个选项中选择正确答案，依次填入空格，填写选项编号，如 A。\n\nA) `numbers,s`　B) `num,s`　C) `num,target`　D) `target-i`　E) `target-num[i]`\nF) `num[i]`　G) `i`　H) `target`　I) `num`\n\n(1)的答案是：【1】\n(2)的答案是：【2】\n(3)的答案是：【3】",
+    "sources": [
+      "沈睿历年阶段测四·理论 选填 5"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 6,
+    "tags": [
+      "字典",
+      "函数",
+      "两数之和"
+    ],
+    "explanation": "函数参数名必须和函数体使用的 num、target 一致，查找补数 target-num[i]，返回当前下标 i。",
+    "answer": [
+      "C",
+      "E",
+      "G"
+    ],
+    "choices": [],
+    "answerSource": "source_document_verified",
+    "blanksCount": 3,
+    "blankChoices": {
+      "A": "numbers,s",
+      "B": "num,s",
+      "C": "num,target",
+      "D": "target-i",
+      "E": "target-num[i]",
+      "F": "num[i]",
+      "G": "i",
+      "H": "target",
+      "I": "num"
+    }
+  },
+  {
+    "id": "sr-s4-c01",
+    "key": "sr-s4-c01",
+    "type": "PROGRAMMING",
+    "title": "数列求和",
+    "description": "输入正整数 n，计算数列前 n 项之和，其中第 i 项为\n`a_i = 1 / (2i - 1) - 1 / (2i)`，结果保留 2 位小数输出。\n\n输入格式\n\n输入一个正整数 n。\n\n输出格式\n\n输出数列前 n 项之和，保留 2 位小数。",
+    "sources": [
+      "沈睿历年阶段测四·实验 编程 1"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 3,
+    "tags": [
+      "循环",
+      "数列",
+      "格式化输出"
+    ],
+    "testCases": [
+      {
+        "name": "样例 n=2",
+        "input": "2\n",
+        "expectedOutput": "0.58\n",
+        "source": "sample"
+      },
+      {
+        "name": "边界 n=1",
+        "input": "1\n",
+        "expectedOutput": "0.50\n",
+        "source": "boundary"
+      },
+      {
+        "name": "边界 n=5",
+        "input": "5\n",
+        "expectedOutput": "0.65\n",
+        "source": "boundary"
+      }
+    ],
+    "starterCode": "",
+    "referenceSolution": "n = int(input())\ns = 0\nfor i in range(1, n + 1):\n    s += 1 / (2 * i - 1) - 1 / (2 * i)\nprint(f\"{s:.2f}\")",
+    "explanation": "按题目通项逐项累加，并用两位小数格式输出。",
+    "answerSource": "source_document_verified",
+    "examGroup": "basic"
+  },
+  {
+    "id": "sr-s4-c02",
+    "key": "sr-s4-c02",
+    "type": "PROGRAMMING",
+    "title": "2025c4-求和（向量点积）",
+    "description": "输入两个列表形式的向量 A 和 B，计算对应元素乘积之和。\n当两个向量长度不相等时，输出 `向量长度不匹配`。长度相等时，点积结果保留 1 位小数。\n\n输入格式\n\n分两行输入两个 Python 列表字面量形式的向量。\n\n输出格式\n\n长度相等时输出点积，保留 1 位小数。长度不相等时输出 `向量长度不匹配`。",
+    "sources": [
+      "沈睿历年阶段测四·实验 编程 2"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 4,
+    "tags": [
+      "列表",
+      "循环",
+      "点积"
+    ],
+    "testCases": [
+      {
+        "name": "样例 点积",
+        "input": "[1,2,3]\n[4,5,6]\n",
+        "expectedOutput": "32.0\n",
+        "source": "sample"
+      },
+      {
+        "name": "边界 长度不等",
+        "input": "[1,2]\n[3]\n",
+        "expectedOutput": "向量长度不匹配\n",
+        "source": "boundary"
+      },
+      {
+        "name": "边界 全零",
+        "input": "[0,0]\n[1,2]\n",
+        "expectedOutput": "0.0\n",
+        "source": "boundary"
+      }
+    ],
+    "starterCode": "",
+    "referenceSolution": "a = eval(input())\nb = eval(input())\nif len(a) != len(b):\n    print(\"向量长度不匹配\")\nelse:\n    r = 0\n    for i in range(len(a)):\n        r += a[i] * b[i]\n    print(f\"{r:.1f}\")",
+    "explanation": "先检查长度，再按相同下标累加乘积并格式化为 1 位小数。",
+    "answerSource": "source_document_verified",
+    "examGroup": "basic"
+  },
+  {
+    "id": "sr-s4-c03",
+    "key": "sr-s4-c03",
+    "type": "PROGRAMMING",
+    "title": "字符串字符匹配",
+    "description": "输入阈值 k 以及两个非空等长字符串 a、b，比较两个字符串相同位置上的字符。\n若匹配字符数除以字符串长度后大于或等于 k，输出 `yes`，否则输出 `no`。\n\n输入格式\n\n第一行输入浮点数 k，第二行输入字符串 a，第三行输入字符串 b。两个字符串非空且等长。\n\n输出格式\n\n匹配率达到阈值时输出 `yes`，否则输出 `no`。",
+    "sources": [
+      "沈睿历年阶段测四·实验 编程 3"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 4,
+    "tags": [
+      "字符串",
+      "循环",
+      "匹配率"
+    ],
+    "testCases": [
+      {
+        "name": "样例 匹配率超过阈值",
+        "input": "0.5\nabcd\nabed\n",
+        "expectedOutput": "yes\n",
+        "source": "sample"
+      },
+      {
+        "name": "边界 完全匹配",
+        "input": "1.0\nabc\nabc\n",
+        "expectedOutput": "yes\n",
+        "source": "boundary"
+      },
+      {
+        "name": "边界 未达到阈值",
+        "input": "0.75\nabc\nabd\n",
+        "expectedOutput": "no\n",
+        "source": "boundary"
+      }
+    ],
+    "starterCode": "",
+    "referenceSolution": "k = float(input())\na = input()\nb = input()\nnum = 0\nfor i in range(len(a)):\n    if a[i] == b[i]:\n        num += 1\nif num / len(a) >= k:\n    print(\"yes\")\nelse:\n    print(\"no\")",
+    "explanation": "逐位置统计相同字符数量，再将匹配率与阈值比较。",
+    "answerSource": "source_document_verified",
+    "examGroup": "sequence"
+  },
+  {
+    "id": "sr-s4-c04",
+    "key": "sr-s4-c04",
+    "type": "PROGRAMMING",
+    "title": "2025c4-统计选课人数",
+    "description": "逐行读取学生选课数据，每行包含学生学号和课程号，两者以空格分隔。\n输入 `#` 时结束。统计每门课程的选课人数，并按课程号字典序升序输出。\n\n输入格式\n\n每行输入一个学生学号和课程号，中间用空格分隔。单独输入 `#` 表示结束。\n\n输出格式\n\n每行输出 `课号: 人数`，课程号按字典序升序排列。",
+    "sources": [
+      "沈睿历年阶段测四·实验 编程 4"
+    ],
+    "userHistoryWrong": false,
+    "userHistoryStruggled": false,
+    "chapterId": 5,
+    "tags": [
+      "字典",
+      "流式输入",
+      "排序"
+    ],
+    "testCases": [
+      {
+        "name": "样例 课程统计",
+        "input": "S001 C001\nS002 C002\nS001 C002\nS003 C001\n#\n",
+        "expectedOutput": "C001: 2\nC002: 2\n",
+        "source": "sample"
+      },
+      {
+        "name": "边界 课号排序与重复",
+        "input": "S2 C10\nS1 C2\nS3 C10\n#\n",
+        "expectedOutput": "C10: 2\nC2: 1\n",
+        "source": "boundary"
+      },
+      {
+        "name": "边界 空数据",
+        "input": "#\n",
+        "expectedOutput": "",
+        "source": "boundary"
+      }
+    ],
+    "starterCode": "",
+    "referenceSolution": "counts = {}\nwhile True:\n    line = input().strip()\n    if line == \"#\":\n        break\n    sid, cid = line.split()\n    counts[cid] = counts.get(cid, 0) + 1\nfor cid in sorted(counts.keys()):\n    print(f\"{cid}: {counts[cid]}\")",
+    "explanation": "用课程号作为字典键累计人数，结束后排序课程号并逐行输出。",
+    "answerSource": "source_document_verified",
+    "examGroup": "mapping"
   }
 ]

@@ -41,10 +41,10 @@ class BankTests(unittest.TestCase):
     def test_integrity(self):
         if EXPORT.is_file():
             self.assertEqual(build(),(BANK,CAT))
-        self.assertEqual(len(BANK),463)
-        self.assertEqual(len({q['id'] for q in BANK}),463)
+        self.assertEqual(len(BANK),501)
+        self.assertEqual(len({q['id'] for q in BANK}),501)
         self.assertEqual(set(q['chapterId'] for q in BANK),set(range(1,9)))
-        self.assertEqual(Counter(q['type'] for q in BANK),{'TRUE_OR_FALSE':136,'MULTIPLE_CHOICE':135,'FILL_IN_THE_BLANK':46,'FILL_IN_THE_BLANK_FOR_PROGRAMMING':16,'PROGRAMMING':122,'CODE_COMPLETION':8})
+        self.assertEqual(Counter(q['type'] for q in BANK),{'TRUE_OR_FALSE':145,'MULTIPLE_CHOICE':145,'FILL_IN_THE_BLANK':61,'FILL_IN_THE_BLANK_FOR_PROGRAMMING':16,'PROGRAMMING':126,'CODE_COMPLETION':8})
         for q in BANK:
             self.assertTrue(q['tags'] and q['sources'] and q['description'].strip())
             self.assertNotIn('\ufffd',str(q))
@@ -54,18 +54,20 @@ class BankTests(unittest.TestCase):
                     self.assertEqual(q['blanksCount'],len(q['answer']))
                     for i in range(q['blanksCount']):self.assertIn(f'【{i+1}】',q['description'])
                 if q['choices']:self.assertIn(q['answer'],'ABCD')
-        self.assertEqual({q['key'] for q in BANK if q.get('blankChoices')},{'7.17','11.33','14.20','15.8'})
+        self.assertEqual({q['key'] for q in BANK if q.get('blankChoices')},{'7.17','11.33','14.20','15.8','sr-s4-t30','sr-s4-t31','sr-s4-t32','sr-s4-t33','sr-s4-t34'})
 
     def test_source_views(self):
-        sources=CAT['sources'];self.assertEqual(len(sources),23)
+        sources=CAT['sources'];self.assertEqual(len(sources),25)
         term_sources=[s for s in sources if s['id'].startswith('s') and s['id'][1:].isdigit()]
         book_source=next(s for s in sources if s['id']=='book')
         cc98_sources=[s for s in sources if s['id'].startswith('cc98_')]
-        self.assertEqual((len(term_sources),len(cc98_sources)),(16,6))
+        self.assertEqual((len(term_sources),len(cc98_sources)),(16,8))
+        by_source={s['id']:s for s in sources}
+        self.assertEqual((len(by_source['cc98_sr_s4_theory']['entries']),len(by_source['cc98_exp_sr_s4']['entries'])),(42,5))
         course=[e['id'] for s in term_sources for e in s['entries']]
         book={e['id'] for e in book_source['entries']}
         cc98={e['id'] for s in cc98_sources for e in s['entries']}
-        self.assertEqual((len(course),len(set(course)),len(book),len(set(course)&book),len(cc98)),(327,304,95,16,80))
+        self.assertEqual((len(course),len(set(course)),len(book),len(set(course)&book),len(cc98)),(327,304,95,16,126))
         self.assertEqual(set(course)|book|cc98,{q['id'] for q in BANK})
         self.assertNotEqual(KEYS['9.36']['id'],KEYS['16.43']['id'])
         self.assertEqual(len(KEYS['9.34']['testCases']),3)
@@ -115,7 +117,7 @@ class BankTests(unittest.TestCase):
         self.assertIn('print(acronym(phrase))',KEYS['16.5']['judgeTemplate'])
 
     def test_all_references_and_theory(self):
-        self.assertEqual(verify(BANK),(159,301))
+        self.assertEqual(verify(BANK),(179,313))
 
     def test_diff(self):
         for a,b,term in [('x\r\n','x',''),('x\n\n','x','换行'),('YES','yes','大小写'),('1.0','1','小数位'),('x','input:x','提示语'),('x','x ','空格')]:
@@ -128,7 +130,7 @@ class PagesTests(unittest.TestCase):
         html=(ROOT/'app/index.html').read_text('utf8')
         imports=json.loads(html.split('<script type="importmap">')[1].split('</script>')[0])['imports']
         modules={f'./{p.name}' for p in (ROOT/'app').glob('*.js') if p.name not in ('boot.js','offline.js')}
-        self.assertEqual(imports,{path:path+'?v=20261223-8' for path in modules})
+        self.assertEqual(imports,{path:path+'?v=20261225-1' for path in modules})
         (ROOT/'work').mkdir(exist_ok=True)
         with TemporaryDirectory(dir=ROOT/'work') as tmp,patch('build_pages.ROOT',Path(tmp).resolve()):
             root=Path(tmp)
@@ -271,7 +273,7 @@ class LiveTests(unittest.TestCase):
         r=self.request('/api/python/run',{'code':'while True: pass'});self.assertEqual(r['status'],'TLE');self.assertLess(r['elapsedMs'],6000)
 
     def test_judge(self):
-        for key in ('12.0','14.21','14.22','15.9'):
+        for key in ('12.0','14.21','14.22','15.9','sr-s4-c04'):
             q=KEYS[key];r=self.request('/api/python/judge',{'questionId':q['id'],'code':q['referenceSolution']})
             self.assertEqual(r['verdict'],'AC');self.assertEqual(r['passed'],len(q['testCases']))
         q=KEYS['0.50'];r=self.request('/api/python/judge',{'questionId':q['id'],'code':'print("Welcome! ")','testCases':[]})

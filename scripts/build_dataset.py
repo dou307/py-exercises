@@ -203,54 +203,70 @@ def build():
                 if p['lostPoints']:
                     q['history'].update(wrongAnswer=p['myAnswer'],reason=q['explanation'])
         sources.append(dict(id='book' if i==16 else f's{i+1}',name=NAMES[i],fullName=s['setName'],entries=entries))
-    cc98 = json.loads(Path(__file__).with_name('cc98_bank.json').read_text('utf8'))
-    src_map = {s['id']: dict(id=s['id'], name=s['name'], fullName=s['fullName'], entries=[]) for s in cc98['sources']}
-    for item in cc98['theory']:
-        qid = item['id']
-        assert qid not in by_id, qid
-        sid = item['sourceId']
-        src_obj = src_map[sid]
-        label_text = f"{src_obj['name']} {item['sourceLabel']}"
-        q = dict(
-            id=qid, key=qid, type=item['type'], title=item['title'].strip(),
-            description=item['description'].replace('\r\n', '\n'),
-            sources=[label_text], userHistoryWrong=False, userHistoryStruggled=False,
-            chapterId=int(item['chapterId']), tags=list(item['tags']),
-            explanation=item['explanation'], answer=item['answer'],
-            choices=list(item.get('choices', [])),
-            answerSource=item.get('answerSource', 'cc98_verified'),
-        )
-        if item['type'] in ('FILL_IN_THE_BLANK', 'FILL_IN_THE_BLANK_FOR_PROGRAMMING'):
-            q['blanksCount'] = int(item.get('blanksCount', len(item['answer'])))
-            q['blankChoices'] = dict(item.get('blankChoices', {}))
-        by_id[qid] = q
-        src_obj['entries'].append(dict(id=qid, label=item['sourceLabel'], score=2, originalId=qid))
-    for item in cc98['coding']:
-        qid = item['id']
-        assert qid not in by_id, qid
-        sid = item['sourceId']
-        src_obj = src_map[sid]
-        label_text = f"{src_obj['name']} {item['sourceLabel']}"
-        q = dict(
-            id=qid, key=qid, type=item['type'], title=item['title'].strip(),
-            description=item['description'].replace('\r\n', '\n'),
-            sources=[label_text], userHistoryWrong=False, userHistoryStruggled=False,
-            chapterId=int(item['chapterId']), tags=list(item['tags']),
-            testCases=item['testCases'], starterCode=item.get('starterCode', ''),
-            referenceSolution=item['referenceSolution'],
-            explanation=item['explanation'],
-            answerSource=item.get('answerSource', 'verified_by_python'),
-        )
-        if item.get('judgeTemplate'):
-            q['judgeTemplate'] = item['judgeTemplate']
-        if item.get('examGroup'):
-            q['examGroup'] = item['examGroup']
-        by_id[qid] = q
-        src_obj['entries'].append(dict(id=qid, label=item['sourceLabel'], score=10, originalId=qid))
-    for s in cc98['sources']:
-        sources.append(src_map[s['id']])
+    for extra_name in ('cc98_bank.json', 'sr_stage4_bank.json'):
+        extra = json.loads(Path(__file__).with_name(extra_name).read_text('utf8'))
+        src_map = {s['id']: dict(id=s['id'], name=s['name'], fullName=s['fullName'], entries=[]) for s in extra['sources']}
+        for item in extra['theory']:
+            qid = item['id']
+            assert qid not in by_id, qid
+            sid = item['sourceId']
+            src_obj = src_map[sid]
+            label_text = f"{src_obj['name']} {item['sourceLabel']}"
+            q = dict(
+                id=qid, key=qid, type=item['type'], title=item['title'].strip(),
+                description=item['description'].replace('\r\n', '\n'),
+                sources=[label_text], userHistoryWrong=False, userHistoryStruggled=False,
+                chapterId=int(item['chapterId']), tags=list(item['tags']),
+                explanation=item['explanation'], answer=item['answer'],
+                choices=list(item.get('choices', [])),
+                answerSource=item.get('answerSource', 'cc98_verified'),
+            )
+            if item['type'] in ('FILL_IN_THE_BLANK', 'FILL_IN_THE_BLANK_FOR_PROGRAMMING'):
+                q['blanksCount'] = int(item.get('blanksCount', len(item['answer'])))
+                q['blankChoices'] = dict(item.get('blankChoices', {}))
+            by_id[qid] = q
+            src_obj['entries'].append(dict(id=qid, label=item['sourceLabel'], score=2, originalId=qid))
+        for item in extra['coding']:
+            qid = item['id']
+            assert qid not in by_id, qid
+            sid = item['sourceId']
+            src_obj = src_map[sid]
+            label_text = f"{src_obj['name']} {item['sourceLabel']}"
+            q = dict(
+                id=qid, key=qid, type=item['type'], title=item['title'].strip(),
+                description=item['description'].replace('\r\n', '\n'),
+                sources=[label_text], userHistoryWrong=False, userHistoryStruggled=False,
+                chapterId=int(item['chapterId']), tags=list(item['tags']),
+                testCases=item['testCases'], starterCode=item.get('starterCode', ''),
+                referenceSolution=item['referenceSolution'],
+                explanation=item['explanation'],
+                answerSource=item.get('answerSource', 'verified_by_python'),
+            )
+            if item.get('judgeTemplate'):
+                q['judgeTemplate'] = item['judgeTemplate']
+            if item.get('examGroup'):
+                q['examGroup'] = item['examGroup']
+            by_id[qid] = q
+            src_obj['entries'].append(dict(id=qid, label=item['sourceLabel'], score=10, originalId=qid))
+        for ref in extra.get('refs', []):
+            qid = ref['id']
+            assert qid in by_id, qid
+            sid = ref['sourceId']
+            src_obj = src_map[sid]
+            label_text = f"{src_obj['name']} {ref['sourceLabel']}"
+            if label_text not in by_id[qid]['sources']:
+                by_id[qid]['sources'].append(label_text)
+            src_obj['entries'].append(dict(id=qid, label=ref['sourceLabel'], score=int(ref.get('score', 2)), originalId=qid))
+        label_order = {'判断': 0, '单选': 1, '填空': 2, '选填': 3, '编程': 4}
+        for s in extra['sources']:
+            if extra.get('refs'):
+                src_map[s['id']]['entries'].sort(key=lambda e: (
+                    label_order.get(e['label'].split()[0], 9),
+                    int(re.search(r'\d+', e['label']).group(0)) if re.search(r'\d+', e['label']) else 0,
+                ))
+            sources.append(src_map[s['id']])
     questions = list(by_id.values())
-    assert not notes and len(questions)==463,len(questions)
+    assert not notes and len(questions)==501,len(questions)
     chapters = [dict(id=i+1,name=name,notes=[n+'.md' for n in NOTES[i].split('|')]) for i,name in enumerate(CHAPTERS)]
     return questions,dict(chapters=chapters,sources=sources)
 
