@@ -1,0 +1,30 @@
+{
+  "targetFile": "scripts/cc98_bank.json",
+  "section": "theory",
+  "items": [
+    {
+      "id": "cc98-th-062",
+      "theoryIndex": 61,
+      "afterId": "cc98-th-061",
+      "excludedAt": "2026-12-28",
+      "rule": "教材 8.3–8.5（继承与方法重写）排除",
+      "question": {
+        "id": "cc98-th-062",
+        "sourceId": "cc98_2425_h_selected",
+        "sourceLabel": "判断 3",
+        "type": "TRUE_OR_FALSE",
+        "title": "方法重写",
+        "description": "子类定义与父类同名的方法时，调用该方法通常优先使用子类版本。",
+        "choices": [],
+        "answer": "TRUE",
+        "chapterId": 8,
+        "tags": [
+          "继承",
+          "方法重写"
+        ],
+        "explanation": "子类方法会覆盖继承来的同名方法，这体现了继承中的方法重写。",
+        "answerSource": "cc98_verified"
+      }
+    }
+  ]
+}

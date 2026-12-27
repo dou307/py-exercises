@@ -109,7 +109,7 @@
       "description": "元组对象是可变对象。",
       "choices": [],
       "answer": "FALSE",
-      "chapterId": 3,
+      "chapterId": 4,
       "tags": [
         "元组",
         "可变与不可变"
@@ -160,7 +160,7 @@
       "description": "表达式 `{[1, 2, 3]: 'user'}` 不能创建一个字典。",
       "choices": [],
       "answer": "TRUE",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "字典",
         "可哈希性"
@@ -194,7 +194,7 @@
       "description": "Python 的 `if` 语句头部必须以冒号结束。",
       "choices": [],
       "answer": "TRUE",
-      "chapterId": 4,
+      "chapterId": 3,
       "tags": [
         "条件语句",
         "语法基础"
@@ -238,7 +238,7 @@
         "sys"
       ],
       "answer": "B",
-      "chapterId": 5,
+      "chapterId": 6,
       "tags": [
         "模块",
         "随机数"
@@ -304,7 +304,7 @@
         "m = x if x < y else y"
       ],
       "answer": "D",
-      "chapterId": 4,
+      "chapterId": 3,
       "tags": [
         "条件表达式",
         "表达式求值"
@@ -370,7 +370,7 @@
         "终止程序"
       ],
       "answer": "B",
-      "chapterId": 4,
+      "chapterId": 3,
       "tags": [
         "循环控制",
         "continue"
@@ -392,7 +392,7 @@
         "momthdays = {Jan=31, Feb=28}"
       ],
       "answer": "A",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "字典",
         "构造函数"
@@ -436,7 +436,7 @@
         "TypeError"
       ],
       "answer": "B",
-      "chapterId": 3,
+      "chapterId": 4,
       "tags": [
         "列表",
         "异常类型"
@@ -492,7 +492,7 @@
       "description": "字典的键和值都必须是唯一的。",
       "choices": [],
       "answer": "FALSE",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "字典",
         "键值对"
@@ -509,7 +509,7 @@
       "description": "执行 `a = {}` 后，`type(a)` 的结果是 `dict`。",
       "choices": [],
       "answer": "TRUE",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "字典",
         "类型判断"
@@ -593,7 +593,7 @@
         "total=sum(i for i in range(100))"
       ],
       "answer": "A",
-      "chapterId": 4,
+      "chapterId": 3,
       "tags": [
         "循环",
         "range"
@@ -635,7 +635,7 @@
       ],
       "blanksCount": 1,
       "blankChoices": {},
-      "chapterId": 3,
+      "chapterId": 4,
       "tags": [
         "列表",
         "pop"
@@ -656,7 +656,7 @@
       ],
       "blanksCount": 1,
       "blankChoices": {},
-      "chapterId": 3,
+      "chapterId": 6,
       "tags": [
         "列表推导式",
         "any"
@@ -677,7 +677,7 @@
       ],
       "blanksCount": 1,
       "blankChoices": {},
-      "chapterId": 2,
+      "chapterId": 4,
       "tags": [
         "字符串方法",
         "find"
@@ -719,7 +719,7 @@
       ],
       "blanksCount": 1,
       "blankChoices": {},
-      "chapterId": 3,
+      "chapterId": 4,
       "tags": [
         "字符串切片",
         "负步长"
@@ -740,7 +740,7 @@
       ],
       "blanksCount": 1,
       "blankChoices": {},
-      "chapterId": 2,
+      "chapterId": 4,
       "tags": [
         "列表推导式",
         "输出格式"
@@ -804,7 +804,7 @@
       ],
       "blanksCount": 1,
       "blankChoices": {},
-      "chapterId": 4,
+      "chapterId": 3,
       "tags": [
         "循环控制",
         "continue"
@@ -894,7 +894,7 @@
       "description": "字典中的值可以是任意类型。",
       "choices": [],
       "answer": "TRUE",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "字典",
         "键值对"
@@ -911,7 +911,7 @@
       "description": "`d.update(other)` 返回更新后的字典对象。",
       "choices": [],
       "answer": "FALSE",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "字典方法",
         "update"
@@ -928,7 +928,7 @@
       "description": "对列表使用越界切片不会抛出 IndexError，通常会返回截取到的有效部分。",
       "choices": [],
       "answer": "TRUE",
-      "chapterId": 3,
+      "chapterId": 4,
       "tags": [
         "列表切片",
         "异常边界"
@@ -945,7 +945,7 @@
       "description": "执行 `b = a` 后，修改 `b` 指向的列表会影响 `a`。",
       "choices": [],
       "answer": "TRUE",
-      "chapterId": 3,
+      "chapterId": 4,
       "tags": [
         "列表",
         "别名"
@@ -962,7 +962,7 @@
       "description": "`a.copy()` 会创建一个新的外层列表对象。",
       "choices": [],
       "answer": "TRUE",
-      "chapterId": 3,
+      "chapterId": 4,
       "tags": [
         "列表",
         "浅拷贝"
@@ -984,7 +984,7 @@
         "()"
       ],
       "answer": "A",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "集合",
         "集合字面量"
@@ -1006,7 +1006,7 @@
         "len(s1) < len(s2)"
       ],
       "answer": "C",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "集合",
         "集合关系"
@@ -1028,7 +1028,7 @@
         "s.insert(1)"
       ],
       "answer": "B",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "集合",
         "集合方法"
@@ -1050,7 +1050,7 @@
         "key not dic"
       ],
       "answer": "A",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "字典",
         "in 运算符"
@@ -1072,7 +1072,7 @@
         "下标"
       ],
       "answer": "C",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "字典",
         "循环"
@@ -1094,7 +1094,7 @@
         "-1"
       ],
       "answer": "D",
-      "chapterId": 3,
+      "chapterId": 5,
       "tags": [
         "字典",
         "get"
@@ -1115,7 +1115,7 @@
       ],
       "blanksCount": 1,
       "blankChoices": {},
-      "chapterId": 3,
+      "chapterId": 4,
       "tags": [
         "列表切片"
       ],
@@ -1135,7 +1135,7 @@
       ],
       "blanksCount": 1,
       "blankChoices": {},
-      "chapterId": 3,
+      "chapterId": 4,
       "tags": [
         "列表方法",
         "append"
@@ -1156,7 +1156,7 @@
       ],
       "blanksCount": 1,
       "blankChoices": {},
-      "chapterId": 5,
+      "chapterId": 6,
       "tags": [
         "随机数",
         "randint"
@@ -1179,7 +1179,7 @@
       ],
       "blanksCount": 3,
       "blankChoices": {},
-      "chapterId": 3,
+      "chapterId": 4,
       "tags": [
         "列表",
         "对象身份",
@@ -1202,7 +1202,7 @@
       ],
       "blanksCount": 2,
       "blankChoices": {},
-      "chapterId": 6,
+      "chapterId": 5,
       "tags": [
         "字典",
         "函数",
@@ -1265,23 +1265,6 @@
         "实例"
       ],
       "explanation": "类是对象的模板，同一个类可以实例化出多个相互独立的对象。",
-      "answerSource": "cc98_verified"
-    },
-    {
-      "id": "cc98-th-062",
-      "sourceId": "cc98_2425_h_selected",
-      "sourceLabel": "判断 3",
-      "type": "TRUE_OR_FALSE",
-      "title": "方法重写",
-      "description": "子类定义与父类同名的方法时，调用该方法通常优先使用子类版本。",
-      "choices": [],
-      "answer": "TRUE",
-      "chapterId": 8,
-      "tags": [
-        "继承",
-        "方法重写"
-      ],
-      "explanation": "子类方法会覆盖继承来的同名方法，这体现了继承中的方法重写。",
       "answerSource": "cc98_verified"
     },
     {

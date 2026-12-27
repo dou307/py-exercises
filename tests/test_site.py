@@ -21,6 +21,7 @@ from verify_bank import verify
 
 BANK=json.loads((ROOT/'data/questions.json').read_text('utf8'))
 CAT=json.loads((ROOT/'data/catalog.json').read_text('utf8'))
+ARCHIVE=json.loads((ROOT/'archive/excluded-out-of-scope/excluded_questions.json').read_text('utf8'))
 KEYS={q['key']:q for q in BANK}
 ORIGIN='http://127.0.0.1:8767'
 EXPORT=ROOT.parent/'work/pta/course_sets.json'
@@ -41,10 +42,22 @@ class BankTests(unittest.TestCase):
     def test_integrity(self):
         if EXPORT.is_file():
             self.assertEqual(build(),(BANK,CAT))
-        self.assertEqual(len(BANK),501)
-        self.assertEqual(len({q['id'] for q in BANK}),501)
+        self.assertEqual(len(BANK),500)
+        self.assertEqual(len({q['id'] for q in BANK}),500)
         self.assertEqual(set(q['chapterId'] for q in BANK),set(range(1,9)))
-        self.assertEqual(Counter(q['type'] for q in BANK),{'TRUE_OR_FALSE':145,'MULTIPLE_CHOICE':145,'FILL_IN_THE_BLANK':61,'FILL_IN_THE_BLANK_FOR_PROGRAMMING':16,'PROGRAMMING':126,'CODE_COMPLETION':8})
+        self.assertEqual(Counter(q['type'] for q in BANK),{'TRUE_OR_FALSE':144,'MULTIPLE_CHOICE':145,'FILL_IN_THE_BLANK':61,'FILL_IN_THE_BLANK_FOR_PROGRAMMING':16,'PROGRAMMING':126,'CODE_COMPLETION':8})
+        self.assertFalse(any(q['chapterId'] in (7,8) and q['type'] in CODE for q in BANK))
+        self.assertNotIn('cc98-th-062',{q['id'] for q in BANK})
+        archived=next(item for item in ARCHIVE['items'] if item['id']=='cc98-th-062')
+        self.assertEqual(archived['question']['id'],'cc98-th-062')
+        self.assertEqual(archived['question']['title'],'方法重写')
+        self.assertEqual(archived['theoryIndex'],61)
+        self.assertEqual(archived['afterId'],'cc98-th-061')
+        self.assertEqual(archived['question']['chapterId'],8)
+        self.assertEqual(ARCHIVE['targetFile'],'scripts/cc98_bank.json')
+        notices=[q.get('examNotice') for q in BANK if 'examNotice' in q]
+        self.assertEqual(len(notices),22)
+        self.assertTrue(all(isinstance(notice,str) and notice for notice in notices))
         for q in BANK:
             self.assertTrue(q['tags'] and q['sources'] and q['description'].strip())
             self.assertNotIn('\ufffd',str(q))
@@ -67,7 +80,7 @@ class BankTests(unittest.TestCase):
         course=[e['id'] for s in term_sources for e in s['entries']]
         book={e['id'] for e in book_source['entries']}
         cc98={e['id'] for s in cc98_sources for e in s['entries']}
-        self.assertEqual((len(course),len(set(course)),len(book),len(set(course)&book),len(cc98)),(327,304,95,16,126))
+        self.assertEqual((len(course),len(set(course)),len(book),len(set(course)&book),len(cc98)),(327,304,95,16,125))
         self.assertEqual(set(course)|book|cc98,{q['id'] for q in BANK})
         self.assertNotEqual(KEYS['9.36']['id'],KEYS['16.43']['id'])
         self.assertEqual(len(KEYS['9.34']['testCases']),3)
@@ -130,7 +143,8 @@ class PagesTests(unittest.TestCase):
         html=(ROOT/'app/index.html').read_text('utf8')
         imports=json.loads(html.split('<script type="importmap">')[1].split('</script>')[0])['imports']
         modules={f'./{p.name}' for p in (ROOT/'app').glob('*.js') if p.name not in ('boot.js','offline.js')}
-        self.assertEqual(imports,{path:path+'?v=20261225-1' for path in modules})
+        self.assertEqual(imports,{path:path+'?v=20261228-1' for path in modules})
+        self.assertIn('offline.js?v=20261228-1',(ROOT/'app/boot.js').read_text('utf8'))
         (ROOT/'work').mkdir(exist_ok=True)
         with TemporaryDirectory(dir=ROOT/'work') as tmp,patch('build_pages.ROOT',Path(tmp).resolve()):
             root=Path(tmp)
@@ -147,6 +161,7 @@ class PagesTests(unittest.TestCase):
         dist=build_pages()
         self.assertEqual(dist,ROOT/'dist')
         self.assertEqual({p.name for p in dist.iterdir()},{'index.html','.nojekyll','app','data'})
+        self.assertFalse((dist/'archive').exists())
         self.assertIn('0;url=app/',(dist/'index.html').read_text('utf8'))
         self.assertTrue((dist/'.nojekyll').is_file())
         self.assertFalse((dist/'app/offline.js').exists())
@@ -161,7 +176,7 @@ class PagesTests(unittest.TestCase):
         with TemporaryDirectory(dir=ROOT) as tmp:
             folder=Path(tmp)
             file=folder/'fixture.unknown'
-            for value in (r'Z:\private\file','D:/desk/private','/home/private/data','/Users/private',
+            for value in (r'Z:\private\file','X:/sample-user/private','/home/private/data','/Users/private',
                           'private@example.org','github_pat_private123','ghp_private123',
                           'PTASession=private123','"pta_token":"private123"'):
                 with self.subTest(kind=value[:2]):

@@ -209,6 +209,8 @@ input[type=number]{width:86px}
 .review,.is-warning{border-left-color:var(--warn)}
 .explain p{margin-top:10px}
 .explain code{white-space:pre-wrap}
+.examNotice{margin-top:12px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--warn) 10%,var(--surface));border-left:3px solid var(--warn);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.examNotice b{color:var(--warn)}
 .py-ide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:16px;align-items:start}
 .py-ide .panel{height:calc(100dvh - 204px);min-height:460px;overflow:auto;padding:20px}
 .statement h1{font-size:23px;margin-bottom:14px}

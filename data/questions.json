@@ -7254,7 +7254,8 @@
     "referenceSolution": "def funcos(eps, x):\n    s = 0.0\n    term = 1.0  # 第0项：x^0 / 0! = 1\n    n = 0       # 当前项对应的阶乘基数（0, 2, 4, ...）\n    \n    while abs(term) >= eps:\n        s += term\n        n += 2\n        # 利用上一项递推计算下一项，自动实现正负号交替\n        term = -term * x * x / ((n - 1) * n)\n        \n    return s",
     "answerSource": "pta_accepted",
     "explanation": "从 1 开始，用上一项乘以 −x² 再除以下两个连续整数，绝对值小于 eps 的项不累加。",
-    "textbookChapterId": 6
+    "textbookChapterId": 6,
+    "examNotice": "PTA 函数题仅提交 def 函数定义，不要额外写顶层 input() 或 print()，由裁判程序负责调用与输出。"
   },
   {
     "id": "py-2127305324308742151",
@@ -7291,7 +7292,8 @@
     ],
     "referenceSolution": "def Avg(lst):\n    return [sum(sub) / len(sub) for sub in lst]",
     "answerSource": "pta_accepted",
-    "explanation": "每一行独立求和并除以该行长度，按行返回列表，格式化交给裁判。"
+    "explanation": "每一行独立求和并除以该行长度，按行返回列表，格式化交给裁判。",
+    "examNotice": "PTA 函数题仅提交 def 函数定义，不要额外写顶层 input() 或 print()，由裁判程序负责调用与输出。"
   },
   {
     "id": "py-2127305324308742152",
@@ -7328,7 +7330,8 @@
     ],
     "referenceSolution": "def polyvalue(lst, x):\n    total = 0\n    for i, coeff in enumerate(lst):\n        total += coeff * (x ** i)\n    return total",
     "answerSource": "pta_accepted",
-    "explanation": "第 i 项对应 x 的 i 次幂，按下标遍历系数并累加。"
+    "explanation": "第 i 项对应 x 的 i 次幂，按下标遍历系数并累加。",
+    "examNotice": "PTA 函数题仅提交 def 函数定义，不要额外写顶层 input() 或 print()，由裁判程序负责调用与输出。"
   },
   {
     "id": "py-2127305324308742153",
@@ -7367,7 +7370,8 @@
     "referenceSolution": "def fib(n):\n    a, b = 1, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\ndef PrintFN(m, n):\n    res = []\n    i = 0\n    while True:\n        f = fib(i)\n        if f > n:\n            break\n        if f >= m:\n            res.append(f)\n        i += 1\n    return res",
     "answerSource": "pta_accepted",
     "explanation": "从两个 1 开始迭代，超过右端点时停止，区间端点都计入。",
-    "textbookChapterId": 6
+    "textbookChapterId": 6,
+    "examNotice": "PTA 函数题仅提交 def 函数定义，不要额外写顶层 input() 或 print()，由裁判程序负责调用与输出。"
   },
   {
     "id": "py-2132825868359532554",
@@ -7467,7 +7471,8 @@
       "`file.write()`",
       "`file.close()`"
     ],
-    "answerSource": "verified_by_python"
+    "answerSource": "verified_by_python",
+    "examNotice": "26–27 第 7 章不上机编程，仅在 70 分钟理论卷考 open/with/读写与 try-except-finally 基础读码，不考 seek/tell 与 pandas。"
   },
   {
     "id": "py-2132825868359532559",
@@ -7493,7 +7498,8 @@
       "`file.readlines()`",
       "`file.read()`"
     ],
-    "answerSource": "verified_by_python"
+    "answerSource": "verified_by_python",
+    "examNotice": "26–27 第 7 章不上机编程，仅在 70 分钟理论卷考 open/with/读写与 try-except-finally 基础读码，不考 seek/tell 与 pandas。"
   },
   {
     "id": "py-2132832954711506944",
@@ -7623,7 +7629,7 @@
       "多关键字排序",
       "字符串"
     ],
-    "chapterId": 7,
+    "chapterId": 5,
     "testCases": [
       {
         "name": "样例 1",
@@ -7643,7 +7649,8 @@
     "answerSource": "verified_by_python",
     "explanation": "先按 # 截断，再转小写并提取单词，截取前 15 位后计数。排序键用负频次和单词，取前十分之一。",
     "examGroup": "mapping",
-    "textbookChapterId": 7
+    "textbookChapterId": 7,
+    "examNotice": "属第 1–6 章字典计数与多关键字排序压轴题（非文件读写）；PTA 期末实验 50 分钟 3 题，输出逐字符判分。"
   },
   {
     "id": "py-2132825868363726850",
@@ -7723,7 +7730,8 @@
     "referenceSolution": "def fn(a, n):\n    return sum(int(str(a)*i) for i in range(1,n+1))",
     "answerSource": "verified_by_python",
     "explanation": "以字符串重复构造每一项，转整数后求和并返回。",
-    "textbookChapterId": 6
+    "textbookChapterId": 6,
+    "examNotice": "PTA 函数题仅提交 def 函数定义，不要额外写顶层 input() 或 print()，由裁判程序负责调用与输出。"
   },
   {
     "id": "py-1163035698160459777",
@@ -7761,7 +7769,8 @@
     "referenceSolution": "def prime(p):\n    return p >= 2 and all(p % i for i in range(2, int(p**0.5)+1))\n\ndef PrimeSum(m, n):\n    return sum(i for i in range(m, n+1) if prime(i))",
     "answerSource": "verified_by_python",
     "explanation": "用 prime 筛选闭区间内的素数，区间左端为 1 时要排除 1。",
-    "textbookChapterId": 6
+    "textbookChapterId": 6,
+    "examNotice": "PTA 函数题仅提交 def 函数定义，不要额外写顶层 input() 或 print()，由裁判程序负责调用与输出。"
   },
   {
     "id": "py-1163035698160459778",
@@ -7799,7 +7808,8 @@
     "referenceSolution": "def CountDigit(number, digit):\n    return str(number).count(str(digit))",
     "answerSource": "verified_by_python",
     "explanation": "把整数和目标数字都转为字符串，负号不影响数字出现次数。",
-    "textbookChapterId": 6
+    "textbookChapterId": 6,
+    "examNotice": "PTA 函数题仅提交 def 函数定义，不要额外写顶层 input() 或 print()，由裁判程序负责调用与输出。"
   },
   {
     "id": "py-1163035698160459789",
@@ -7836,7 +7846,8 @@
     "referenceSolution": "def acronym(phrase):\n    return ''.join(w[0].upper() for w in phrase.split())",
     "answerSource": "verified_by_python",
     "explanation": "使用无参数 split 合并连续空白，取每个单词首字母并转大写。",
-    "textbookChapterId": 6
+    "textbookChapterId": 6,
+    "examNotice": "PTA 函数题仅提交 def 函数定义，不要额外写顶层 input() 或 print()，由裁判程序负责调用与输出。"
   },
   {
     "id": "py-1111653039147499521",
@@ -10782,7 +10793,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 4,
     "tags": [
       "元组",
       "可变与不可变"
@@ -10845,7 +10856,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "字典",
       "可哈希性"
@@ -10887,7 +10898,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 4,
+    "chapterId": 3,
     "tags": [
       "条件语句",
       "语法基础"
@@ -10934,7 +10945,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 5,
+    "chapterId": 6,
     "tags": [
       "模块",
       "随机数"
@@ -11012,7 +11023,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 4,
+    "chapterId": 3,
     "tags": [
       "条件表达式",
       "表达式求值"
@@ -11090,7 +11101,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 4,
+    "chapterId": 3,
     "tags": [
       "循环控制",
       "continue"
@@ -11116,7 +11127,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "字典",
       "构造函数"
@@ -11168,7 +11179,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 4,
     "tags": [
       "列表",
       "异常类型"
@@ -11241,7 +11252,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "字典",
       "键值对"
@@ -11262,7 +11273,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "字典",
       "类型判断"
@@ -11357,7 +11368,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 4,
+    "chapterId": 3,
     "tags": [
       "循环",
       "range"
@@ -11408,7 +11419,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 4,
     "tags": [
       "列表",
       "pop"
@@ -11433,7 +11444,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 6,
     "tags": [
       "列表推导式",
       "any"
@@ -11458,7 +11469,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 2,
+    "chapterId": 4,
     "tags": [
       "字符串方法",
       "find"
@@ -11508,7 +11519,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 4,
     "tags": [
       "字符串切片",
       "负步长"
@@ -11533,7 +11544,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 2,
+    "chapterId": 4,
     "tags": [
       "列表推导式",
       "输出格式"
@@ -11609,7 +11620,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 4,
+    "chapterId": 3,
     "tags": [
       "循环控制",
       "continue"
@@ -11719,7 +11730,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "字典",
       "键值对"
@@ -11740,7 +11751,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "字典方法",
       "update"
@@ -11761,7 +11772,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 4,
     "tags": [
       "列表切片",
       "异常边界"
@@ -11782,7 +11793,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 4,
     "tags": [
       "列表",
       "别名"
@@ -11803,7 +11814,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 4,
     "tags": [
       "列表",
       "浅拷贝"
@@ -11811,7 +11822,8 @@
     "explanation": "`copy()` 产生新的外层列表，但其中的嵌套可变对象仍可能共享。",
     "answer": "TRUE",
     "choices": [],
-    "answerSource": "verified_by_python"
+    "answerSource": "verified_by_python",
+    "examNotice": "26–27 考纲不考 deepcopy 具体实现，但必考赋值别名、copy()/切片浅拷贝及嵌套列表共享现象。"
   },
   {
     "id": "cc98-th-048",
@@ -11824,7 +11836,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "集合",
       "集合字面量"
@@ -11850,7 +11862,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "集合",
       "集合关系"
@@ -11876,7 +11888,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "集合",
       "集合方法"
@@ -11902,7 +11914,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "字典",
       "in 运算符"
@@ -11928,7 +11940,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "字典",
       "循环"
@@ -11954,7 +11966,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 5,
     "tags": [
       "字典",
       "get"
@@ -11980,7 +11992,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 4,
     "tags": [
       "列表切片"
     ],
@@ -12004,7 +12016,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 4,
     "tags": [
       "列表方法",
       "append"
@@ -12029,7 +12041,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 5,
+    "chapterId": 6,
     "tags": [
       "随机数",
       "randint"
@@ -12054,7 +12066,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 3,
+    "chapterId": 4,
     "tags": [
       "列表",
       "对象身份",
@@ -12069,7 +12081,8 @@
     "choices": [],
     "answerSource": "verified_by_python",
     "blanksCount": 3,
-    "blankChoices": {}
+    "blankChoices": {},
+    "examNotice": "26–27 考纲不考 deepcopy 具体实现，但必考赋值别名、copy()/切片浅拷贝及嵌套列表共享现象。"
   },
   {
     "id": "cc98-th-058",
@@ -12082,7 +12095,7 @@
     ],
     "userHistoryWrong": false,
     "userHistoryStruggled": false,
-    "chapterId": 6,
+    "chapterId": 5,
     "tags": [
       "字典",
       "函数",
@@ -12162,27 +12175,6 @@
       "实例"
     ],
     "explanation": "类是对象的模板，同一个类可以实例化出多个相互独立的对象。",
-    "answer": "TRUE",
-    "choices": [],
-    "answerSource": "cc98_verified"
-  },
-  {
-    "id": "cc98-th-062",
-    "key": "cc98-th-062",
-    "type": "TRUE_OR_FALSE",
-    "title": "方法重写",
-    "description": "子类定义与父类同名的方法时，调用该方法通常优先使用子类版本。",
-    "sources": [
-      "24-25高阶班精选（考纲内） 判断 3"
-    ],
-    "userHistoryWrong": false,
-    "userHistoryStruggled": false,
-    "chapterId": 8,
-    "tags": [
-      "继承",
-      "方法重写"
-    ],
-    "explanation": "子类方法会覆盖继承来的同名方法，这体现了继承中的方法重写。",
     "answer": "TRUE",
     "choices": [],
     "answerSource": "cc98_verified"
@@ -12848,7 +12840,8 @@
     "explanation": "第三方模块通常需要先安装到当前 Python 环境中，之后才能导入使用。",
     "answer": "TRUE",
     "choices": [],
-    "answerSource": "source_document_verified"
+    "answerSource": "source_document_verified",
+    "examNotice": "属沈睿历年阶段测四常识判断题；往年删节表排除 6.7.2，最终范围以 12-29 期末总复习课删节表为准。"
   },
   {
     "id": "sr-s4-t02",
@@ -12977,7 +12970,8 @@
     "explanation": "课程 PTA 标答为 T：定义实例方法须声明接收实例的首形参，按惯例命名 self，调用时不显式传参。",
     "answer": "TRUE",
     "choices": [],
-    "answerSource": "source_document_verified"
+    "answerSource": "source_document_verified",
+    "examNotice": "26–27 第 8 章仅考 8.1–8.2 类与实例、__init__ 与 self 基础，排除 8.3–8.5 继承/多态/运算符重载/名称改写。"
   },
   {
     "id": "sr-s4-t08",
@@ -13019,7 +13013,8 @@
     "explanation": "`read()` 和 `readline()` 返回字符串，`readlines()` 才返回列表。",
     "answer": "FALSE",
     "choices": [],
-    "answerSource": "source_document_verified"
+    "answerSource": "source_document_verified",
+    "examNotice": "26–27 第 7 章不上机编程，仅在 70 分钟理论卷考 open/with/读写与 try-except-finally 基础读码，不考 seek/tell 与 pandas。"
   },
   {
     "id": "sr-s4-t10",
@@ -13258,7 +13253,8 @@
       "`Student.student_id`",
       "`s1[\"student_id\"]`"
     ],
-    "answerSource": "source_document_verified"
+    "answerSource": "source_document_verified",
+    "examNotice": "26–27 第 8 章仅考 8.1–8.2 类与实例、__init__ 与 self 基础，排除 8.3–8.5 继承/多态/运算符重载/名称改写。"
   },
   {
     "id": "sr-s4-t19",
@@ -13285,7 +13281,8 @@
       "除法操作完成。",
       "错误：操作数类型不匹配！ / 除法操作完成。"
     ],
-    "answerSource": "source_document_verified"
+    "answerSource": "source_document_verified",
+    "examNotice": "26–27 第 7 章不上机编程，仅在 70 分钟理论卷考 open/with/读写与 try-except-finally 基础读码，不考 seek/tell 与 pandas。"
   },
   {
     "id": "sr-s4-t20",
@@ -13465,7 +13462,8 @@
     "choices": [],
     "answerSource": "source_document_verified",
     "blanksCount": 1,
-    "blankChoices": {}
+    "blankChoices": {},
+    "examNotice": "26–27 考纲不考 deepcopy 具体实现，但必考赋值别名、copy()/切片浅拷贝及嵌套列表共享现象。"
   },
   {
     "id": "sr-s4-t27",
@@ -13491,7 +13489,8 @@
     "choices": [],
     "answerSource": "source_document_verified",
     "blanksCount": 1,
-    "blankChoices": {}
+    "blankChoices": {},
+    "examNotice": "26–27 考纲不考 deepcopy 具体实现，但必考赋值别名、copy()/切片浅拷贝及嵌套列表共享现象。"
   },
   {
     "id": "sr-s4-t28",
@@ -13618,7 +13617,8 @@
       "F": "word_count.get(word,0)+1",
       "G": "write",
       "H": "out_file.write"
-    }
+    },
+    "examNotice": "26–27 第 7 章不上机编程，仅在 70 分钟理论卷考 open/with/读写与 try-except-finally 基础读码，不考 seek/tell 与 pandas。"
   },
   {
     "id": "sr-s4-t32",
@@ -13693,7 +13693,8 @@
       "G": "line[0].isdigit()",
       "H": "'r'",
       "I": "populationfile"
-    }
+    },
+    "examNotice": "26–27 第 7 章不上机编程，仅在 70 分钟理论卷考 open/with/读写与 try-except-finally 基础读码，不考 seek/tell 与 pandas。"
   },
   {
     "id": "sr-s4-t34",

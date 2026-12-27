@@ -131,7 +131,7 @@ def coding_data(q,p,key,i):
     if i==16:
         chapter = int(p['label'][1])
     else:
-        chapter = {'1.23':4,'1.24':4,'3.2':4,'5.20':4,'5.19':2,'15.9':7}.get(key,
+        chapter = {'1.23':4,'1.24':4,'3.2':4,'5.20':4,'5.19':2,'15.9':5}.get(key,
                   {0:1,1:2,3:2,5:3,6:3,8:3,9:4,10:5,12:5,13:5,14:6,15:5}[i])
     ref = SOLUTIONS.get(key) or (p['myAnswer'] if p.get('answerVerified') else None)
     q.update(title=title,tags=tags or [['','输入输出','表达式','分支与循环','序列','字典','函数','文件'][chapter]],
@@ -265,8 +265,12 @@ def build():
                     int(re.search(r'\d+', e['label']).group(0)) if re.search(r'\d+', e['label']) else 0,
                 ))
             sources.append(src_map[s['id']])
+    exam_notices = json.loads(Path(__file__).with_name('exam_notices.json').read_text('utf8'))
+    for qid, notice in exam_notices.items():
+        assert qid in by_id, qid
+        by_id[qid]['examNotice'] = notice
     questions = list(by_id.values())
-    assert not notes and len(questions)==501,len(questions)
+    assert not notes and len(questions)==500,len(questions)
     chapters = [dict(id=i+1,name=name,notes=[n+'.md' for n in NOTES[i].split('|')]) for i,name in enumerate(CHAPTERS)]
     return questions,dict(chapters=chapters,sources=sources)
 
