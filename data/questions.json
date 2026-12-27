@@ -13662,7 +13662,7 @@
     "key": "sr-s4-t33",
     "type": "FILL_IN_THE_BLANK",
     "title": "人口数据首数字统计",
-    "description": "补全程序中的三个空位，统计人口数据行首数字的百分比。\n```python\npopulationfile = open('populationdata.txt', ____(1)____)\ndigit_counts = {d: 0 for d in \"123456789\"}\ntotal = 0\nfor line in ____(2)____:\n    line = line.strip()\n    if line and ____(3)____:\n        first_digit = line[0]\n        digit_counts[first_digit] += 1\n        total += 1\npercents = sorted([(int(digit), count * 100 / total) for digit, count in digit_counts.items()])\nprint(percents)\n```\n可在下面九个选项中选择正确答案，依次填入空格，填写选项编号，如 A。\n\nA) `digit_counts`　B) `'w'`　C) `digit_count`　D) `line[1].isalpha()`　E) `line[0].isalnum()`\nF) `'a'`　G) `line[0].isdigit()`　H) `'r'`　I) `populationfile`\n\n(1)的答案是：【1】\n(2)的答案是：【2】\n(3)的答案是：【3】",
+    "description": "补全程序中的三个空位，统计人口数据行首数字的百分比（前提：所有以数字开头的数据行均为首位属于 1–9 的正整数，且至少存在一条有效数据）。\n```python\npopulationfile = open('populationdata.txt', ____(1)____)\ndigit_counts = {d: 0 for d in \"123456789\"}\ntotal = 0\nfor line in ____(2)____:\n    line = line.strip()\n    if line and ____(3)____:\n        first_digit = line[0]\n        digit_counts[first_digit] += 1\n        total += 1\npercents = sorted([(int(digit), count * 100 / total) for digit, count in digit_counts.items()])\nprint(percents)\n```\n可在下面九个选项中选择正确答案，依次填入空格，填写选项编号，如 A。\n\nA) `digit_counts`　B) `'w'`　C) `digit_count`　D) `line[1].isalpha()`　E) `line[0].isalnum()`\nF) `'a'`　G) `line[0].isdigit()`　H) `'r'`　I) `populationfile`\n\n(1)的答案是：【1】\n(2)的答案是：【2】\n(3)的答案是：【3】",
     "sources": [
       "沈睿历年阶段测四·理论 选填 4"
     ],
@@ -13674,7 +13674,7 @@
       "字典",
       "百分比统计"
     ],
-    "explanation": "文件以只读方式打开并遍历，只有非空且首字符为数字的行计入统计。",
+    "explanation": "文件以只读方式（'r'）打开并逐行遍历文件对象 populationfile；在数据行首数字均属 1–9 且至少有一条有效数据的前提下，用 line[0].isdigit() 筛选有效行并统计首数字占比。",
     "answer": [
       "H",
       "I",
