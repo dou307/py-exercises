@@ -89,9 +89,9 @@ def check(browser, dist):
     page.keyboard.press('[')
     page.click('#sidebar a[href="#/chapter/4"]')
     page.wait_for_selector('#begin')
-    assert page.locator('#list .entry').count() == 93
+    assert page.locator('#list .entry').count() == 119
     page.fill('#filterText', 'Python')
-    assert 0 < page.locator('#list .entry').count() < 93
+    assert 0 < page.locator('#list .entry').count() < 119
     page.fill('#filterText', '')
     theory = next(q for q in bank if q['key'] == '7.27')
     page.click(f'#list a[href="#/q/{theory["id"]}"]')
@@ -264,7 +264,7 @@ def check(browser, dist):
         }
         return graded;
     }""")
-    assert graded == 333
+    assert graded == 366
     page.goto(PAGES + 'app/#/exam')
     page.click('#theory')
     page.wait_for_selector('.option')

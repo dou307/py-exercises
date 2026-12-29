@@ -73,7 +73,7 @@ function commitExamSettlement(result){
     if(coding(q)||item.value===undefined)continue;
     const prev=nextRecords[q.id]||{};
     const r={...prev,last:item.ok,attempts:(prev.attempts||0)+1,right:(prev.right||0)+Number(item.ok),graded:(prev.graded||0)+1,passed:(prev.passed||0)+Number(item.ok)};
-    if(!item.ok&&autoStarWrong())r.star=true;
+    if(!item.ok&&autoStarWrong()&&r.star===undefined)r.star=true;
     nextRecords[q.id]=r;
     nextDays[today]=(nextDays[today]||0)+1;
   }

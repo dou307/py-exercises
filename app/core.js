@@ -51,7 +51,7 @@ export function queue(list,back){state.queue=list.map(q=>q.id);state.back=back;s
 export const autoStarWrong=()=>ui.autoStarWrong!==false;
 export function record(q,ok,manual=false){
   const r=rec(q);r.last=ok; r.attempts=(r.attempts||0)+1;r.right=(r.right||0)+Number(ok);
-  const autoStarred=!ok&&autoStarWrong()&&!r.star;
+  const autoStarred=!ok&&autoStarWrong()&&r.star===undefined;
   if(autoStarred)r.star=true;
   if(coding(q)&&ok&&!manual)r.ac=true;
   if(!manual){r.graded=(r.graded||0)+1;r.passed=(r.passed||0)+Number(ok)}

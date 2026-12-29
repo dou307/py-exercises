@@ -142,9 +142,15 @@ class PagesTests(unittest.TestCase):
     def test_recursive_frontend_and_versions(self):
         html=(ROOT/'app/index.html').read_text('utf8')
         imports=json.loads(html.split('<script type="importmap">')[1].split('</script>')[0])['imports']
-        modules={f'./{p.name}' for p in (ROOT/'app').glob('*.js') if p.name not in ('boot.js','offline.js')}
+        modules={f'./{p.name}' for p in (ROOT/'app').glob('*.js') if p.name not in ('boot.js','offline.js','floating-timer.js')}
         self.assertEqual(imports,{path:path+'?v=20261228-1' for path in modules})
         self.assertIn('offline.js?v=20261228-1',(ROOT/'app/boot.js').read_text('utf8'))
+        self.assertIn(
+            '<script defer src="floating-timer.js?v=20261229-1" data-subject="py" '
+            'data-subject-short="Python" data-site-name="Python 练习站" '
+            'data-hub-url="https://garden.yuhaodou307.cv/finals/"></script>',
+            html,
+        )
         (ROOT/'work').mkdir(exist_ok=True)
         with TemporaryDirectory(dir=ROOT/'work') as tmp,patch('build_pages.ROOT',Path(tmp).resolve()):
             root=Path(tmp)
