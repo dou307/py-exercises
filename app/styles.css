@@ -122,16 +122,38 @@ main{flex:1;max-width:1480px;margin-inline:auto;padding:var(--gutter) var(--gutt
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .metrics>div{padding:10px 15px;background:color-mix(in srgb,var(--surface-2) 72%,transparent);border:1px solid var(--border);border-radius:11px}
 .metrics small{font-size:12px}
-.sectionTitle,.part{margin:24px 0 12px}
+.sectionTitle,.part{margin:22px 0 12px}
 .sectionTitle a,.sprint a{font-size:14px;font-weight:550}
-.sprint .panel,.chapter{padding:18px 20px}
-.sprint .panel{display:flex;flex-direction:column}
-.sprint .row:last-child{margin-top:auto;gap:18px}
-.sprint p{margin:12px 0}
+.tierSection{margin-top:18px}
+.tierHead{margin-bottom:10px}
+.tierHead h2{margin:0;font-size:19px}
+.tierMeta{gap:12px;font-size:13px;color:var(--dim)}
+.tierMeta b{color:var(--text)}
+.tierBadge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px}
+.tierBadge.t1{background:var(--accent-btn);color:#fff}
+.tierBadge.t2{background:var(--surface-3);color:var(--dim)}
+.tier1{border-left:4px solid var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,var(--border));background:radial-gradient(ellipse at 0% 0%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 58%),var(--surface)}
+.tier2{background:color-mix(in srgb,var(--surface-2) 68%,var(--surface));border-color:var(--border);box-shadow:none}
+.tierSection>progress{margin-bottom:16px}
+.tier1 .sprint{margin-top:4px}
+.tierCard{display:flex;flex-direction:column;padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.tierCard p{margin:12px 0 10px;font-size:14px;color:var(--dim)}
+.tierCard p b{color:var(--text)}
+.tierCard progress{margin-bottom:14px}
+.tierCard .simStat{margin:2px 0 14px;font-size:12px}
+.cardActions{margin-top:auto;gap:18px}
+.tierTasks{margin-top:4px}
+.tierActions{margin-top:14px}
+.tierSubhead{margin:18px 0 6px;font-size:14px;color:var(--dim)}
+.mutedLink{font-size:13px;color:var(--muted)}
+.mutedLink:hover{color:var(--accent)}
+.tier2 .part{margin:18px 0 10px;font-size:15px;color:var(--dim)}
+.tier2 .chapter{box-shadow:none;background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.chapter{padding:18px 20px}
 .step{font:700 24px var(--mono);color:var(--line);margin-left:auto}
 .tile,.index{background:var(--accent-soft);color:var(--accent);width:34px;height:34px;display:grid;place-items:center;border-radius:10px}
-.sprint section:first-child .tile{color:var(--obsidian);background:color-mix(in srgb,var(--obsidian) 10%,transparent)}
-.sprint section:last-child .tile{background:color-mix(in srgb,var(--ok) 10%,transparent);color:var(--ok)}
+.warnTile{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.okTile{color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,transparent)}
 .part{display:flex;align-items:center;gap:12px;font-size:18px}
 .part span{color:var(--accent);font:700 14px var(--mono);border-right:1px solid var(--line);padding-right:12px}
 .chapter,.noteCard{transition:border-color .15s,transform .15s}
@@ -388,9 +410,12 @@ dialog img{max-width:88vw;max-height:83dvh;display:block}
 .searchbar span:nth-child(2){display:none}
 .topbar:has(#clock) .brand,.topbar:has(#clock) #service,.topbar:has(#clock) #theme{display:none}
 #examBar .row{font-size:11px;gap:6px}
-  main,.workbench main{padding:14px 12px 36px}
-.panel,.theory,.hero,.chapter,.py-ide .panel{padding:16px;border-radius:12px}
+  main,.workbench main{padding:14px 12px 76px}
+.panel,.theory,.hero,.chapter,.tierCard,.py-ide .panel{padding:16px;border-radius:12px}
 .grid,.py-ide{gap:12px;grid-template-columns:minmax(0,1fr)}
+.tierHead h2{font-size:17px}
+.tierMeta{gap:8px;font-size:12px}
+.tierCard p{margin:9px 0}
 .hero{gap:20px}
 .hero h1{font-size:24px;margin-top:14px}
 .hero p{font-size:13px;margin-bottom:16px}

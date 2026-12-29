@@ -1,5 +1,5 @@
 if(location.protocol==='file:'){
   const entry=document.createElement('script');
-  entry.src='offline.js?v=20261228-1';
+  entry.src='offline.js?v=20261229-2';
   document.head.append(entry);
 }else import('./main.js');
