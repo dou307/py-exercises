@@ -146,8 +146,8 @@ class PagesTests(unittest.TestCase):
         self.assertEqual(imports,{path:path+'?v=20261229-2' for path in modules})
         self.assertIn('offline.js?v=20261229-2',(ROOT/'app/boot.js').read_text('utf8'))
         self.assertIn(
-            '<script defer src="floating-timer.js?v=20261229-3" data-subject="py" '
-            'data-subject-short="Python" data-site-name="Python 练习站" '
+            '<script defer src="floating-timer.js?v=20261230-1" data-subject="py" '
+            'data-subject-short="Python" data-subject-color="#059669" data-site-name="Python 练习站" '
             'data-hub-url="https://garden.yuhaodou307.cv/finals/"></script>',
             html,
         )
